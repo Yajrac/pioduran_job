@@ -23,10 +23,10 @@
 .employer-portal #employerSidebar .sidebar-link:hover { background: #f1f5f9; color: #0f172a; }
 .employer-portal #employerSidebar .sidebar-link:hover .es-icon { color: #475569; }
 
-.employer-portal #employerSidebar .sidebar-link.active { background: #eff6ff; color: #1d4ed8; font-weight: 600; box-shadow: none; }
-.employer-portal #employerSidebar .sidebar-link.active .es-icon { color: #1d4ed8; }
+.employer-portal #employerSidebar .sidebar-link.active { background: var(--js-tint, #eff6ff); color: var(--js-primary-dark, #1d4ed8); font-weight: 600; box-shadow: none; }
+.employer-portal #employerSidebar .sidebar-link.active .es-icon { color: var(--js-primary-dark, #1d4ed8); }
 
-.employer-portal #employerSidebar .sidebar-link:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.employer-portal #employerSidebar .sidebar-link:focus-visible { outline: 2px solid var(--js-primary-dark, #1d4ed8); outline-offset: 2px; }
 
 /* footer: quiet log out */
 .employer-portal #employerSidebar .es-footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0; }

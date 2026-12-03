@@ -17,10 +17,10 @@
 ========================================================= */
 
 :root {
-    --green: #2563eb;
-    --green-dark: #1d4ed8;
-    --green-light: #eff6ff;
-    --green-border: #dbeafe;
+    --green: var(--js-primary, #2563eb);
+    --green-dark: var(--js-primary-dark, #1d4ed8);
+    --green-light: var(--js-tint, #eff6ff);
+    --green-border: var(--js-tint-2, #dbeafe);
 
     --white: #ffffff;
     --dark: #111827;
@@ -123,7 +123,7 @@ body {
     width: 420px;
     height: 420px;
     border-radius: 50%;
-    background: rgba(37, 99, 235, 0.05);
+    background: rgba(var(--js-primary-rgb, 37, 99, 235), 0.05);
 }
 
 .hero-section::after {
@@ -134,7 +134,7 @@ body {
     width: 400px;
     height: 400px;
     border-radius: 50%;
-    background: rgba(37, 99, 235, 0.035);
+    background: rgba(var(--js-primary-rgb, 37, 99, 235), 0.035);
 }
 
 .hero-layout {
@@ -258,7 +258,7 @@ body {
     border-color: var(--green-dark);
     color: var(--white);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+    box-shadow: 0 10px 24px rgba(var(--js-primary-rgb, 37, 99, 235), 0.18);
 }
 
 .btn-secondary-custom {
@@ -319,7 +319,7 @@ body {
 
     border-radius: 50%;
 
-    background: rgba(37, 99, 235, 0.045);
+    background: rgba(var(--js-primary-rgb, 37, 99, 235), 0.045);
 
     z-index: -1;
 }
@@ -336,7 +336,7 @@ body {
 
     border-radius: 50%;
 
-    border: 2px solid rgba(37, 99, 235, 0.12);
+    border: 2px solid rgba(var(--js-primary-rgb, 37, 99, 235), 0.12);
 
     z-index: -1;
 }

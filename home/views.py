@@ -2187,7 +2187,9 @@ def applicants(request):
     applications = JobApplication.objects.filter(job__employer=employer).select_related(
         'applicant', 'applicant__user', 'job', 'assessment',
     ).prefetch_related('applicant__certificates', 'applicant__work_experiences').order_by('-applied_at', '-pk')
-    if status:
+    if status == 'awaiting':  # "waiting for your review" on the dashboard: pending + reviewing
+        applications = applications.filter(status__in=['pending', 'reviewing'])
+    elif status:
         applications = applications.filter(status=status)
     if job_id:
         applications = applications.filter(job_id=int(job_id)) if job_id.isdecimal() else applications.none()

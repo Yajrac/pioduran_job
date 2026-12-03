@@ -16,9 +16,9 @@
     ========================================================= */
 
     :root {
-        --primary-dark: #0c2340;
-        --accent-blue: #2563eb;
-        --accent-blue-hover: #1d4ed8;
+        --primary-dark: var(--js-ink-dark, #0c2340);
+        --accent-blue: var(--js-primary, #2563eb);
+        --accent-blue-hover: var(--js-primary-dark, #1d4ed8);
         --bg-surface: #ffffff;
         --bg-body: #f8fafc;
         --border-color: #e2e8f0;
@@ -91,14 +91,14 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        box-shadow: 0 4px 12px rgba(var(--js-primary-rgb, 37, 99, 235), 0.2);
         transition: all 0.25s ease;
     }
 
     .add-btn:hover {
         background: var(--accent-blue-hover);
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 6px 16px rgba(var(--js-primary-rgb, 37, 99, 235), 0.3);
     }
 
 
@@ -179,12 +179,12 @@
 
     .fulltime {
         background: #dcfce7;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .parttime {
-        background: #dbeafe;
-        color: #1d4ed8;
+        background: var(--js-tint-2, #dbeafe);
+        color: var(--js-primary-dark, #1d4ed8);
     }
 
     .contract {
@@ -226,7 +226,7 @@
 
     .status-approved {
         background: #dcfce7;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .status-rejected {
@@ -260,7 +260,7 @@
 
     .meta-chip.salary {
         background: #f0fdf4;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-weight: 600;
     }
 
@@ -284,7 +284,7 @@
 
     .details-text {
         font-size: 14px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         line-height: 1.5;
         margin: 0;
     }

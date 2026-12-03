@@ -41,7 +41,7 @@
         <a class="cp-stat" href="{% url 'job-list' %}"><span>Active jobs</span><strong>{{ stats.active_jobs }}</strong><small>open for applications</small></a>
         <a class="cp-stat" href="{% url 'applicants' %}"><span>Applicants</span><strong>{{ stats.applicants }}</strong><small>across all job posts</small></a>
         <a class="cp-stat" href="{% url 'applicants' %}?status=hired"><span>Hired</span><strong>{{ stats.hired }}</strong><small>accepted job offers</small></a>
-        <a class="cp-stat" href="{% url 'applicants' %}?status=pending"><span>Awaiting review</span><strong>{{ stats.awaiting }}</strong><small>pending or reviewing</small></a>
+        <a class="cp-stat" href="{% url 'applicants' %}?status=awaiting"><span>Awaiting review</span><strong>{{ stats.awaiting }}</strong><small>pending or reviewing</small></a>
     </section>
 
     <div class="cp-grid">

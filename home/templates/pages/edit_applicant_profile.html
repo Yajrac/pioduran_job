@@ -28,13 +28,13 @@
     }
 
     .edit-card h1 {
-        color: #174a8b;
+        color: var(--js-primary-deep, #174a8b);
         font-size: 27px;
         margin-bottom: 8px;
     }
 
     .edit-description {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         margin-bottom: 28px;
     }
 
@@ -56,7 +56,7 @@
         display: block;
         margin-bottom: 8px;
         font-weight: 600;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .edit-field input,
@@ -72,8 +72,8 @@
     .edit-field input:focus,
     .edit-field textarea:focus {
         outline: none;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        border-color: var(--js-primary, #2563eb);
+        box-shadow: 0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), .12);
     }
 
     .field-error {
@@ -85,18 +85,18 @@
     .file-current,
     .field-help {
         display: block;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 12px;
         margin-top: 7px;
     }
 
     .file-current a {
-        color: #174a8b;
+        color: var(--js-primary-deep, #174a8b);
     }
 
     .section-heading {
         grid-column: 1 / -1;
-        color: #174a8b;
+        color: var(--js-primary-deep, #174a8b);
         font-size: 17px;
         font-weight: 700;
         border-bottom: 1px solid #e2e8f0;
@@ -125,13 +125,13 @@
 
     .cancel-button {
         background: #fff;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .save-button {
-        background: #174a8b;
+        background: var(--js-primary-deep, #174a8b);
         color: #fff;
-        border-color: #174a8b;
+        border-color: var(--js-primary-deep, #174a8b);
     }
 
     .error-summary {

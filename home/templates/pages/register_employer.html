@@ -16,10 +16,10 @@
     ========================================================= */
 
     :root {
-        --primary: #2563eb;
-        --primary-dark: #1d4ed8;
-        --primary-light: #eff6ff;
-        --primary-border: #bfdbfe;
+        --primary: var(--js-primary, #2563eb);
+        --primary-dark: var(--js-primary-dark, #1d4ed8);
+        --primary-light: var(--js-tint, #eff6ff);
+        --primary-border: var(--js-tint-3, #bfdbfe);
 
         --text: #0f172a;
         --text-secondary: #475569;
@@ -168,7 +168,7 @@
 
         height: 2px;
 
-        background: #dbeafe;
+        background: var(--js-tint-2, #dbeafe);
 
         transform: translateY(-50%);
 
@@ -223,7 +223,7 @@
 
         background: #ffffff;
 
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+        box-shadow: 0 4px 12px rgba(var(--js-primary-rgb, 37, 99, 235), 0.08);
     }
 
     .step-node.active .step-number {
@@ -265,9 +265,9 @@
     }
 
     .alert-success {
-        background: #eff6ff;
-        color: #1d4ed8;
-        border: 1px solid #bfdbfe;
+        background: var(--js-tint, #eff6ff);
+        color: var(--js-primary-dark, #1d4ed8);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
     }
 
     .alert-error {
@@ -283,9 +283,9 @@
     }
 
     .alert-info {
-        background: #eff6ff;
-        color: #1e40af;
-        border: 1px solid #bfdbfe;
+        background: var(--js-tint, #eff6ff);
+        color: var(--js-primary-deep, #1e40af);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
     }
 
 
@@ -475,7 +475,7 @@
         border-color: var(--primary);
 
         box-shadow:
-            0 0 0 3px rgba(37, 99, 235, 0.10);
+            0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
     }
 
     .field-group input:hover,
@@ -521,7 +521,7 @@
 
         border: none;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         cursor: pointer;
 
@@ -697,7 +697,7 @@
         border-color: var(--primary);
 
         box-shadow:
-            0 4px 10px rgba(37, 99, 235, 0.16);
+            0 4px 10px rgba(var(--js-primary-rgb, 37, 99, 235), 0.16);
     }
 
     .btn-flow-next:hover,
@@ -708,7 +708,7 @@
         transform: translateY(-1px);
 
         box-shadow:
-            0 6px 14px rgba(37, 99, 235, 0.20);
+            0 6px 14px rgba(var(--js-primary-rgb, 37, 99, 235), 0.20);
     }
 
     .btn-flow:active {
@@ -1492,7 +1492,7 @@
                             "checklist-item rule-valid";
 
                         icon.style.background =
-                            "#2563eb";
+                            "var(--js-primary, #2563eb)";
 
                         allValid = allValid;
 
@@ -1514,10 +1514,10 @@
                 if (Object.values(conditions).every(Boolean)) {
 
                     passwordInput.style.borderColor =
-                        "#2563eb";
+                        "var(--js-primary, #2563eb)";
 
                     passwordInput.style.boxShadow =
-                        "0 0 0 3px rgba(37, 99, 235, 0.10)";
+                        "0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10)";
 
                 } else {
 

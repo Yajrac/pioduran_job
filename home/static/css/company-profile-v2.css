@@ -1,7 +1,7 @@
 /* Employer company profile + edit (pages/employer_company_profile.html, edit_employer_company_profile.html) */
 .cp {
   --c-ink: #0f172a; --c-ink-2: #334155; --c-muted: #64748b; --c-line: #e2e8f0; --c-line-strong: #cbd5e1;
-  --c-brand: #1d4ed8; --c-brand-hover: #1e40af; --c-brand-soft: #eff6ff;
+  --c-brand: var(--js-primary-dark, #1d4ed8); --c-brand-hover: var(--js-primary-deep, #1e40af); --c-brand-soft: var(--js-tint, #eff6ff);
   --c-good: #15803d; --c-good-bg: #ecfdf3; --c-good-line: #bbf7d0;
   --c-warn: #b45309; --c-warn-bg: #fffbeb; --c-warn-line: #fde68a;
   --c-bad: #b91c1c; --c-bad-bg: #fef2f2; --c-bad-line: #fecaca;
@@ -47,7 +47,7 @@
   display: grid; gap: 2px; padding: 16px 18px; background: #fff; border: 1px solid var(--c-line); border-radius: 14px;
   text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease;
 }
-.cp-stat:hover { border-color: #93c5fd; box-shadow: 0 4px 14px rgba(15, 23, 42, .06); }
+.cp-stat:hover { border-color: var(--js-tint-4, #93c5fd); box-shadow: 0 4px 14px rgba(15, 23, 42, .06); }
 .cp-stat span { color: var(--c-muted); font-size: 12.5px; font-weight: 600; }
 .cp-stat strong { color: var(--c-ink); font-size: 26px; font-weight: 800; line-height: 1.25; }
 .cp-stat small { color: var(--c-muted); font-size: 12px; }
@@ -78,7 +78,7 @@
 .cp-copy:hover { border-color: var(--c-brand); color: var(--c-brand); }
 
 .cp-percent { color: var(--c-ink); font-size: 16px; }
-.cp-meter { display: block; height: 8px; border-radius: 999px; background: #dbeafe; overflow: hidden; }
+.cp-meter { display: block; height: 8px; border-radius: 999px; background: var(--js-tint-2, #dbeafe); overflow: hidden; }
 .cp-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--c-brand); }
 .cp-checklist { display: grid; gap: 8px; margin: 14px 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--c-muted); }
 .cp-checklist li { display: flex; align-items: center; gap: 10px; }
@@ -111,7 +111,7 @@
   margin-right: 12px; padding: 8px 14px; border: 1px solid var(--c-line-strong); border-radius: 9px; background: #fff;
   color: var(--c-ink-2); font: inherit; font-weight: 600; cursor: pointer;
 }
-.cp-form :is(input, textarea):focus { border-color: var(--c-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); outline: none; }
+.cp-form :is(input, textarea):focus { border-color: var(--c-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 .cp-form :is(input, textarea)[aria-invalid="true"] { border-color: var(--c-bad); }
 .cp-help { color: var(--c-muted); font-size: 12.5px; }
 .cp-error { color: var(--c-bad); font-size: 12.5px; }
@@ -143,5 +143,5 @@
 .cp .cp-form input:not([type="file"]):not([type="checkbox"]):not([type="hidden"]) {
   height: 44px; min-height: 0; margin: 0; padding: 0 13px; line-height: normal; box-shadow: none;
 }
-.cp .cp-form input:not([type="file"]):focus { box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); }
+.cp .cp-form input:not([type="file"]):focus { box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); }
 .cp .cp-field { align-content: start; }

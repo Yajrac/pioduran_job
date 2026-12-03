@@ -37,7 +37,7 @@
         border-radius: 8px;
         font-weight: 600;
         font-size: 0.875rem;
-        border: 1px solid rgba(37, 99, 235, 0.2);
+        border: 1px solid rgba(var(--js-primary-rgb, 37, 99, 235), 0.2);
     }
 
     .company-badge svg {
@@ -55,7 +55,7 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.03);
+        box-shadow: 0 4px 6px -1px rgba(var(--js-deep-rgb, 30, 58, 138), 0.03);
     }
 
     .applicants-table {
@@ -67,7 +67,7 @@
 
     .applicants-table th {
         background-color: #f8fafc;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-weight: 700;
         text-transform: uppercase;
         font-size: 0.75rem;
@@ -107,11 +107,11 @@
     .candidate-action-menu .btn-icon { width: 15px; height: 15px; flex-shrink: 0; }
 
     a.applicant-name { text-decoration: none; }
-    a.applicant-name:hover, a.applicant-name:focus-visible { color: #1d4ed8; text-decoration: underline; }
+    a.applicant-name:hover, a.applicant-name:focus-visible { color: var(--js-primary-dark, #1d4ed8); text-decoration: underline; }
 
     .applicant-email {
         font-size: 0.85rem;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .job-title-tag {
@@ -122,7 +122,7 @@
         border-radius: 6px;
         font-size: 0.85rem;
         display: inline-block;
-        border: 1px solid rgba(37, 99, 235, 0.15);
+        border: 1px solid rgba(var(--js-primary-rgb, 37, 99, 235), 0.15);
     }
 
     /* --- Status Badges --- */
@@ -178,14 +178,14 @@
     .btn-shortlist:hover { background-color: #f0f9ff; }
 
     .btn-accept { background-color: var(--gov-green); color: #ffffff; }
-    .employer-portal .btn-accept:hover, .employer-portal .btn-accept:focus-visible { background-color: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+    .employer-portal .btn-accept:hover, .employer-portal .btn-accept:focus-visible { background-color: var(--js-primary-dark, #1d4ed8); border-color: var(--js-primary-dark, #1d4ed8); color: #ffffff; }
 
     .btn-reject { background-color: var(--gov-red); color: #ffffff; }
     .employer-portal .btn-reject:hover, .employer-portal .btn-reject:focus-visible { background-color: #f8dcd8; border-color: #e9b8b2; color: #8f2a24; }
 
     .btn-resume {
         border-color: #cbd5e1;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
     .btn-resume:hover {
         background-color: #f1f5f9;
@@ -197,7 +197,7 @@
     .empty-state {
         text-align: center;
         padding: 56px 24px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 </style>
 
@@ -208,7 +208,7 @@
     <div class="dashboard-header">
         <div>
             <h1>Manage Applicants</h1>
-            <p style="color: #15284b; margin-top: 4px;">Review profiles, shortlist candidates, and update recruitment statuses.</p>
+            <p style="color: var(--js-ink, #15284b); margin-top: 4px;">Review profiles, shortlist candidates, and update recruitment statuses.</p>
         </div>
         
         <div class="company-badge">
@@ -220,7 +220,7 @@
     <form method="get" class="candidate-filters" id="candidateFilters">
         <div><label for="candidateSkill">Confirmed skill</label><input type="search" id="candidateSkill" name="skill" maxlength="60" value="{{ filter_skill }}" placeholder="e.g. Customer Service"></div>
         <div><label for="candidateJob">Job position</label><select id="candidateJob" name="job"><option value="">All positions</option>{% for job in filter_jobs %}<option value="{{ job.pk }}" {% if filter_job == job.pk|stringformat:'s' %}selected{% endif %}>{{ job.title }}</option>{% endfor %}</select></div>
-        <div><label for="candidateStatus">Status</label><select id="candidateStatus" name="status"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if filter_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        <div><label for="candidateStatus">Status</label><select id="candidateStatus" name="status"><option value="">All statuses</option><option value="awaiting" {% if filter_status == 'awaiting' %}selected{% endif %}>Awaiting review (Pending + Reviewing)</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if filter_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
         <div><label for="candidateSort">Sort by</label><select id="candidateSort" name="sort"><option value="match" {% if filter_sort == 'match' %}selected{% endif %}>Most skills matched</option><option value="likelihood" {% if filter_sort == 'likelihood' %}selected{% endif %}>Likelihood of Success</option><option value="recent" {% if filter_sort == 'recent' %}selected{% endif %}>Newest Application</option></select></div>
         <a href="{% url 'applicants' %}">Reset</a>
     </form>
@@ -339,7 +339,7 @@
 
                         <!-- Workflow Form Controls -->
                         <td>
-                            <button type="button" class="candidate-actions-toggle" popovertarget="candidate-actions-{{ application.pk }}" aria-label="Actions for {{ application.applicant.first_name }} {{ application.applicant.last_name }}" aria-controls="candidate-actions-{{ application.pk }}" title="Applicant actions">&#8942;</button>
+                            <button type="button" class="candidate-actions-toggle" popovertarget="candidate-actions-{{ application.pk }}" aria-label="Actions for {{ application.applicant.first_name }} {{ application.applicant.last_name }}" aria-controls="candidate-actions-{{ application.pk }}" title="Applicant actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
                             <div class="action-group candidate-action-menu" id="candidate-actions-{{ application.pk }}" popover><a href="{% url 'employer-applicant-profile' application.pk %}" class="btn-action btn-review"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>View Profile</a><a href="{% url 'review-applicant' application.pk %}" class="btn-action btn-review"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg>Assessment</a>
                                 <!-- View Resume Action -->
                                 {% for certificate in application.applicant.certificates.all %}

@@ -26,7 +26,7 @@
     <div class="ed-alert" role="status">
         <span class="ed-alert-dot" aria-hidden="true"></span>
         <p><strong>{{ awaiting }} application{{ awaiting|pluralize }}</strong> waiting for your review.</p>
-        <a class="cp-link" href="{% url 'applicants' %}?status=pending">Review now &rarr;</a>
+        <a class="cp-link" href="{% url 'applicants' %}?status=awaiting">Review now &rarr;</a>
     </div>
     {% endif %}
 
@@ -50,9 +50,9 @@
                     <div class="ed-line-plot">
                         {% for t in month_chart.ticks %}<span class="ed-line-grid" style="top:{{ t.y }}%"><span>{{ t.value }}</span></span>{% endfor %}
                         <svg class="ed-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                            <defs><linearGradient id="edLineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".16"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+                            <defs><linearGradient id="edLineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--js-primary, #2563eb)" stop-opacity=".16"/><stop offset="1" style="stop-color:var(--js-primary, #2563eb)" stop-opacity="0"/></linearGradient></defs>
                             <path d="{{ month_chart.area }}" fill="url(#edLineFill)"/>
-                            <path d="{{ month_chart.line }}" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                            <path d="{{ month_chart.line }}" fill="none" style="stroke:var(--js-primary, #2563eb)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
                         </svg>
                         {% for m in month_series %}
                         <div class="ed-line-point{% if forloop.last %} is-current{% endif %}" style="left:{{ m.x }}%;--y:{{ m.y }}%" tabindex="0" aria-label="{{ m.month }}: {{ m.total }} application{{ m.total|pluralize }}">

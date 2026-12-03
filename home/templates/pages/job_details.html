@@ -35,7 +35,7 @@
 
     /* Typography Hierarchy */
     .job-title {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 2.2rem;
         font-weight: 800;
         line-height: 1.2;
@@ -44,7 +44,7 @@
     }
 
     .company {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 1.1rem;
         font-weight: 600;
         margin-bottom: 24px;
@@ -53,14 +53,14 @@
     }
 
     .company-link {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         text-decoration: none;
         font-weight: 700;
         transition: color 0.2s ease;
     }
 
     .company-link:hover {
-        color: #1d4ed8;
+        color: var(--js-primary-dark, #1d4ed8);
         text-decoration: underline;
     }
 
@@ -76,8 +76,8 @@
 
     .meta span {
         background: #f0fdf4;
-        color: #15284b;
-        border: 1px solid #bfdbfe;
+        color: var(--js-ink, #15284b);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
         padding: 6px 14px;
         border-radius: 0;
         font-size: 0.88rem;
@@ -88,7 +88,7 @@
     }
 
     .meta span svg {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         flex-shrink: 0;
     }
 
@@ -98,7 +98,7 @@
     }
 
     .section h3 {
-        color: #1d4ed8;
+        color: var(--js-primary-dark, #1d4ed8);
         font-size: 1.1rem;
         font-weight: 700;
         margin-bottom: 8px;
@@ -107,7 +107,7 @@
     }
 
     .section p {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.98rem;
         line-height: 1.6;
     }
@@ -145,7 +145,7 @@
         display: inline-flex;
         align-items: center;
         padding: 12px 36px;
-        background: #2563eb;
+        background: var(--js-primary, #2563eb);
         color: #ffffff;
         text-decoration: none;
         border: none;
@@ -153,13 +153,13 @@
         font-weight: 700;
         font-size: 0.95rem;
         transition: all 0.2s ease;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 4px 12px rgba(var(--js-primary-rgb, 37, 99, 235), 0.3);
     }
 
     .apply-btn:hover:not([disabled]) {
-        background: #1d4ed8;
+        background: var(--js-primary-dark, #1d4ed8);
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 6px 16px rgba(var(--js-primary-rgb, 37, 99, 235), 0.4);
     }
 </style>
 

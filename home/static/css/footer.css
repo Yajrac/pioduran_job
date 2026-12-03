@@ -1,4 +1,4 @@
-.site-footer.portal-footer { background:#2563eb; border-top:1px solid #ffffff16; padding:28px max(24px,calc((100% - 1200px)/2)) 14px; color:#fff; }
+.site-footer.portal-footer { background:var(--js-primary, #2563eb); border-top:1px solid #ffffff16; padding:28px max(24px,calc((100% - 1200px)/2)) 14px; color:#fff; }
 .portal-footer .footer-container { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.15fr); gap:40px; margin-bottom:20px; }
 .portal-footer .footer-identity { display:flex; align-items:center; gap:10px; text-decoration:none; margin-bottom:10px; }
 .portal-footer .footer-identity img { width:40px; height:40px; object-fit:contain; flex-shrink:0; }
@@ -29,20 +29,20 @@ body .site-footer.pf .pf-top {
   display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap;
   padding: 20px 0 16px;
 }
-body .site-footer.pf .pf-brand { display: flex; align-items: center; gap: 10px; color: #15284b; text-decoration: none; }
+body .site-footer.pf .pf-brand { display: flex; align-items: center; gap: 10px; color: var(--js-ink, #15284b); text-decoration: none; }
 body .site-footer.pf .pf-brand img { width: 32px; height: 32px; border-radius: 50%; }
 body .site-footer.pf .pf-brand span { display: grid; line-height: 1.25; }
-body .site-footer.pf .pf-brand strong { font-size: 14px; font-weight: 700; color: #15284b; }
+body .site-footer.pf .pf-brand strong { font-size: 14px; font-weight: 700; color: var(--js-ink, #15284b); }
 body .site-footer.pf .pf-brand small { font-size: 12px; color: #64748b; }
 body .site-footer.pf .pf-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 body .site-footer.pf .pf-links a { color: #334155; font-size: 13.5px; font-weight: 500; text-decoration: none; }
-body .site-footer.pf .pf-links a:hover { color: #1d4ed8; text-decoration: underline; }
+body .site-footer.pf .pf-links a:hover { color: var(--js-primary-dark, #1d4ed8); text-decoration: underline; }
 body .site-footer.pf .pf-bottom {
   display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap;
   padding: 12px 0 16px; border-top: 1px solid #eef2f6;
 }
 body .site-footer.pf .pf-bottom p { margin: 0; color: #64748b; font-size: 12.5px; }
-body .site-footer.pf a:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+body .site-footer.pf a:focus-visible { outline: 2px solid var(--js-primary-dark, #1d4ed8); outline-offset: 2px; }
 @media (max-width: 640px) {
   body .site-footer.pf .pf-inner { width: calc(100% - 32px); }
   body .site-footer.pf .pf-top { flex-direction: column; align-items: flex-start; }

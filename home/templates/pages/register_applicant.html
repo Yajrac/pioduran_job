@@ -76,7 +76,7 @@
 
     border-right: 1px solid #e5e7eb;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -98,7 +98,7 @@
 
     margin-bottom: 22px;
 
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
 
     border-radius: 2px;
 }
@@ -107,7 +107,7 @@
 .sidebar-brand h2 {
     margin: 0 0 12px;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 1.65rem;
     font-weight: 800;
@@ -121,7 +121,7 @@
 .sidebar-brand p {
     margin: 0;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.88rem;
 
@@ -211,33 +211,33 @@
 
 
 .step-node.active {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
 .step-node.active .step-node-dot {
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
 
-    border-color: #2563eb;
+    border-color: var(--js-primary, #2563eb);
 
     color: #ffffff;
 
     box-shadow:
-        0 0 0 5px rgba(37, 99, 235, 0.10);
+        0 0 0 5px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
 }
 
 
 .step-node.completed {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
 .step-node.completed .step-node-dot {
-    background: #eff6ff;
+    background: var(--js-tint, #eff6ff);
 
-    border-color: #2563eb;
+    border-color: var(--js-primary, #2563eb);
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -310,7 +310,7 @@
 
     margin-bottom: 8px;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.78rem;
 
@@ -342,7 +342,7 @@
 
     background: #ffffff;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-family: inherit;
 
@@ -365,12 +365,12 @@
 
 .field-group input:focus,
 .field-group textarea:focus {
-    border-color: #2563eb;
+    border-color: var(--js-primary, #2563eb);
 
     background: #ffffff;
 
     box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.10);
+        0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
 }
 
 
@@ -396,7 +396,7 @@
 .skills-help {
     margin-top: 8px;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.75rem;
 
@@ -405,7 +405,7 @@
 
 
 .skills-help strong {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -414,11 +414,11 @@
 
     padding: 10px 12px;
 
-    background: #eff6ff;
+    background: var(--js-tint, #eff6ff);
 
-    border-left: 3px solid #2563eb;
+    border-left: 3px solid var(--js-primary, #2563eb);
 
-    color: #1d4ed8;
+    color: var(--js-primary-dark, #1d4ed8);
 
     font-size: 0.75rem;
 
@@ -451,7 +451,7 @@
 
     background: #ffffff;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.94rem;
 
@@ -464,10 +464,10 @@
 
 
 .password-wrapper input:focus {
-    border-color: #2563eb;
+    border-color: var(--js-primary, #2563eb);
 
     box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.10);
+        0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
 }
 
 
@@ -498,7 +498,7 @@
 
     background: transparent;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     cursor: pointer;
 
@@ -509,14 +509,14 @@
 
 
 .password-toggle:hover {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
-    background: #eff6ff;
+    background: var(--js-tint, #eff6ff);
 }
 
 
 .password-toggle:focus {
-    outline: 2px solid rgba(37, 99, 235, 0.20);
+    outline: 2px solid rgba(var(--js-primary-rgb, 37, 99, 235), 0.20);
 
     outline-offset: 1px;
 }
@@ -576,7 +576,7 @@
 .password-requirements-title {
     margin-bottom: 9px;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.75rem;
 
@@ -593,7 +593,7 @@
 
     margin: 6px 0;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.74rem;
 }
@@ -624,17 +624,17 @@
 
 
 .password-rule.valid {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
 .password-rule.valid .rule-icon {
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
 }
 
 
 .password-rule.invalid {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -704,21 +704,21 @@
 
 
 .file-dropzone-wrapper:hover {
-    border-color: #2563eb;
+    border-color: var(--js-primary, #2563eb);
 
-    background: #eff6ff;
+    background: var(--js-tint, #eff6ff);
 }
 
 
 .file-dropzone-wrapper > svg {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     transition: color 0.2s ease;
 }
 
 
 .file-dropzone-wrapper:hover > svg {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -737,14 +737,14 @@
 
 
 .file-upload-text {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.88rem;
 }
 
 
 .file-upload-text strong {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -760,7 +760,7 @@
 
     margin-top: 4px;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 0.82rem;
 
@@ -828,7 +828,7 @@
 .btn-flow-back {
     background: #f3f4f6;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     border: 1px solid #e5e7eb;
 }
@@ -837,7 +837,7 @@
 .btn-flow-back:hover {
     background: #e5e7eb;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 }
 
 
@@ -848,22 +848,22 @@
 .btn-flow-next {
     margin-left: auto;
 
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
 
     color: #ffffff;
 
     box-shadow:
-        0 5px 14px rgba(37, 99, 235, 0.18);
+        0 5px 14px rgba(var(--js-primary-rgb, 37, 99, 235), 0.18);
 }
 
 
 .btn-flow-next:hover {
-    background: #1d4ed8;
+    background: var(--js-primary-dark, #1d4ed8);
 
     transform: translateY(-1px);
 
     box-shadow:
-        0 8px 18px rgba(37, 99, 235, 0.22);
+        0 8px 18px rgba(var(--js-primary-rgb, 37, 99, 235), 0.22);
 }
 
 
@@ -874,22 +874,22 @@
 .btn-flow-submit {
     margin-left: auto;
 
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
 
     color: #ffffff;
 
     box-shadow:
-        0 5px 14px rgba(37, 99, 235, 0.18);
+        0 5px 14px rgba(var(--js-primary-rgb, 37, 99, 235), 0.18);
 }
 
 
 .btn-flow-submit:hover {
-    background: #1d4ed8;
+    background: var(--js-primary-dark, #1d4ed8);
 
     transform: translateY(-1px);
 
     box-shadow:
-        0 8px 18px rgba(37, 99, 235, 0.22);
+        0 8px 18px rgba(var(--js-primary-rgb, 37, 99, 235), 0.22);
 }
 
 
@@ -938,7 +938,7 @@
 
     margin-bottom: 28px;
 
-    color: #15284b;
+    color: var(--js-ink, #15284b);
 
     font-size: 1.35rem;
 

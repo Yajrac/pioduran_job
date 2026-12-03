@@ -22,7 +22,7 @@
 
 /* skills */
 .ap-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ap-skills li { padding: 6px 12px; border: 1px solid #bfdbfe; border-radius: 999px; background: var(--c-brand-soft); color: #1e3a8a; font-size: 13px; font-weight: 600; }
+.ap-skills li { padding: 6px 12px; border: 1px solid var(--js-tint-3, #bfdbfe); border-radius: 999px; background: var(--c-brand-soft); color: var(--js-primary-deep, #1e3a8a); font-size: 13px; font-weight: 600; }
 
 /* experience */
 .ap .ap-btn-sm { height: 34px; padding: 0 12px; font-size: 13px; }

@@ -1,5 +1,5 @@
 /* Employer overview (pages/employer-dashboard.html). Builds on company-profile-v2.css (.cp-*). */
-.ed { --c-info: #1d4ed8; --c-info-bg: #eff6ff; --c-info-line: #bfdbfe; }
+.ed { --c-info: var(--js-primary-dark, #1d4ed8); --c-info-bg: var(--js-tint, #eff6ff); --c-info-line: var(--js-tint-3, #bfdbfe); }
 .ed .cp-badge.is-info { border-color: var(--c-info-line); background: var(--c-info-bg); color: var(--c-info); }
 .ed-muted { margin: 0; color: var(--c-muted); font-size: 13px; line-height: 1.55; }
 
@@ -21,7 +21,7 @@
 .ed-bar { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; height: 100%; }
 .ed-bar-value { color: var(--c-ink-2); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ed-bar-track { display: flex; align-items: flex-end; width: 100%; max-width: 46px; height: 100%; border-radius: 8px; background: #f1f5f9; overflow: hidden; }
-.ed-bar-fill { display: block; width: 100%; min-height: 2px; border-radius: 8px 8px 0 0; background: #93c5fd; }
+.ed-bar-fill { display: block; width: 100%; min-height: 2px; border-radius: 8px 8px 0 0; background: var(--js-tint-4, #93c5fd); }
 .ed-bar.is-current .ed-bar-fill { background: var(--c-brand); }
 .ed-bar-label { color: var(--c-muted); font-size: 12px; }
 .ed-bar.is-current .ed-bar-label { color: var(--c-ink); font-weight: 700; }
@@ -49,7 +49,7 @@
 }
 .ed-pipeline a:hover { background: #f8fafc; }
 .ed-pipe-track { height: 8px; border-radius: 999px; background: #f1f5f9; overflow: hidden; }
-.ed-pipe-track span { display: block; height: 100%; border-radius: inherit; background: #93c5fd; }
+.ed-pipe-track span { display: block; height: 100%; border-radius: inherit; background: var(--js-tint-4, #93c5fd); }
 .ed-pipeline strong { color: var(--c-ink); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* time to hire */
@@ -78,11 +78,11 @@
 }
 
 /* Overview stat cards: soft pastel tints, dark text */
-.ed .cp-stat:nth-child(1) { background: #eef4fd; border-color: #d6e4f8; }
+.ed .cp-stat:nth-child(1) { background: var(--js-tint, #eef4fd); border-color: var(--js-tint-2, #d6e4f8); }
 .ed .cp-stat:nth-child(2) { background: #f3f0fb; border-color: #e0d8f3; }
 .ed .cp-stat:nth-child(3) { background: #fdf6e9; border-color: #f1e2c2; }
 .ed .cp-stat:nth-child(4) { background: #edf7f1; border-color: #d3eadb; }
-.ed .cp-stat:hover { border-color: #93c5fd; }
+.ed .cp-stat:hover { border-color: var(--js-tint-4, #93c5fd); }
 
 /* Applications per month: line + soft area chart (replaces the bar columns) */
 .ed-line { padding: 8px 4px 0 32px; }
@@ -92,23 +92,23 @@
 .ed-line-grid > span { position: absolute; right: calc(100% + 8px); top: -8px; color: #94a3b8; font-size: 11px; font-variant-numeric: tabular-nums; }
 .ed-line-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ed-line-point { position: absolute; top: 0; bottom: 0; width: 48px; margin-left: -24px; outline: none; cursor: default; }
-.ed-line-dot { position: absolute; left: 50%; top: var(--y); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border: 2px solid #fff; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 1px #2563eb; transition: transform .12s ease; }
+.ed-line-dot { position: absolute; left: 50%; top: var(--y); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border: 2px solid #fff; border-radius: 50%; background: var(--js-primary, #2563eb); box-shadow: 0 0 0 1px var(--js-primary, #2563eb); transition: transform .12s ease; }
 .ed-line-point.is-current .ed-line-dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
 .ed-line-point:hover .ed-line-dot, .ed-line-point:focus-visible .ed-line-dot { transform: scale(1.35); }
 .ed-line-point:hover::before, .ed-line-point:focus-visible::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid #cbd5e1; }
-.ed-line-value { position: absolute; left: 50%; top: var(--y); transform: translate(-50%, -26px); color: #15284b; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ed-line-value { position: absolute; left: 50%; top: var(--y); transform: translate(-50%, -26px); color: var(--js-ink, #15284b); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ed-line-tip { position: absolute; left: 50%; top: var(--y); z-index: 2; display: none; transform: translate(-50%, calc(-100% - 14px)); padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(15, 23, 42, .1); color: #334155; font-size: 12px; white-space: nowrap; text-align: center; }
-.ed-line-tip strong { color: #15284b; font-size: 14px; }
+.ed-line-tip strong { color: var(--js-ink, #15284b); font-size: 14px; }
 .ed-line-tip small { display: block; color: #64748b; font-size: 11.5px; }
 .ed-line-point:hover .ed-line-tip, .ed-line-point:focus-visible .ed-line-tip { display: block; }
 .ed-line-point:hover .ed-line-value, .ed-line-point:focus-visible .ed-line-value { visibility: hidden; }
 .ed-line-labels { position: relative; height: 20px; margin: 10px 14px 0; }
 .ed-line-labels span { position: absolute; transform: translateX(-50%); color: #64748b; font-size: 12px; }
-.ed-line-labels span.is-current { color: #15284b; font-weight: 700; }
+.ed-line-labels span.is-current { color: var(--js-ink, #15284b); font-weight: 700; }
 
 /* Hiring pipeline: one colour per stage (the label beside each bar names it) */
 .ed-pipe-track.is-pending span { background: #fbbf24; }
-.ed-pipe-track.is-reviewing span { background: #60a5fa; }
+.ed-pipe-track.is-reviewing span { background: var(--js-bright-2, #60a5fa); }
 .ed-pipe-track.is-shortlisted span { background: #a78bfa; }
 .ed-pipe-track.is-offered span { background: #2dd4bf; }
 .ed-pipe-track.is-hired span { background: #4ade80; }

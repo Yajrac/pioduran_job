@@ -29,7 +29,7 @@
         border-radius: 0px; /* Sharp edges */
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
         text-align: left;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .company-header {
@@ -52,7 +52,7 @@
 
     .company-info h1 {
         margin: 0 0 12px 0;
-        color: var(--card-green, #2563eb);
+        color: var(--card-green, var(--js-primary, #2563eb));
         font-size: 2.2rem;
         font-weight: 800;
         line-height: 1.2;
@@ -69,17 +69,17 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.95rem;
     }
 
     .company-meta-item svg {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         flex-shrink: 0;
     }
 
     .company-meta-item strong {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-weight: 600;
     }
 
@@ -89,14 +89,14 @@
     }
 
     .description h2, .positions-section-title {
-        color: var(--card-green, #2563eb);
+        color: var(--card-green, var(--js-primary, #2563eb));
         font-size: 1.35rem;
         font-weight: 700;
         margin-bottom: 12px;
     }
 
     .description p {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 1rem;
         line-height: 1.6;
     }
@@ -134,7 +134,7 @@
     }
 
     .job-card-details h3 {
-        color: var(--card-green, #2563eb);
+        color: var(--card-green, var(--js-primary, #2563eb));
         font-size: 1.2rem;
         font-weight: 700;
         margin-bottom: 8px;
@@ -150,7 +150,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.9rem;
         font-weight: 500;
     }
@@ -164,7 +164,7 @@
         align-items: center;
         gap: 6px;
         padding: 10px 20px;
-        background: var(--card-green, #2563eb);
+        background: var(--card-green, var(--js-primary, #2563eb));
         color: #ffffff;
         text-decoration: none;
         border-radius: 0px; /* Sharp edges */
@@ -176,11 +176,11 @@
     }
 
     .view-btn:hover {
-        background: var(--card-green-hover, #1d4ed8);
+        background: var(--card-green-hover, var(--js-primary-dark, #1d4ed8));
     }
 
     .empty-state {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-style: italic;
         padding: 20px 0;
     }

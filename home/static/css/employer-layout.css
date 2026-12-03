@@ -1,0 +1,162 @@
+/* Employer layout: no top header on desktop; the brand lives at the top of a
+   sidebar that can collapse to icons (state remembered per browser).
+   Phones keep the slim menu bar + slide-in drawer from employer-portal.css. */
+
+/* ---------- sidebar brand + company card (all sizes) ---------- */
+.employer-portal #employerSidebar .es-brand {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 10px; padding: 2px 4px 16px; border-bottom: 1px solid #e2e8f0;
+}
+.employer-portal .es-brand img { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; }
+.employer-portal .es-brand-text { display: grid; min-width: 0; }
+.employer-portal .es-brand-text strong {
+  color: var(--js-ink, #15284b); font-size: 14px; font-weight: 800; letter-spacing: -.2px; line-height: 1.2;
+}
+.employer-portal .es-brand-text span {
+  color: var(--js-primary, #2563eb); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.employer-portal .es-collapse {
+  display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; margin-left: auto;
+  border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #64748b; cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.employer-portal .es-collapse:hover { border-color: var(--js-tint-3, #bfdbfe); background: var(--js-tint, #eff6ff); color: var(--js-primary-dark, #1d4ed8); }
+.employer-portal .es-collapse:focus-visible { outline: 2px solid var(--js-primary-dark, #1d4ed8); outline-offset: 2px; }
+.employer-portal .es-collapse svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+
+.employer-portal #employerSidebar .es-company {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 6px; padding: 8px;
+  border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; color: inherit; text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.employer-portal #employerSidebar .es-company:hover { border-color: var(--js-tint-3, #bfdbfe); background: var(--js-tint, #eff6ff); }
+.employer-portal #employerSidebar .es-company:focus-visible { outline: 2px solid var(--js-primary-dark, #1d4ed8); outline-offset: 2px; }
+.employer-portal .es-company img,
+.employer-portal .es-company-initial {
+  width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; object-fit: cover;
+}
+.employer-portal .es-company-initial {
+  display: grid; place-items: center; background: var(--js-primary, #2563eb); color: #fff; font-weight: 800;
+}
+.employer-portal .es-company-text { display: grid; min-width: 0; }
+.employer-portal .es-company-text strong {
+  overflow: hidden; color: var(--js-ink, #15284b); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap;
+}
+.employer-portal .es-company-text small { color: #64748b; font-size: 11.5px; }
+
+/* ---------- desktop / tablet ---------- */
+@media (min-width: 769px) {
+  body.employer-portal { --header-height: 0px; }
+  .employer-portal .portal-navbar { display: none; }
+
+  html .employer-portal #employerSidebar {
+    top: 0; justify-content: flex-start; padding: 16px 12px;
+    transition: width .2s ease;
+  }
+  .employer-portal #employerSidebar .es-footer { margin-top: auto; }
+  .employer-portal .dashboard-main { min-height: 100vh; transition: margin-left .2s ease, width .2s ease; }
+
+  /* collapsed: icons only, labels become tooltips */
+  html.es-collapsed body.employer-portal { --sidebar-width: 72px; }
+  html.es-collapsed .employer-portal #employerSidebar { padding: 16px 10px; overflow: visible; }
+  html.es-collapsed .employer-portal #employerSidebar .es-brand { flex-direction: column; gap: 12px; padding: 2px 0 14px; }
+  html.es-collapsed .employer-portal .es-brand img { width: 36px; height: 36px; }
+  html.es-collapsed .employer-portal .es-brand-text,
+  html.es-collapsed .employer-portal .es-company-text { display: none; }
+  html.es-collapsed .employer-portal .es-collapse { margin: 0; }
+  html.es-collapsed .employer-portal .es-collapse svg { transform: rotate(180deg); }
+
+  html.es-collapsed .employer-portal #employerSidebar .es-group {
+    height: 1px; margin: 10px 8px; overflow: hidden; background: #e2e8f0; color: transparent; font-size: 0;
+  }
+  html.es-collapsed .employer-portal #employerSidebar .sidebar-link {
+    position: relative; justify-content: center; padding: 0;
+  }
+  html.es-collapsed .employer-portal #employerSidebar .es-company { justify-content: center; padding: 6px 0; }
+  html.es-collapsed .employer-portal #employerSidebar .es-group:first-child { display: none; }
+  html.es-collapsed .employer-portal #employerSidebar .es-footer .sidebar-link.logout-link { justify-content: center; }
+
+  html.es-collapsed .employer-portal #employerSidebar .sidebar-link > span {
+    position: absolute; left: calc(100% + 12px); top: 50%; z-index: 30; margin-top: -15px;
+    height: 30px; padding: 0 10px; border-radius: 7px; line-height: 30px;
+    background: var(--js-ink, #15284b); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease;
+  }
+  html.es-collapsed .employer-portal #employerSidebar .sidebar-link:hover > span,
+  html.es-collapsed .employer-portal #employerSidebar .sidebar-link:focus-visible > span {
+    opacity: 1; visibility: visible;
+  }
+}
+
+/* ---------- phones: drawer already shows the brand ---------- */
+@media (max-width: 768px) {
+  .employer-portal #employerSidebar .es-brand { display: none; }
+  .employer-portal #employerSidebar .es-footer { margin-top: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .employer-portal #employerSidebar, .employer-portal .dashboard-main, .employer-portal .es-collapse svg { transition: none !important; }
+}
+
+/* ---------- use the full width beside the sidebar ----------
+   Dashboards and lists stretch to fill the screen instead of sitting in a
+   centred column. Forms keep their comfortable reading width. */
+@media (min-width: 769px) {
+  .employer-portal .dashboard-main > *,
+  .employer-portal .dashboard-main .cp,
+  .employer-portal .dashboard-main .page-container,
+  .employer-portal .dashboard-main .company-profile-page,
+  .employer-portal .dashboard-main .job-editor-layout,
+  .employer-portal .dashboard-main .job-editor-layout .form-card {
+    max-width: none;
+  }
+}
+
+/* ---------- coloured sidebar: deep teal with light text ---------- */
+html .employer-portal #employerSidebar {
+  border-right: 0;
+  background: linear-gradient(180deg, var(--js-ink, #15284b) 0%, var(--js-ink-dark, #0c2340) 100%);
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+html .employer-portal #employerSidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); }
+html .employer-portal #employerSidebar::-webkit-scrollbar-track { background: transparent; }
+
+html .employer-portal #employerSidebar .es-brand { border-bottom-color: rgba(255, 255, 255, .12); }
+html .employer-portal #employerSidebar .es-brand img { padding: 2px; background: #fff; }
+html .employer-portal #employerSidebar .es-brand-text strong { color: #fff; }
+html .employer-portal #employerSidebar .es-brand-text span { color: var(--js-tint-3, #bfdbfe); }
+html .employer-portal #employerSidebar .es-collapse { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); color: #fff; }
+html .employer-portal #employerSidebar .es-collapse:hover { border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .14); color: #fff; }
+
+html .employer-portal #employerSidebar .es-group { color: rgba(255, 255, 255, .5); }
+@media (min-width: 769px) { html.es-collapsed .employer-portal #employerSidebar .es-group { background: rgba(255, 255, 255, .14); color: transparent; } }
+
+html .employer-portal #employerSidebar .sidebar-link { color: rgba(255, 255, 255, .8); }
+html .employer-portal #employerSidebar .sidebar-link .es-icon { color: rgba(255, 255, 255, .6); }
+html .employer-portal #employerSidebar .sidebar-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+html .employer-portal #employerSidebar .sidebar-link:hover .es-icon { color: #fff; }
+html .employer-portal #employerSidebar .sidebar-link.active { background: rgba(255, 255, 255, .14); color: #fff; }
+html .employer-portal #employerSidebar .sidebar-link.active .es-icon { color: var(--js-tint-4, #93c5fd); }
+html .employer-portal #employerSidebar .sidebar-link:focus-visible,
+html .employer-portal #employerSidebar .es-company:focus-visible,
+html .employer-portal #employerSidebar .es-collapse:focus-visible { outline-color: #fff; }
+
+html .employer-portal #employerSidebar .es-footer { border-top-color: rgba(255, 255, 255, .12); }
+html .employer-portal #employerSidebar .es-company { border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .07); }
+html .employer-portal #employerSidebar .es-company:hover { border-color: rgba(255, 255, 255, .26); background: rgba(255, 255, 255, .12); }
+html .employer-portal #employerSidebar .es-company-text strong { color: #fff; }
+html .employer-portal #employerSidebar .es-company-text small { color: rgba(255, 255, 255, .6); }
+html .employer-portal #employerSidebar .es-footer .sidebar-link.logout-link { color: rgba(255, 255, 255, .8); }
+html .employer-portal #employerSidebar .es-footer .sidebar-link.logout-link:hover { background: rgba(239, 68, 68, .2); color: #fecaca; }
+html .employer-portal #employerSidebar .es-footer .sidebar-link.logout-link:hover .es-icon { color: #fecaca; }
+
+/* phone drawer heading on the dark background */
+html .employer-portal #employerSidebar .employer-drawer-heading { border-bottom-color: rgba(255, 255, 255, .12); }
+html .employer-portal #employerSidebar .employer-drawer-heading strong { color: #fff; }
+html .employer-portal #employerSidebar .employer-drawer-heading span { color: var(--js-tint-3, #bfdbfe); }
+html .employer-portal #employerSidebar .employer-drawer-heading button { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); color: #fff; }
+html .employer-portal #employerSidebar .es-company img { filter: none; }

@@ -1,10 +1,10 @@
 /* Public sign-in (home/templates/pages/login.html) */
 .lg {
   --l-ink: #0f172a; --l-ink-2: #334155; --l-muted: #64748b; --l-line: #e2e8f0; --l-line-strong: #cbd5e1;
-  --l-brand: #1d4ed8; --l-brand-hover: #1e40af; --l-brand-soft: #eff6ff;
+  --l-brand: var(--js-primary-dark, #1d4ed8); --l-brand-hover: var(--js-primary-deep, #1e40af); --l-brand-soft: var(--js-tint, #eff6ff);
   --l-danger: #b91c1c; --l-danger-bg: #fef2f2; --l-danger-line: #fecaca;
   display: grid; place-items: center; min-height: calc(100vh - 240px); padding: 48px 24px;
-  background: linear-gradient(180deg, #eef4ff 0%, #f6f8fb 100%);
+  background: linear-gradient(180deg, var(--js-tint, #eef4ff) 0%, #f6f8fb 100%);
 }
 .lg-card {
   display: grid; grid-template-columns: 1fr 1.1fr; width: min(960px, 100%); overflow: hidden;
@@ -15,17 +15,17 @@
 /* info panel */
 .lg-info {
   display: flex; flex-direction: column; gap: 14px; padding: 44px 40px; color: #fff;
-  background: linear-gradient(160deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
+  background: linear-gradient(160deg, var(--js-primary, #2563eb) 0%, var(--js-primary-dark, #1d4ed8) 55%, var(--js-primary-deep, #1e3a8a) 100%);
 }
-.lg-eyebrow { margin: 0; color: #bfdbfe; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.lg-eyebrow { margin: 0; color: var(--js-tint-3, #bfdbfe); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .lg-info h1 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
-.lg-lead { margin: 0; color: #dbeafe; font-size: 15px; }
+.lg-lead { margin: 0; color: var(--js-tint-2, #dbeafe); font-size: 15px; }
 .lg-roles { display: grid; gap: 14px; margin-top: auto; padding-top: 24px; }
 .lg-role { display: flex; gap: 12px; padding: 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(255, 255, 255, .08); }
 .lg-role-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, .16); }
 .lg-role-icon svg { width: 19px; height: 19px; }
 .lg-role strong { display: block; font-size: 14px; color: #fff; }
-.lg-role span { display: block; margin-top: 2px; color: #dbeafe; font-size: 13px; line-height: 1.5; }
+.lg-role span { display: block; margin-top: 2px; color: var(--js-tint-2, #dbeafe); font-size: 13px; line-height: 1.5; }
 
 /* form panel */
 .lg-form-wrap { padding: 44px 40px; }
@@ -40,7 +40,7 @@
   color: var(--l-ink); font: inherit; font-size: 15px; transition: border-color .15s ease, box-shadow .15s ease;
 }
 .lg-field input::placeholder { color: #94a3b8; }
-.lg-field input:focus { border-color: var(--l-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); outline: none; }
+.lg-field input:focus { border-color: var(--l-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 .lg-field input[aria-invalid="true"] { border-color: var(--l-danger); box-shadow: 0 0 0 3px rgba(185, 28, 28, .1); }
 .lg-password { position: relative; }
 .lg-password input { padding-right: 52px; }
@@ -94,7 +94,7 @@
 .lg-brand img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #fff; object-fit: contain; }
 .lg-brand span { display: grid; }
 .lg-brand strong { font-size: 15px; font-weight: 800; }
-.lg-brand small { color: #bfdbfe; font-size: 12px; }
+.lg-brand small { color: var(--js-tint-2, #bfdbfe); font-size: 12px; }
 .lg :is(.lg-back, .lg-brand):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
 @media (max-width: 700px) {
   .portal-login .lg { padding: 56px 16px 32px; }
@@ -138,7 +138,7 @@
 .fp-steps { display: flex; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; counter-reset: fp; }
 .fp-steps li { flex: 1; padding-top: 8px; border-top: 3px solid var(--l-line); color: var(--l-muted); font-size: 12px; font-weight: 600; counter-increment: fp; }
 .fp-steps li::before { content: counter(fp) ". "; }
-.fp-steps li.is-done { border-color: #93c5fd; color: var(--l-ink-2); }
+.fp-steps li.is-done { border-color: var(--js-tint-4, #93c5fd); color: var(--l-ink-2); }
 .fp-steps li.is-current { border-color: var(--l-brand); color: var(--l-brand); }
 
 .lg .fp-code { font-size: 22px; font-weight: 700; letter-spacing: .4em; text-align: center; }

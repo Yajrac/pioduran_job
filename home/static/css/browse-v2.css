@@ -2,7 +2,7 @@
 .bj {
   --b-ink: #0f172a; --b-ink-2: #334155; --b-muted: #64748b;
   --b-line: #e2e8f0; --b-line-strong: #cbd5e1; --b-canvas: #f6f8fb;
-  --b-brand: #1d4ed8; --b-brand-hover: #1e40af; --b-brand-soft: #eff6ff; --b-navy: #15284b;
+  --b-brand: var(--js-primary-dark, #1d4ed8); --b-brand-hover: var(--js-primary-deep, #1e40af); --b-brand-soft: var(--js-tint, #eff6ff); --b-navy: var(--js-ink, #15284b);
   --b-amber: #b45309; --b-amber-bg: #fffbeb; --b-amber-line: #fde68a;
   --b-green: #15803d; --b-green-bg: #ecfdf3; --b-green-line: #bbf7d0;
   background: var(--b-canvas); color: var(--b-ink-2); padding-bottom: 64px;
@@ -11,7 +11,7 @@
 .bj-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 
 /* ---------- hero ---------- */
-.bj-hero { padding: 48px 0 40px; background: linear-gradient(180deg, #eef4ff 0%, var(--b-canvas) 100%); border-bottom: 1px solid var(--b-line); }
+.bj-hero { padding: 48px 0 40px; background: linear-gradient(180deg, var(--js-tint, #eef4ff) 0%, var(--b-canvas) 100%); border-bottom: 1px solid var(--b-line); }
 .bj-eyebrow { margin: 0 0 10px; color: var(--b-brand); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .bj-hero h1 { margin: 0; color: var(--b-navy); font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -.02em; }
 .bj-lead { margin: 10px 0 24px; color: var(--b-muted); font-size: 16px; }
@@ -22,7 +22,7 @@
   border: 1px solid var(--b-line-strong); border-radius: 14px; background: #fff;
   color: var(--b-ink); font: inherit; font-size: 16px; box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
 }
-.bj-search input:focus { border-color: var(--b-brand); box-shadow: 0 0 0 4px rgba(29, 78, 216, .15); outline: none; }
+.bj-search input:focus { border-color: var(--b-brand); box-shadow: 0 0 0 4px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 .bj-stats { margin: 14px 0 0; color: var(--b-muted); font-size: 13.5px; }
 .bj-stats strong { color: var(--b-ink); }
 
@@ -42,11 +42,11 @@
   background: #fff; border: 1px solid var(--b-line); border-radius: 14px; text-decoration: none;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.bj-rec:hover { border-color: #93c5fd; box-shadow: 0 6px 18px rgba(15, 23, 42, .07); }
+.bj-rec:hover { border-color: var(--js-tint-4, #93c5fd); box-shadow: 0 6px 18px rgba(15, 23, 42, .07); }
 .bj-rec-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .bj-match {
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  background: conic-gradient(var(--b-brand) calc(var(--p) * 1%), #dbeafe 0);
+  background: conic-gradient(var(--b-brand) calc(var(--p) * 1%), var(--js-tint-2, #dbeafe) 0);
 }
 .bj-match span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--b-ink); font-size: 11.5px; font-weight: 800; }
 .bj-rec-title { color: var(--b-ink); font-size: 14.5px; font-weight: 700; line-height: 1.35; }
@@ -85,7 +85,7 @@
   width: 100%; height: 40px; padding: 0 10px; border: 1px solid var(--b-line-strong); border-radius: 10px;
   background: #fff; color: var(--b-ink); font: inherit; font-size: 14px; clear: both;
 }
-.bj-select:focus { border-color: var(--b-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); outline: none; }
+.bj-select:focus { border-color: var(--b-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 .bj-clear { height: 38px; border: 1px solid var(--b-line-strong); border-radius: 10px; background: #fff; color: var(--b-ink-2); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .bj-clear:hover { border-color: #94a3b8; background: #f8fafc; }
 
@@ -101,7 +101,7 @@
   background: #fff; border: 1px solid var(--b-line); border-radius: 14px;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.bj-card:hover { border-color: #bfdbfe; box-shadow: 0 8px 22px rgba(15, 23, 42, .06); }
+.bj-card:hover { border-color: var(--js-tint-3, #bfdbfe); box-shadow: 0 8px 22px rgba(15, 23, 42, .06); }
 .bj-card[hidden] { display: none; }
 .bj-card.is-closed { opacity: .7; }
 .bj-card-main { display: flex; gap: 16px; align-items: flex-start; }
@@ -186,11 +186,11 @@
 }
 
 /* Job cards: rotating soft pastel tints, dark text */
-.bj-card:nth-child(4n+1) { background: #f4f8fe; border-color: #dce7f7; }
+.bj-card:nth-child(4n+1) { background: var(--js-tint, #f4f8fe); border-color: var(--js-tint-2, #dce7f7); }
 .bj-card:nth-child(4n+2) { background: #f3faf5; border-color: #d8ece0; }
 .bj-card:nth-child(4n+3) { background: #fef9f0; border-color: #f2e6cc; }
 .bj-card:nth-child(4n+4) { background: #f6f3fc; border-color: #e4ddf4; }
-.bj-card:hover { border-color: #bfdbfe; }
+.bj-card:hover { border-color: var(--js-tint-3, #bfdbfe); }
 .bj-card .bj-tags li:not(.bj-tag-salary) { background: rgba(255, 255, 255, .8); }
 .bj-card .bj-logo-text { background: #fff; }
 .bj-card .bj-card-foot { border-top-color: rgba(15, 23, 42, .08); }

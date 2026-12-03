@@ -18,11 +18,11 @@
 
     <style>
         :root {
-            --primary-green: #2563eb;
-            --primary-green-dark: #1d4ed8;
-            --primary-green-deep: #2563eb;
-            --primary-green-light: #dbeafe;
-            --light-green: #eff6ff;
+            --primary-green: var(--js-primary, #2563eb);
+            --primary-green-dark: var(--js-primary-dark, #1d4ed8);
+            --primary-green-deep: var(--js-primary, #2563eb);
+            --primary-green-light: var(--js-tint-2, #dbeafe);
+            --light-green: var(--js-tint, #eff6ff);
             --background: #f7f8f9;
             --white: #ffffff;
             --border-color: #e5e7eb;
@@ -85,7 +85,7 @@
             width: 100%;
             min-height: 76px;
             padding: 12px 5%;
-            background: #2563eb;
+            background: var(--js-primary, #2563eb);
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
         }
 
@@ -132,7 +132,7 @@
 
         .brand-text span {
             margin-top: 4px;
-            color: #eff6ff;
+            color: var(--js-tint, #eff6ff);
             font-size: 0.72rem;
             font-weight: 500;
             letter-spacing: 0.015em;
@@ -249,7 +249,7 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, var(--primary-green), #93c5fd);
+            background: linear-gradient(90deg, var(--primary-green), var(--js-tint-4, #93c5fd));
             content: "";
         }
 
@@ -307,7 +307,7 @@
             border: 1px solid var(--primary-green);
             background: var(--primary-green);
             color: #ffffff;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.16);
+            box-shadow: 0 4px 10px rgba(var(--js-primary-rgb, 37, 99, 235), 0.16);
         }
 
         .btn-pill-white:hover,
@@ -384,7 +384,7 @@
 
         .job-card:hover {
             transform: translateY(-3px);
-            border-color: #93c5fd;
+            border-color: var(--js-tint-4, #93c5fd);
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
         }
 
@@ -458,7 +458,7 @@
 
         .stat-card:hover {
             transform: translateY(-2px);
-            border-color: #93c5fd;
+            border-color: var(--js-tint-4, #93c5fd);
         }
 
         .stat-card .stat-num {
@@ -519,7 +519,7 @@
 
         .footer-brand p {
             max-width: 380px;
-            color: #dbeafe;
+            color: var(--js-tint-2, #dbeafe);
             font-size: 0.83rem;
             line-height: 1.8;
             overflow-wrap: anywhere;
@@ -546,7 +546,7 @@
 
         .footer-col ul a {
             display: inline-block;
-            color: #dbeafe;
+            color: var(--js-tint-2, #dbeafe);
             line-height: 1.6;
             text-decoration: none;
             overflow-wrap: anywhere;
@@ -567,7 +567,7 @@
             gap: 16px;
             padding-top: 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.2);
-            color: #dbeafe;
+            color: var(--js-tint-2, #dbeafe);
             font-size: 0.76rem;
             line-height: 1.7;
         }
@@ -710,7 +710,7 @@
                 min-height: 44px;
                 padding: 12px 14px;
                 border-radius: 7px;
-                color: #15284b;
+                color: var(--js-ink, #15284b);
                 font-size: 0.9rem;
                 font-weight: 650;
                 white-space: normal;
@@ -723,7 +723,7 @@
             }
 
             .navigation-menu a.active {
-                background: #dbeafe;
+                background: var(--js-tint-2, #dbeafe);
                 color: var(--primary-green-deep);
                 font-weight: 750;
             }
@@ -953,6 +953,7 @@
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/typography.css' %}">
     <link rel="stylesheet" href="{% static 'css/table-headers.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}?v=1">
 </head>
 
 <body class="{% block body_class %}{% endblock %}">

@@ -30,3 +30,22 @@
  mobile.addEventListener('change', () => setOpen(false));
  setOpen(false);
 })();
+
+// Desktop: collapse the sidebar to icons; remember the choice in this browser.
+(() => {
+ const button = document.getElementById('esCollapse');
+ if (!button) return;
+ const root = document.documentElement;
+ function sync() {
+  const collapsed = root.classList.contains('es-collapsed');
+  button.setAttribute('aria-expanded', String(!collapsed));
+  button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+  button.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+ }
+ button.addEventListener('click', () => {
+  root.classList.toggle('es-collapsed');
+  try { localStorage.setItem('esSidebar', root.classList.contains('es-collapsed') ? 'collapsed' : 'open'); } catch (e) {}
+  sync();
+ });
+ sync();
+})();

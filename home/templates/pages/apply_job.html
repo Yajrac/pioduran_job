@@ -53,7 +53,7 @@
 .apply-accent {
     width: 55px;
     height: 4px;
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
     border-radius: 99px;
     margin-bottom: 20px;
 }
@@ -69,7 +69,7 @@
 }
 
 .job-title {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 2rem;
     line-height: 1.2;
     font-weight: 800;
@@ -81,13 +81,13 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.95rem;
     font-weight: 500;
 }
 
 .company svg {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     flex-shrink: 0;
 }
 
@@ -107,21 +107,21 @@
     padding: 17px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid var(--js-primary, #2563eb);
     border-radius: 10px;
     transition: all 0.25s ease;
 }
 
 .info-card:hover {
-    background: #f1f5fd;
-    border-color: #bfdbfe;
+    background: var(--js-tint, #f1f5fd);
+    border-color: var(--js-tint-3, #bfdbfe);
     transform: translateY(-2px);
 }
 
 .info-card strong {
     display: block;
     margin-bottom: 7px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -130,7 +130,7 @@
 
 .info-card span {
     display: block;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.88rem;
     font-weight: 700;
     line-height: 1.4;
@@ -147,7 +147,7 @@
 
 .section-title {
     margin: 0;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 1.18rem;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -155,7 +155,7 @@
 
 .section-subtitle {
     margin-top: 5px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.78rem;
 }
 
@@ -186,7 +186,7 @@
 }
 
 .resume-box > strong {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.76rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -201,7 +201,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.72rem;
     font-weight: 700;
 }
@@ -219,7 +219,7 @@
     align-items: center;
     gap: 7px;
     width: fit-content;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     text-decoration: none;
     font-size: 0.82rem;
     font-weight: 700;
@@ -227,7 +227,7 @@
 }
 
 .resume-box a.document-link:hover {
-    color: #1d4ed8;
+    color: var(--js-primary-dark, #1d4ed8);
     text-decoration: underline;
 }
 
@@ -253,7 +253,7 @@
 .upload-label {
     display: block;
     margin-top: 6px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.70rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -267,10 +267,10 @@
 .file-input {
     width: 100%;
     padding: 10px;
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--js-tint-3, #bfdbfe);
     border-radius: 8px;
     background: #ffffff;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-family: inherit;
     font-size: 0.78rem;
     cursor: pointer;
@@ -279,13 +279,13 @@
 }
 
 .file-input:hover {
-    border-color: #2563eb;
+    border-color: var(--js-primary, #2563eb);
 }
 
 .file-input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    border-color: var(--js-primary, #2563eb);
+    box-shadow: 0 0 0 3px rgba(var(--js-bright-rgb, 59, 130, 246), 0.12);
 }
 
 .file-input::file-selector-button {
@@ -293,7 +293,7 @@
     border-radius: 6px;
     padding: 7px 12px;
     margin-right: 10px;
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
     color: #ffffff;
     font-family: inherit;
     font-size: 0.72rem;
@@ -302,7 +302,7 @@
 }
 
 .file-input::file-selector-button:hover {
-    background: #1d4ed8;
+    background: var(--js-primary-dark, #1d4ed8);
 }
 
 /* =========================================================
@@ -315,9 +315,9 @@
     gap: 8px;
     padding: 9px 11px;
     background: #ffffff;
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--js-tint-3, #bfdbfe);
     border-radius: 8px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.74rem;
     word-break: break-all;
 }
@@ -331,7 +331,7 @@
 ========================================================= */
 
 .upload-help {
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.70rem;
     line-height: 1.45;
 }
@@ -353,7 +353,7 @@
 .form-group label {
     display: block;
     margin-bottom: 9px;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-size: 0.76rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -376,7 +376,7 @@
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     background: #f8fafc;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     font-family: inherit;
     font-size: 0.85rem;
     line-height: 1.6;
@@ -390,9 +390,9 @@
 }
 
 .form-group textarea:focus {
-    border-color: #3b82f6;
+    border-color: var(--js-bright, #3b82f6);
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    box-shadow: 0 0 0 3px rgba(var(--js-bright-rgb, 59, 130, 246), 0.12);
 }
 
 /* =========================================================
@@ -422,7 +422,7 @@
     border-radius: 99px;
     background: #f1f5f9;
     border: 1px solid #e2e8f0;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 600;
@@ -431,7 +431,7 @@
 
 .btn-back:hover {
     background: #e2e8f0;
-    color: #15284b;
+    color: var(--js-ink, #15284b);
     transform: translateY(-1px);
 }
 
@@ -450,22 +450,22 @@
     justify-content: center;
     gap: 8px;
     padding: 11px 23px;
-    border: 1px solid #60a5fa;
+    border: 1px solid var(--js-bright-2, #60a5fa);
     border-radius: 99px;
-    background: #2563eb;
+    background: var(--js-primary, #2563eb);
     color: #ffffff;
     cursor: pointer;
     font-family: inherit;
     font-size: 0.80rem;
     font-weight: 700;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.20);
+    box-shadow: 0 8px 20px rgba(var(--js-primary-rgb, 37, 99, 235), 0.20);
     transition: all 0.25s ease;
 }
 
 .btn-submit:hover {
-    background: #1d4ed8;
-    border-color: #2563eb;
-    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.28);
+    background: var(--js-primary-dark, #1d4ed8);
+    border-color: var(--js-primary, #2563eb);
+    box-shadow: 0 10px 25px rgba(var(--js-primary-rgb, 37, 99, 235), 0.28);
     transform: translateY(-2px);
 }
 
