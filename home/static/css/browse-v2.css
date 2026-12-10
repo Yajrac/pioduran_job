@@ -191,7 +191,7 @@
 .bj-card:nth-child(4n+3) { background: #fef9f0; border-color: #f2e6cc; }
 .bj-card:nth-child(4n+4) { background: #f6f3fc; border-color: #e4ddf4; }
 .bj-card:hover { border-color: var(--js-tint-3, #bfdbfe); }
-.bj-card .bj-tags li:not(.bj-tag-salary) { background: rgba(255, 255, 255, .8); }
+.bj-card .bj-tags li:not(.bj-tag-salary) { background: var(--dk-surface, #fff); }
 .bj-card .bj-logo-text { background: var(--dk-surface, #fff); }
 .bj-card .bj-card-foot { border-top-color: rgba(15, 23, 42, .08); }
 
@@ -334,3 +334,7 @@ a.bj-me-stats:hover { background: var(--dk-surface-2, #f8fafc); }
   .bj-toolbar-end { width: 100%; justify-content: space-between; }
 }
 .bj-toolbar .bj-search { max-width: none; }
+
+/* profile card without the coloured banner */
+.bj-me-head { margin-top: 0; padding-top: 22px; }
+.bj-me-photo { border: 1px solid var(--b-line); box-shadow: none; }
