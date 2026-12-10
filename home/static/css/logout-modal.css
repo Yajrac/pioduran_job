@@ -1,12 +1,12 @@
-.portal-logout-dialog { box-sizing:border-box; margin:auto; width:calc(100% - 32px); max-width:420px; padding:28px; border:1px solid #dfe2e8; border-radius:16px; background:#fff; color:var(--js-ink, #15284b); font-family:inherit; box-shadow:0 24px 80px #102f2433; }
+.portal-logout-dialog { box-sizing:border-box; margin:auto; width:calc(100% - 32px); max-width:420px; padding:28px; border:1px solid var(--dk-line, #dfe2e8); border-radius:16px; background:var(--dk-surface, #fff); color:var(--js-ink, #15284b); font-family:inherit; box-shadow:0 24px 80px #102f2433; }
 .portal-logout-dialog::backdrop { background:#102a2266; backdrop-filter:blur(3px); }
 .portal-logout-icon { display:grid; place-items:center; width:48px; height:48px; margin-bottom:20px; border-radius:12px; background:#e7ecf4; color:var(--js-ink, #15284b); }
 .portal-logout-icon svg { width:24px; height:24px; }
 .portal-logout-dialog h2 { margin:0 0 12px; font-size:20px; letter-spacing:-.4px; }
 .portal-logout-dialog p { margin:0; color:var(--js-ink, #15284b); font-size:13px; line-height:1.9; }
 .portal-logout-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:26px; }
-.portal-logout-actions button { min-height:42px; padding:10px 18px; border:1px solid #d9dde4; border-radius:8px; background:#fff; color:var(--js-ink, #15284b); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
-.portal-logout-actions button:hover { background:#f1f3f6; }
+.portal-logout-actions button { min-height:42px; padding:10px 18px; border:1px solid var(--dk-line, #d9dde4); border-radius:8px; background:var(--dk-surface, #fff); color:var(--js-ink, #15284b); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.portal-logout-actions button:hover { background:var(--dk-surface-2, #f1f3f6); }
 .portal-logout-actions #portalLogoutConfirm { background:var(--js-primary, #2563eb); color:#fff; border-color:var(--js-primary, #2563eb); }
 .portal-logout-actions #portalLogoutConfirm:hover { background:var(--js-primary-dark, #1d4ed8); }
 .portal-logout-actions button:disabled { opacity:.6; cursor:wait; }

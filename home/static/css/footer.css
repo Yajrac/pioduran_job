@@ -21,8 +21,8 @@
 
 /* Compact footer (home_base.html .pf) - overrides the older footer styles */
 body .site-footer.portal-footer.pf {
-  margin: 0; padding: 0; background: #fff; color: #475569;
-  border-top: 1px solid #e2e8f0; box-shadow: none;
+  margin: 0; padding: 0; background: var(--dk-surface, #fff); color: var(--dk-text-2, #475569);
+  border-top: 1px solid var(--dk-line, #e2e8f0); box-shadow: none;
 }
 body .site-footer.pf .pf-inner { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 body .site-footer.pf .pf-top {
@@ -33,15 +33,15 @@ body .site-footer.pf .pf-brand { display: flex; align-items: center; gap: 10px; 
 body .site-footer.pf .pf-brand img { width: 32px; height: 32px; border-radius: 50%; }
 body .site-footer.pf .pf-brand span { display: grid; line-height: 1.25; }
 body .site-footer.pf .pf-brand strong { font-size: 14px; font-weight: 700; color: var(--js-ink, #15284b); }
-body .site-footer.pf .pf-brand small { font-size: 12px; color: #64748b; }
+body .site-footer.pf .pf-brand small { font-size: 12px; color: var(--dk-muted, #64748b); }
 body .site-footer.pf .pf-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-body .site-footer.pf .pf-links a { color: #334155; font-size: 13.5px; font-weight: 500; text-decoration: none; }
+body .site-footer.pf .pf-links a { color: var(--dk-text-2, #334155); font-size: 13.5px; font-weight: 500; text-decoration: none; }
 body .site-footer.pf .pf-links a:hover { color: var(--js-primary-dark, #1d4ed8); text-decoration: underline; }
 body .site-footer.pf .pf-bottom {
   display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap;
-  padding: 12px 0 16px; border-top: 1px solid #eef2f6;
+  padding: 12px 0 16px; border-top: 1px solid var(--dk-line, #eef2f6);
 }
-body .site-footer.pf .pf-bottom p { margin: 0; color: #64748b; font-size: 12.5px; }
+body .site-footer.pf .pf-bottom p { margin: 0; color: var(--dk-muted, #64748b); font-size: 12.5px; }
 body .site-footer.pf a:focus-visible { outline: 2px solid var(--js-primary-dark, #1d4ed8); outline-offset: 2px; }
 @media (max-width: 640px) {
   body .site-footer.pf .pf-inner { width: calc(100% - 32px); }
@@ -58,7 +58,7 @@ body:has(> footer.site-footer.pf) > footer.site-footer.pf { flex-shrink: 0; widt
 /* One row: brand on the left, copyright on the right (no repeated nav links) */
 body .site-footer.pf .pf-top { padding: 16px 0; }
 body .site-footer.pf .pf-meta { display: grid; gap: 2px; text-align: right; }
-body .site-footer.pf .pf-meta p { margin: 0; color: #64748b; font-size: 12.5px; }
+body .site-footer.pf .pf-meta p { margin: 0; color: var(--dk-muted, #64748b); font-size: 12.5px; }
 @media (max-width: 640px) {
   body .site-footer.pf .pf-meta { text-align: left; }
 }

@@ -44,7 +44,7 @@
 
         box-sizing: border-box;
 
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
     }
 
 
@@ -152,7 +152,7 @@
 
         max-width: 370px;
 
-        color: var(--text-muted);
+        color: var(--dk-muted, var(--text-muted));
 
         font-size: 0.9rem;
 
@@ -250,7 +250,7 @@
 
         border-radius: 9px;
 
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
 
         color: var(--text);
 
@@ -275,7 +275,7 @@
 
 
     .otp-box:hover {
-        border-color: #cbd5e1;
+        border-color: var(--dk-line, #cbd5e1);
     }
 
 
@@ -381,9 +381,9 @@
 
         padding-top: 18px;
 
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid var(--dk-line, #f1f5f9);
 
-        color: var(--text-muted) !important;
+        color: var(--dk-muted, var(--text-muted)) !important;
 
         font-size: 0.78rem !important;
 

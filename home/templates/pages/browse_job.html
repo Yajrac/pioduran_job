@@ -6,7 +6,7 @@
 {% block main_class %}portal-main{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
-<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=7">
 {% endblock %}
 
 {% block content %}
@@ -18,48 +18,53 @@
             <p class="bj-eyebrow">PESO Pio Duran &middot; Job Board</p>
             <h1 id="bj-title">Find work in Pio Duran</h1>
             <p class="bj-lead">Browse approved vacancies from local employers and apply online.</p>
-            <label class="bj-search">
-                <span class="visually-hidden">Search jobs</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input type="search" id="liveSearch" placeholder="Search job title, company, skill, or location" autocomplete="off">
-            </label>
+            <div class="bj-search-wrap">
+                <label class="bj-search">
+                    <span class="visually-hidden">Search jobs</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" id="liveSearch" placeholder="Search job title, company, skill, or location" autocomplete="off"
+                           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest">
+                </label>
+                <div class="bj-suggest" id="searchSuggest" role="listbox" aria-label="Search suggestions" hidden></div>
+            </div>
             <p class="bj-stats"><strong>{{ job|length }}</strong> job{{ job|length|pluralize }} &middot; <strong>{{ browse_filters.employers|length }}</strong> employer{{ browse_filters.employers|length|pluralize }}</p>
         </div>
     </section>
 
     <div class="bj-wrap bj-body">
 
-        <!-- ================= Recommendations (applicants) ================= -->
-        {% if request.user.is_authenticated and request.user.role == "applicant" %}
-        <section class="bj-recs" aria-labelledby="bj-recs-title">
-            <header class="bj-section-head">
-                <div>
-                    <h2 id="bj-recs-title">Recommended for you</h2>
-                    <p>Based on the skills and experience in your profile.</p>
-                </div>
-                <a href="{% url 'review-resume-skills' %}" class="bj-link">Update my skills &rarr;</a>
-            </header>
-            {% if recommended_jobs %}
-            <div class="bj-recs-row">
-                {% for rec in recommended_jobs %}{% with i=rec.job %}
-                <a class="bj-rec" href="{% url 'job_details' i.id %}">
-                    <div class="bj-rec-top">
-                        <span class="bj-match" style="--p:{{ rec.score }}" aria-label="{{ rec.score }} percent match"><span>{{ rec.score }}%</span></span>
-                        {% if i.id in applied_job_ids %}<span class="bj-applied">Applied</span>{% endif %}
-                    </div>
-                    <strong class="bj-rec-title">{{ i.title }}</strong>
-                    <span class="bj-rec-company">{{ i.employer.company_name }}</span>
-                    {% if rec.matched_skills %}<span class="bj-rec-skills">{{ rec.matched_skills|join:', '|truncatechars:60 }}</span>{% endif %}
-                </a>
-                {% endwith %}{% endfor %}
-            </div>
-            {% else %}
-            <p class="bj-muted-box">No matching jobs yet. Add more skills to your profile to get recommendations.</p>
-            {% endif %}
-        </section>
-        {% endif %}
-
         <div class="bj-grid">
+
+            <div class="bj-side">
+            {% if profile_card %}{% with me=card_applicant card=profile_card %}
+            <!-- ================= Profile card (applicants) ================= -->
+            <section class="bj-me" aria-label="Your profile">
+                <div class="bj-me-cover" aria-hidden="true"></div>
+                <a class="bj-me-head" href="{% url 'applicant-profile' %}">
+                    {% if me.profile_photo %}<img class="bj-me-photo" src="{{ me.profile_photo.url }}" alt="" width="72" height="72">
+                    {% else %}<span class="bj-me-photo bj-me-initials" aria-hidden="true">{{ me.first_name|first|upper }}{{ me.last_name|first|upper }}</span>{% endif %}
+                    <strong class="bj-me-name">{{ me.first_name }} {{ me.last_name }}</strong>
+                    <span class="bj-me-headline">{{ card.headline|default:"Job seeker" }} &middot; Pio Duran</span>
+                </a>
+                <div class="bj-me-block">
+                    <div class="bj-me-row"><span>Profile strength</span><strong>{{ card.profile_completion }}%</strong></div>
+                    <div class="bj-me-bar" role="progressbar" aria-label="Profile strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ card.profile_completion }}"><span style="width:{{ card.profile_completion }}%"></span></div>
+                    {% if card.profile_completion < 100 %}<a class="bj-me-link" href="{% url 'edit-applicant-profile' %}">Complete your profile</a>{% endif %}
+                </div>
+                <a class="bj-me-block bj-me-stats" href="{% url 'my-applications' %}">
+                    <span><strong>{{ card.stats.applied }}</strong>Applied</span>
+                    <span><strong>{{ card.stats.shortlisted }}</strong>Shortlisted</span>
+                    <span><strong>{{ card.stats.offers }}</strong>Offers</span>
+                </a>
+                <div class="bj-me-block bj-me-skills">
+                    <span class="bj-me-label">Top skills</span>
+                    {% if card.skill_tags %}
+                    <ul>{% for s in card.skill_tags|slice:":3" %}<li>{{ s }}</li>{% endfor %}</ul>
+                    {% else %}<p>No skills yet.</p>{% endif %}
+                    <a class="bj-me-link" href="{% url 'review-resume-skills' %}">Update skills</a>
+                </div>
+            </section>
+            {% endwith %}{% endif %}
 
             <!-- ================= Filters ================= -->
             <aside class="bj-filters" aria-label="Filters">
@@ -68,8 +73,9 @@
                     <div class="bj-filters-body">
                         <fieldset class="bj-fieldset">
                             <legend>Category</legend>
+                            <label class="bj-check"><input type="radio" name="category" value="" checked><span>All categories</span><em>{{ job|length }}</em></label>
                             {% for item, count in browse_filters.categories %}
-                            <label class="bj-check"><input type="checkbox" name="category" value="{{ item.0 }}"><span>{{ item.1 }}</span><em>{{ count }}</em></label>
+                            <label class="bj-check"><input type="radio" name="category" value="{{ item.0 }}"><span>{{ item.1 }}</span><em>{{ count }}</em></label>
                             {% endfor %}
                         </fieldset>
                         <fieldset class="bj-fieldset">
@@ -93,8 +99,40 @@
                     </div>
                 </details>
             </aside>
+            </div>
 
             <!-- ================= Results ================= -->
+            <div class="bj-main">
+                <!-- ================= Recommendations (applicants) ================= -->
+                {% if request.user.is_authenticated and request.user.role == "applicant" %}
+                <section class="bj-recs" aria-labelledby="bj-recs-title">
+                    <header class="bj-section-head">
+                        <div>
+                            <h2 id="bj-recs-title">Recommended for you</h2>
+                            <p>Based on the skills and experience in your profile.</p>
+                        </div>
+                        <a href="{% url 'review-resume-skills' %}" class="bj-link">Update my skills &rarr;</a>
+                    </header>
+                    {% if recommended_jobs %}
+                    <div class="bj-recs-row">
+                        {% for rec in recommended_jobs %}{% with i=rec.job %}
+                        <a class="bj-rec" href="{% url 'job_details' i.id %}">
+                            <div class="bj-rec-top">
+                                <span class="bj-match" style="--p:{{ rec.score }}" aria-label="{{ rec.score }} percent match"><span>{{ rec.score }}%</span></span>
+                                {% if i.id in applied_job_ids %}<span class="bj-applied">Applied</span>{% endif %}
+                            </div>
+                            <strong class="bj-rec-title">{{ i.title }}</strong>
+                            <span class="bj-rec-company">{{ i.employer.company_name }}</span>
+                            {% if rec.matched_skills %}<span class="bj-rec-skills">{{ rec.matched_skills|join:', '|truncatechars:60 }}</span>{% endif %}
+                        </a>
+                        {% endwith %}{% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="bj-muted-box">No matching jobs yet. Add more skills to your profile to get recommendations.</p>
+                    {% endif %}
+                </section>
+                {% endif %}
+
             <section class="bj-results" aria-labelledby="bj-results-title">
                 <header class="bj-results-head">
                     <h2 id="bj-results-title"><span id="jobsCount">{{ job|length }}</span> job<span id="jobsPlural">{{ job|length|pluralize }}</span> found</h2>
@@ -111,6 +149,10 @@
                     {% for i in job %}
                     <article class="bj-card{% if i.days_left != None and i.days_left < 0 %} is-closed{% endif %}"
                         data-company="{{ i.employer.company_name|lower }}"
+                        data-company-name="{{ i.employer.company_name }}"
+                        data-title="{{ i.title }}"
+                        data-skills="{{ i.required_skills }}"
+                        data-location="{{ i.location }}"
                         data-category="{{ i.category }}"
                         data-type="{{ i.job_type }}"
                         data-salary="{{ i.salary_monthly_estimate }}"
@@ -165,6 +207,7 @@
                     <p>Try another keyword, or <button type="button" class="bj-inline-btn" data-clear>clear all filters</button>.</p>
                 </div>
             </section>
+            </div>
         </div>
     </div>
 </div>
@@ -183,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterCount = document.getElementById('filterCount');
     const filtersBox = document.querySelector('.bj-filters-box');
 
-    const checked = name => Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(i => i.value);
+    const checked = name => Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(i => i.value).filter(Boolean);
 
     function apply() {
         const q = (search.value || '').toLowerCase().trim();
@@ -217,6 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function clearAll() {
         document.querySelectorAll('.bj-filters input[type="checkbox"]').forEach(i => { i.checked = false; });
+        document.querySelector('input[name="category"][value=""]').checked = true;
         employer.value = '';
         search.value = '';
         apply();
@@ -226,9 +270,100 @@ document.addEventListener('DOMContentLoaded', function () {
     search.addEventListener('input', apply);
     employer.addEventListener('change', apply);
     sort.addEventListener('change', order);
-    document.querySelectorAll('.bj-filters input[type="checkbox"]').forEach(i => i.addEventListener('change', apply));
+    document.querySelectorAll('.bj-filters input[type="checkbox"], .bj-filters input[type="radio"]').forEach(i => i.addEventListener('change', apply));
     document.getElementById('clearFilters').addEventListener('click', clearAll);
     document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', clearAll));
+
+    // ---------- keyword suggestions while typing ----------
+    const box = document.getElementById('searchSuggest');
+    const GROUPS = [['title', 'Job title'], ['skill', 'Skill'], ['company', 'Company'], ['location', 'Location']];
+    const pool = { title: new Map(), skill: new Map(), company: new Map(), location: new Map() };
+    function add(group, text) {
+        text = (text || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 2) return;
+        const key = text.toLowerCase();
+        const item = pool[group].get(key) || { text: text, count: 0 };
+        item.count++;
+        pool[group].set(key, item);
+    }
+    function place(text) {
+        // "Purok 2, Barangay Caratagan, Pio Duran, Albay" -> "Barangay Caratagan"
+        const parts = (text || '').split(',').map(s => s.trim()).filter(Boolean);
+        return parts.find(s => /^(barangay|brgy\.?)\s/i.test(s)) || parts[0] || '';
+    }
+    cards.forEach(function (card) {
+        add('title', card.dataset.title);
+        add('company', card.dataset.companyName);
+        add('location', place(card.dataset.location));
+        new Set((card.dataset.skills || '').split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(Boolean))
+            .forEach(s => add('skill', s.charAt(0).toUpperCase() + s.slice(1)));
+    });
+
+    let options = [], active = -1;
+    const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function mark(text, q) {
+        const i = text.toLowerCase().indexOf(q);
+        if (i < 0) return esc(text);
+        return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+    }
+    function closeSuggest() {
+        box.hidden = true; box.innerHTML = ''; options = []; active = -1;
+        search.setAttribute('aria-expanded', 'false');
+        search.removeAttribute('aria-activedescendant');
+    }
+    function showSuggest() {
+        const q = (search.value || '').toLowerCase().trim();
+        if (q.length < 2) { closeSuggest(); return; }
+        let html = '', left = 8, n = 0;
+        options = [];
+        GROUPS.forEach(function ([group, label]) {
+            if (left <= 0) return;
+            const hits = Array.from(pool[group].values())
+                .filter(item => item.text.toLowerCase().includes(q))
+                .sort((a, b) => (b.text.toLowerCase().startsWith(q) - a.text.toLowerCase().startsWith(q)) || b.count - a.count || a.text.localeCompare(b.text))
+                .slice(0, Math.min(3, left));
+            if (!hits.length) return;
+            left -= hits.length;
+            html += '<div class="bj-suggest-group" role="presentation">' + label + '</div>';
+            hits.forEach(function (item) {
+                const id = 'suggest-' + n++;
+                options.push(item.text);
+                html += '<div class="bj-suggest-item" role="option" id="' + id + '" aria-selected="false" data-value="' + esc(item.text) + '">'
+                     + '<span>' + mark(item.text, q) + '</span><em>' + item.count + ' job' + (item.count === 1 ? '' : 's') + '</em></div>';
+            });
+        });
+        if (!options.length) html = '<p class="bj-suggest-empty">No matching keywords.</p>';
+        box.innerHTML = html; box.hidden = false; active = -1;
+        search.setAttribute('aria-expanded', 'true');
+        search.removeAttribute('aria-activedescendant');
+    }
+    function highlight(index) {
+        const items = box.querySelectorAll('.bj-suggest-item');
+        if (!items.length) return;
+        active = (index + items.length) % items.length;
+        items.forEach((el, i) => el.setAttribute('aria-selected', String(i === active)));
+        search.setAttribute('aria-activedescendant', items[active].id);
+        items[active].scrollIntoView({ block: 'nearest' });
+    }
+    function choose(value) {
+        search.value = value;
+        closeSuggest();
+        apply();
+    }
+    search.addEventListener('input', showSuggest);
+    search.addEventListener('focus', showSuggest);
+    search.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown') { event.preventDefault(); if (box.hidden) showSuggest(); highlight(active + 1); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); highlight(active - 1); }
+        else if (event.key === 'Enter') { if (active >= 0) { event.preventDefault(); choose(options[active]); } else closeSuggest(); }
+        else if (event.key === 'Escape') { if (!box.hidden) { event.preventDefault(); closeSuggest(); } }
+    });
+    box.addEventListener('mousedown', event => event.preventDefault());   // keep focus in the input
+    box.addEventListener('click', function (event) {
+        const item = event.target.closest('.bj-suggest-item');
+        if (item) choose(item.dataset.value);
+    });
+    search.addEventListener('blur', closeSuggest);
 
     // Filters start collapsed on small screens
     if (window.matchMedia('(max-width: 900px)').matches) filtersBox.open = false;

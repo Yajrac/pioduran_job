@@ -1,6 +1,6 @@
 /* Public sign-in (home/templates/pages/login.html) */
 .lg {
-  --l-ink: #0f172a; --l-ink-2: #334155; --l-muted: #64748b; --l-line: #e2e8f0; --l-line-strong: #cbd5e1;
+  --l-ink: var(--dk-text, #0f172a); --l-ink-2: var(--dk-text-2, #334155); --l-muted: var(--dk-muted, #64748b); --l-line: var(--dk-line, #e2e8f0); --l-line-strong: var(--dk-line-strong, #cbd5e1);
   --l-brand: var(--js-primary-dark, #1d4ed8); --l-brand-hover: var(--js-primary-deep, #1e40af); --l-brand-soft: var(--js-tint, #eff6ff);
   --l-danger: #b91c1c; --l-danger-bg: #fef2f2; --l-danger-line: #fecaca;
   display: grid; place-items: center; min-height: calc(100vh - 240px); padding: 48px 24px;
@@ -8,7 +8,7 @@
 }
 .lg-card {
   display: grid; grid-template-columns: 1fr 1.1fr; width: min(960px, 100%); overflow: hidden;
-  background: #fff; border: 1px solid var(--l-line); border-radius: 20px;
+  background: var(--dk-surface, #fff); border: 1px solid var(--l-line); border-radius: 20px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 20px 48px rgba(15, 23, 42, .08);
 }
 
@@ -36,10 +36,10 @@
 .lg-field label { color: var(--l-ink-2); font-size: 13px; font-weight: 600; }
 .lg-field input {
   width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box;
-  border: 1px solid var(--l-line-strong); border-radius: 12px; background: #fff;
+  border: 1px solid var(--l-line-strong); border-radius: 12px; background: var(--dk-surface, #fff);
   color: var(--l-ink); font: inherit; font-size: 15px; transition: border-color .15s ease, box-shadow .15s ease;
 }
-.lg-field input::placeholder { color: #94a3b8; }
+.lg-field input::placeholder { color: var(--dk-muted, #94a3b8); }
 .lg-field input:focus { border-color: var(--l-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 .lg-field input[aria-invalid="true"] { border-color: var(--l-danger); box-shadow: 0 0 0 3px rgba(185, 28, 28, .1); }
 .lg-password { position: relative; }
@@ -48,7 +48,7 @@
   position: absolute; top: 50%; right: 6px; display: grid; place-items: center; width: 38px; height: 38px; transform: translateY(-50%);
   border: 0; border-radius: 9px; background: transparent; color: var(--l-muted); cursor: pointer;
 }
-.lg-reveal:hover { background: #f1f5f9; color: var(--l-ink); }
+.lg-reveal:hover { background: var(--dk-surface-2, #f1f5f9); color: var(--l-ink); }
 .lg-reveal svg { width: 19px; height: 19px; }
 .lg .login-field-error { color: var(--l-danger); font-size: 12.5px; font-weight: 500; }
 .lg .login-field-error:empty { display: none; }
@@ -60,10 +60,10 @@
 }
 .lg-submit:hover:not(:disabled) { background: var(--l-brand-hover); }
 .lg-submit:disabled { opacity: .7; cursor: not-allowed; }
-.lg .login-spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; border-radius: 50%; animation: lg-spin .7s linear infinite; }
+.lg .login-spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .45); border-top-color: var(--dk-surface, #fff); border-radius: 50%; animation: lg-spin .7s linear infinite; }
 @keyframes lg-spin { to { transform: rotate(360deg); } }
 
-.lg-register { display: grid; gap: 10px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #eef2f6; color: var(--l-muted); font-size: 13.5px; }
+.lg-register { display: grid; gap: 10px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--dk-line, #eef2f6); color: var(--l-muted); font-size: 13.5px; }
 .lg-register-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .lg-register-links a {
   display: flex; align-items: center; justify-content: center; height: 42px; padding: 0 12px;
@@ -91,7 +91,7 @@
 }
 .lg-back:hover { color: var(--l-brand); }
 .lg-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: #fff; text-decoration: none; }
-.lg-brand img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #fff; object-fit: contain; }
+.lg-brand img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: var(--dk-surface, #fff); object-fit: contain; }
 .lg-brand span { display: grid; }
 .lg-brand strong { font-size: 15px; font-weight: 800; }
 .lg-brand small { color: var(--js-tint-2, #bfdbfe); font-size: 12px; }

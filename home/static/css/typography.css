@@ -3,10 +3,10 @@
 html { scroll-behavior:smooth; scroll-padding-top:100px; scrollbar-gutter:stable; }
 * { scrollbar-width:thin; scrollbar-color:var(--js-primary, #2563eb) #f0f2f5; }
 *::-webkit-scrollbar { width:8px; height:8px; }
-*::-webkit-scrollbar-track { background:#f0f2f5; }
-*::-webkit-scrollbar-thumb { background:var(--js-primary, #2563eb); border:2px solid #f0f2f5; border-radius:999px; }
+*::-webkit-scrollbar-track { background:var(--dk-surface-2, #f0f2f5); }
+*::-webkit-scrollbar-thumb { background:var(--js-primary, #2563eb); border:2px solid var(--dk-line, #f0f2f5); border-radius:999px; }
 *::-webkit-scrollbar-thumb:hover { background:var(--js-primary-dark, #1d4ed8); }
-*::-webkit-scrollbar-corner { background:#f0f2f5; }
+*::-webkit-scrollbar-corner { background:var(--dk-surface-2, #f0f2f5); }
 @media(prefers-reduced-motion:reduce) { html,html * { scroll-behavior:auto!important; } }
 body { font-family:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
 body.portal-home { font-family:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }

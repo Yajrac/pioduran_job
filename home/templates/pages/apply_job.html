@@ -36,8 +36,8 @@
 .apply-card {
     width: 100%;
     max-width: 920px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--dk-surface, #ffffff);
+    border: 1px solid var(--dk-line, #e2e8f0);
     border-radius: 16px;
     padding: 36px;
     box-shadow:
@@ -65,7 +65,7 @@
 .job-header-section {
     padding-bottom: 24px;
     margin-bottom: 24px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--dk-line, #e2e8f0);
 }
 
 .job-title {
@@ -105,8 +105,8 @@
 .info-card {
     min-width: 0;
     padding: 17px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--dk-surface-2, #f8fafc);
+    border: 1px solid var(--dk-line, #e2e8f0);
     border-left: 4px solid var(--js-primary, #2563eb);
     border-radius: 10px;
     transition: all 0.25s ease;
@@ -241,7 +241,7 @@
 
 .no-doc-text {
     display: block;
-    color: #94a3b8;
+    color: var(--dk-muted, #94a3b8);
     font-size: 0.78rem;
     font-style: italic;
 }
@@ -269,7 +269,7 @@
     padding: 10px;
     border: 1px solid var(--js-tint-3, #bfdbfe);
     border-radius: 8px;
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     color: var(--js-ink, #15284b);
     font-family: inherit;
     font-size: 0.78rem;
@@ -314,7 +314,7 @@
     align-items: center;
     gap: 8px;
     padding: 9px 11px;
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     border: 1px solid var(--js-tint-3, #bfdbfe);
     border-radius: 8px;
     color: var(--js-ink, #15284b);
@@ -338,7 +338,7 @@
 
 .file-limit {
     margin-top: 1px;
-    color: #94a3b8;
+    color: var(--dk-muted, #94a3b8);
     font-size: 0.68rem;
 }
 
@@ -361,7 +361,7 @@
 }
 
 .optional-label {
-    color: #94a3b8;
+    color: var(--dk-muted, #94a3b8);
     font-size: 0.68rem;
     font-weight: 500;
     text-transform: none;
@@ -373,9 +373,9 @@
     min-height: 135px;
     padding: 14px;
     resize: vertical;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--dk-line, #cbd5e1);
     border-radius: 10px;
-    background: #f8fafc;
+    background: var(--dk-surface-2, #f8fafc);
     color: var(--js-ink, #15284b);
     font-family: inherit;
     font-size: 0.85rem;
@@ -386,12 +386,12 @@
 }
 
 .form-group textarea::placeholder {
-    color: #94a3b8;
+    color: var(--dk-muted, #94a3b8);
 }
 
 .form-group textarea:focus {
     border-color: var(--js-bright, #3b82f6);
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     box-shadow: 0 0 0 3px rgba(var(--js-bright-rgb, 59, 130, 246), 0.12);
 }
 
@@ -406,7 +406,7 @@
     gap: 14px;
     margin-top: 28px;
     padding-top: 24px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--dk-line, #e2e8f0);
 }
 
 /* =========================================================
@@ -420,8 +420,8 @@
     gap: 8px;
     padding: 10px 19px;
     border-radius: 99px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: var(--dk-surface-2, #f1f5f9);
+    border: 1px solid var(--dk-line, #e2e8f0);
     color: var(--js-ink, #15284b);
     text-decoration: none;
     font-size: 0.78rem;
@@ -511,7 +511,7 @@
     width: 14px;
     height: 14px;
     border: 2px solid rgba(255, 255, 255, 0.35);
-    border-top-color: #ffffff;
+    border-top-color: var(--dk-surface, #ffffff);
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
 }

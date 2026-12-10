@@ -1,5 +1,5 @@
 /* Applicant "My Profile" (pages/applicant_profile.html). Builds on company-profile-v2.css (.cp-*). */
-.ap-page .portal-main { padding: 32px 20px 56px; background: #f6f7f9; }
+.ap-page .portal-main { padding: 32px 20px 56px; background: var(--dk-surface-2, #f6f7f9); }
 .ap { font-family: inherit; }
 .ap h1, .ap h2, .ap h3 { font-family: inherit; }
 
@@ -15,7 +15,7 @@
 .ap-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .ap-avatar-edit {
   position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 30px; height: 30px;
-  border: 3px solid #fff; border-radius: 50%; background: var(--c-brand); color: #fff;
+  border: 3px solid var(--dk-surface, #fff); border-radius: 50%; background: var(--c-brand); color: #fff;
 }
 .ap-avatar-edit svg { width: 14px; height: 14px; }
 .ap-avatar:hover .ap-avatar-edit { background: var(--c-brand-hover); }
@@ -29,7 +29,7 @@
 .ap-timeline { display: grid; margin: 0; padding: 0; list-style: none; }
 .ap-timeline li { position: relative; padding: 0 0 18px 22px; }
 .ap-timeline li:last-child { padding-bottom: 0; }
-.ap-timeline li::before { content: ""; position: absolute; top: 6px; left: 0; width: 10px; height: 10px; border: 2px solid var(--c-brand); border-radius: 50%; background: #fff; }
+.ap-timeline li::before { content: ""; position: absolute; top: 6px; left: 0; width: 10px; height: 10px; border: 2px solid var(--c-brand); border-radius: 50%; background: var(--dk-surface, #fff); }
 .ap-timeline li:not(:last-child)::after { content: ""; position: absolute; top: 20px; bottom: 0; left: 6px; width: 2px; background: var(--c-line); }
 .ap-timeline-head { display: flex; justify-content: space-between; gap: 12px; }
 .ap-timeline h3 { margin: 0; color: var(--c-ink); font-size: 15px; font-weight: 700; }
@@ -39,7 +39,7 @@
 .ap-row-actions form { margin: 0; }
 .ap .ap-row-actions a, .ap .ap-row-actions button {
   width: auto; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 4px 10px;
-  border: 1px solid var(--c-line); border-radius: 8px; background: #fff; box-shadow: none; transform: none;
+  border: 1px solid var(--c-line); border-radius: 8px; background: var(--dk-surface, #fff); box-shadow: none; transform: none;
   color: var(--c-ink-2); font: inherit; font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .ap .ap-row-actions a:hover { border-color: var(--c-brand); color: var(--c-brand); }
@@ -47,7 +47,7 @@
 
 /* documents */
 .ap-docs { display: grid; margin: 0; padding: 0; list-style: none; }
-.ap-docs li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+.ap-docs li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--dk-line, #f1f5f9); }
 .ap-docs li:first-child { padding-top: 0; }
 .ap-docs li:last-child { padding-bottom: 0; border-bottom: 0; }
 .ap-docs li > div { display: grid; flex: 1; min-width: 0; }
@@ -61,7 +61,7 @@
 
 /* account links */
 .ap-account { display: grid; margin: 0; padding: 0; list-style: none; }
-.ap-account li + li { border-top: 1px solid #f1f5f9; }
+.ap-account li + li { border-top: 1px solid var(--dk-line, #f1f5f9); }
 .ap-account a { display: flex; justify-content: space-between; padding: 10px 0; color: var(--c-ink-2); font-size: 14px; font-weight: 600; text-decoration: none; }
 .ap-account a:hover { color: var(--c-brand); }
 .ap-account li:first-child a { padding-top: 0; }

@@ -1578,6 +1578,8 @@ def browse_job(request):
             "recommended_jobs": recommended_jobs,
             "applied_job_ids": applied_job_ids,
             "browse_filters": browse_filters,
+            "profile_card": applicant_summary(applicant) if applicant else None,
+            "card_applicant": applicant,
         }
     )
 
@@ -2434,36 +2436,55 @@ def update_applicant_status(request, id):
     )
 
 
+def applicant_summary(applicant):
+    """Skills, profile completeness and application counts for one applicant.
+    Shared by My Profile and the profile card on Browse Jobs."""
+    skill_tags = [s.strip() for s in re.split(r'[,;\n|]+', applicant.skills or '') if s.strip()]
+    experiences = list(applicant.work_experiences.all())
+    certificate_count = applicant.certificates.count()
+    applications = JobApplication.objects.filter(applicant=applicant)
+    by_status = dict(applications.values_list("status").annotate(n=Count("pk")))
+    profile_items = [
+        ('Profile photo', bool(applicant.profile_photo)),
+        ('Email and mobile number', bool(applicant.email and applicant.phone_number)),
+        ('At least 3 skills', len(skill_tags) >= 3),
+        ('Resume uploaded', bool(applicant.resume)),
+        ('Cover letter uploaded', bool(applicant.cover_letter)),
+        ('Work experience or certificate', bool(experiences or certificate_count)),
+    ]
+    latest = max(experiences, key=lambda e: (e.is_current, e.end_date or e.start_date, e.start_date), default=None)
+    return {
+        "skill_tags": skill_tags,
+        "experiences": experiences,
+        "certificate_count": certificate_count,
+        "profile_items": profile_items,
+        "profile_completion": round(sum(done for _, done in profile_items) / len(profile_items) * 100),
+        "headline": latest.job_title if latest else "",
+        "stats": {
+            "applied": sum(by_status.values()),
+            "in_review": sum(by_status.get(k, 0) for k in ("pending", "reviewing", "shortlisted", "accepted")),
+            "shortlisted": by_status.get("shortlisted", 0),
+            "offers": by_status.get("offered", 0),
+            "hired": by_status.get("hired", 0),
+        },
+        "applications": applications,
+    }
+
+
 @login_required(login_url="login-user")
 def applicant_profile(request):
     applicant = getattr(request.user, "applicant_profile", None)
-    skill_tags = [s.strip() for s in re.split(r'[,;\n|]+', applicant.skills or '') if s.strip()] if applicant else []
-    context = {"applicant": applicant, "skill_tags": skill_tags}
+    context = {"applicant": applicant, "skill_tags": []}
     if applicant:
-        experiences = list(applicant.work_experiences.all())
-        certificate_count = applicant.certificates.count()
-        applications = JobApplication.objects.filter(applicant=applicant)
-        by_status = dict(applications.values_list("status").annotate(n=Count("pk")))
-        profile_items = [
-            ('Profile photo', bool(applicant.profile_photo)),
-            ('Email and mobile number', bool(applicant.email and applicant.phone_number)),
-            ('At least 3 skills', len(skill_tags) >= 3),
-            ('Resume uploaded', bool(applicant.resume)),
-            ('Cover letter uploaded', bool(applicant.cover_letter)),
-            ('Work experience or certificate', bool(experiences or certificate_count)),
-        ]
+        summary = applicant_summary(applicant)
         context.update(
-            experiences=experiences,
-            certificate_count=certificate_count,
-            profile_items=profile_items,
-            profile_completion=round(sum(done for _, done in profile_items) / len(profile_items) * 100),
-            stats={
-                "applied": sum(by_status.values()),
-                "in_review": sum(by_status.get(k, 0) for k in ("pending", "reviewing", "shortlisted", "accepted")),
-                "offers": by_status.get("offered", 0),
-                "hired": by_status.get("hired", 0),
-            },
-            recent_applications=applications.select_related("job", "job__employer").order_by("-applied_at")[:5],
+            skill_tags=summary["skill_tags"],
+            experiences=summary["experiences"],
+            certificate_count=summary["certificate_count"],
+            profile_items=summary["profile_items"],
+            profile_completion=summary["profile_completion"],
+            stats=summary["stats"],
+            recent_applications=summary["applications"].select_related("job", "job__employer").order_by("-applied_at")[:5],
         )
     return render(request, "pages/applicant_profile.html", context)
 

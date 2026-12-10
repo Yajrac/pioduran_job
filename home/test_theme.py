@@ -30,3 +30,25 @@ class EmployerLayoutTests(TestCase):
         self.assertContains(response, 'css/employer-layout.css')
         self.assertContains(response, 'class="es-company"')
         self.assertContains(response, 'Sari Store')
+
+
+class ThemeSwitchTests(TestCase):
+    def test_applicant_pages_have_the_theme_button_and_dark_styles(self):
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'id="themeToggle"')
+        self.assertContains(response, 'css/theme-dark.css')
+        self.assertContains(response, 'js/theme-toggle.js')
+        self.assertContains(response, "localStorage.getItem('pdTheme')")
+
+    def test_employer_and_admin_pages_have_no_theme_switch(self):
+        from employer.models import Employer
+        owner = User.objects.create_user('shop', 'shop@example.com', 'x', role='employer')
+        Employer.objects.create(employer=owner, company_name='Shop', business_permit_no='BP-7',
+                                contact_no='09170000007', description='d', approval_status='approved')
+        self.client.force_login(owner)
+        employer_page = self.client.get(reverse('employer-dashboard'))
+        self.assertNotContains(employer_page, 'theme-dark.css')
+        self.assertNotContains(employer_page, 'id="themeToggle"')
+        admin = User.objects.create_superuser('boss', 'boss@example.com', 'x')
+        self.client.force_login(admin)
+        self.assertNotContains(self.client.get(reverse('peso-dashboard')), 'theme-dark.css')

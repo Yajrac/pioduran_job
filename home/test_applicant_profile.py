@@ -27,7 +27,7 @@ class ApplicantProfilePageTests(TestCase):
 
     def test_shows_summary_recent_applications_and_checklist(self):
         response = self.client.get(reverse("applicant-profile"))
-        self.assertEqual(response.context["stats"], {"applied": 3, "in_review": 1, "offers": 1, "hired": 1})
+        self.assertEqual(response.context["stats"], {"applied": 3, "in_review": 1, "shortlisted": 0, "offers": 1, "hired": 1})
         self.assertContains(response, "Sales Clerk")
         self.assertContains(response, "Sample Store")
         items = dict(response.context["profile_items"])

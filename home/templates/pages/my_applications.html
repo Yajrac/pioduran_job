@@ -24,11 +24,11 @@
 .applications-container {
     max-width: 1200px;
     margin: 0 auto;
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     border-radius: 12px;
     padding: 35px;
     box-shadow: 0 15px 40px rgba(var(--js-deep-rgb, 30, 58, 138), 0.08);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--dk-line, #e2e8f0);
 }
 
 .page-title {
@@ -44,7 +44,7 @@
     width: 100%;
     overflow-x: auto;
     border-radius: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--dk-line, #e2e8f0);
 }
 
 .app-table {
@@ -66,13 +66,13 @@
 
 .app-table td {
     padding: 16px 18px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--dk-line, #e2e8f0);
     color: var(--js-ink, #15284b);
     vertical-align: middle;
 }
 
 .app-table tbody tr.main-row:hover {
-    background-color: #f8fafc;
+    background-color: var(--dk-surface-2, #f8fafc);
 }
 
 /* Meta Details & High Contrast Cell Elements */
@@ -98,12 +98,12 @@
 
 /* --- Dropdown Sub-Row --- */
 .detail-row {
-    background-color: #f8fafc;
+    background-color: var(--dk-surface-2, #f8fafc);
 }
 
 .detail-row td {
     padding: 0;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--dk-line, #e2e8f0);
 }
 
 .details-dropdown-content {
@@ -123,7 +123,7 @@
     margin-bottom: 8px;
     font-size: 0.95rem;
     font-weight: 700;
-    border-bottom: 1px solid #cbd5e1;
+    border-bottom: 1px solid var(--dk-line, #cbd5e1);
     padding-bottom: 4px;
 }
 

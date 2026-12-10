@@ -23,8 +23,8 @@
     .company-profile {
         width: 100%;
         max-width: 950px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: var(--dk-surface, #ffffff);
+        border: 1px solid var(--dk-line, #e2e8f0);
         padding: 40px;
         border-radius: 0px; /* Sharp edges */
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
@@ -36,7 +36,7 @@
         display: flex;
         gap: 32px;
         align-items: center;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--dk-line, #e2e8f0);
         padding-bottom: 30px;
     }
 
@@ -45,8 +45,8 @@
         height: 140px;
         border-radius: 0px; /* Sharp edges */
         object-fit: cover;
-        border: 1px solid #cbd5e1;
-        background: #f8fafc;
+        border: 1px solid var(--dk-line, #cbd5e1);
+        background: var(--dk-surface-2, #f8fafc);
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
 
@@ -117,10 +117,10 @@
     }
 
     .job-card {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--dk-line, #e2e8f0);
         padding: 24px;
         border-radius: 0px; /* Sharp edges */
-        background: #f8fafc;
+        background: var(--dk-surface-2, #f8fafc);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -129,7 +129,7 @@
     }
 
     .job-card:hover {
-        border-color: #cbd5e1;
+        border-color: var(--dk-line, #cbd5e1);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
@@ -156,7 +156,7 @@
     }
 
     .job-card-meta span svg {
-        color: #94a3b8;
+        color: var(--dk-muted, #94a3b8);
     }
 
     .view-btn {
@@ -210,7 +210,7 @@
             {% if company.company_logo %}
                 <img src="{{ company.company_logo.url }}" class="company-logo" alt="{{ company.company_name }} Logo">
             {% else %}
-                <div class="company-logo" style="display:flex; align-items:center; justify-content:center; background:#f1f5f9; color:#94a3b8;">
+                <div class="company-logo" style="display:flex; align-items:center; justify-content:center; background:var(--dk-surface-2, #f1f5f9); color:var(--dk-muted, #94a3b8);">
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                 </div>
             {% endif %}
