@@ -100,3 +100,12 @@ html[data-theme="dark"] .lg .lg-password .lg-reveal:active { background: var(--d
 html[data-theme="dark"] .portal-registration .form-sidebar-panel,
 html[data-theme="dark"] .portal-registration .registration-header { background: var(--dk-surface-2); }
 html[data-theme="dark"] .portal-registration .registration-icon { background: var(--dk-line); }
+
+/* log out dialog icon */
+html[data-theme="dark"] .portal-logout-icon { background: var(--js-tint); color: #5eead4; }
+
+/* other light grey-blue boxes that carry --js-ink text */
+html[data-theme="dark"] .portal-applications .shortlisted,
+html[data-theme="dark"] .portal-applications .accepted { background: var(--js-tint); color: #5eead4; }
+html[data-theme="dark"] .response-accept { background: var(--js-tint); color: #5eead4; border-color: var(--js-tint-3); }
+html[data-theme="dark"] .portal-job-flow .fact-salary { background: var(--dk-surface-2); }
