@@ -1,6 +1,5 @@
-/* Job seeker theme (teal + coral) for the applicant and employer pages.
-   Loaded only by home_base.html and employer_base.html, so the admin keeps
-   its own colours: every themed rule falls back to the old colour. */
+/* Portal theme (teal / green) for the applicant, employer and admin pages.
+   Loaded by every portal base template; each themed rule keeps its old colour as a fallback. */
 :root {
   --js-ink: #134e4a;
   --js-ink-dark: #0b2f2c;
@@ -19,10 +18,10 @@
   --js-bright-rgb: 20, 184, 166;
   --js-deep-rgb: 19, 78, 74;
 
-  /* coral: the "do it" colour (Apply, Search, Post a job) */
-  --js-accent: #ea580c;
-  --js-accent-dark: #c2410c;
-  --js-accent-tint: #fff7ed;
+  /* main action buttons (Apply, Browse Jobs, Post a job): same green as the rest */
+  --js-accent: var(--js-primary);
+  --js-accent-dark: var(--js-primary-dark);
+  --js-accent-tint: var(--js-tint);
 
   /* older names used by typography.css */
   --peso-navy: var(--js-ink);
@@ -31,7 +30,7 @@
   --peso-sky: var(--js-tint);
 }
 
-/* One coral button per page: the action a job seeker or employer came for. */
+/* The main action on each page (Apply, Browse Jobs, Post a job). */
 html body .hero-actions .btn-primary-custom,
 html body .apply-btn,
 html body .btn-submit,
@@ -40,7 +39,7 @@ html body a.cp-btn-primary[href$="/post-job/"] {
   border-color: var(--js-accent);
   background: var(--js-accent);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(234, 88, 12, .22);
+  box-shadow: 0 6px 16px rgba(var(--js-primary-rgb), .22);
 }
 html body .hero-actions .btn-primary-custom:hover,
 html body .apply-btn:hover,
@@ -56,6 +55,6 @@ html body .apply-btn:focus-visible,
 html body .btn-submit:focus-visible,
 html body #reviewJobButton:focus-visible,
 html body a.cp-btn-primary[href$="/post-job/"]:focus-visible {
-  outline: 3px solid rgba(234, 88, 12, .35);
+  outline: 3px solid rgba(var(--js-primary-rgb), .35);
   outline-offset: 2px;
 }

@@ -13,6 +13,7 @@ html[data-theme="dark"] {
   --dk-muted: #8fa2a8;
   --dk-line: #243840;
   --dk-line-strong: #33505a;
+  --dk-danger-bg: #2c1714;
 
   /* brand, tuned for a dark background */
   --js-ink: #e2f3f0;
@@ -109,3 +110,8 @@ html[data-theme="dark"] .portal-applications .shortlisted,
 html[data-theme="dark"] .portal-applications .accepted { background: var(--js-tint); color: #5eead4; }
 html[data-theme="dark"] .response-accept { background: var(--js-tint); color: #5eead4; border-color: var(--js-tint-3); }
 html[data-theme="dark"] .portal-job-flow .fact-salary { background: var(--dk-surface-2); }
+
+/* header subtitle on pages without the landing styles */
+html[data-theme="dark"] .brand-text span { color: #ccfbf1; }
+/* Review Resume Skills: detected skill choices */
+html[data-theme="dark"] .skill-review-options label { background: var(--dk-surface-2); color: var(--dk-text); }

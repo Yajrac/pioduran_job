@@ -9,12 +9,14 @@ class JobSeekerThemeTests(TestCase):
         self.assertContains(self.client.get(reverse('home')), 'css/theme.css')
         self.assertContains(self.client.get(reverse('login-user')), 'css/theme.css')
 
-    def test_admin_pages_keep_their_own_colours(self):
+    def test_admin_pages_use_the_same_portal_colours(self):
         admin = User.objects.create_superuser('pesoadmin', 'a@example.com', 'x')
         self.client.force_login(admin)
         response = self.client.get(reverse('peso-dashboard'))
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, 'css/theme.css')
+        self.assertContains(response, 'css/theme.css')
+        self.client.logout()
+        self.assertContains(self.client.get(reverse('peso-login')), 'css/theme.css')
 
 
 class EmployerLayoutTests(TestCase):

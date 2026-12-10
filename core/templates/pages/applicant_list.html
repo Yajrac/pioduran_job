@@ -23,7 +23,7 @@
     .page-title h2 {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         letter-spacing: -0.012em;
         margin: 0;
     }
@@ -32,20 +32,20 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.9rem;
     }
 
     .admin-profile strong {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .profile-badge {
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        background: var(--js-tint, #eff6ff);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -54,7 +54,7 @@
     .profile-badge svg {
         width: 20px;
         height: 20px;
-        stroke: #2563eb;
+        stroke: var(--js-primary, #2563eb);
         fill: none;
     }
 
@@ -94,7 +94,7 @@
     .data-card-header h3 {
         font-size: 1.1rem;
         font-weight: 700;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         margin: 0;
     }
 
@@ -117,13 +117,13 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.88rem;
     }
 
     .selection-count {
         font-weight: 700;
-        color: #2563eb;
+        color: var(--js-primary, #2563eb);
     }
 
 
@@ -186,7 +186,7 @@
 
     th {
         background: #f8fafc;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         padding: 14px 24px;
         font-weight: 600;
         font-size: 0.8rem;
@@ -199,7 +199,7 @@
     td {
         padding: 16px 24px;
         border-bottom: 1px solid #f1f5f9;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         vertical-align: middle;
     }
 
@@ -226,7 +226,7 @@
         width: 17px;
         height: 17px;
         cursor: pointer;
-        accent-color: #2563eb;
+        accent-color: var(--js-primary, #2563eb);
     }
 
 
@@ -235,13 +235,13 @@
     ========================================================= */
 
     .applicant-username {
-        color: #2563eb;
+        color: var(--js-primary, #2563eb);
         font-weight: 600;
         font-size: 0.88rem;
     }
 
     .date-joined {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.88rem;
     }
 
@@ -251,7 +251,7 @@
     ========================================================= */
 
     tr.selected-row td {
-        background-color: #eff6ff;
+        background-color: var(--js-tint, #eff6ff);
     }
 
 
@@ -261,7 +261,7 @@
 
     .empty-state {
         text-align: center;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         padding: 50px 20px !important;
     }
 
@@ -535,7 +535,7 @@
 
                             <td>
 
-                                <strong style="color: #15284b;">
+                                <strong style="color: var(--js-ink, #15284b);">
 
                                     {{ applicant.first_name }}
 
@@ -561,7 +561,7 @@
 
                             <!-- EMAIL -->
 
-                            <td style="color: #15284b;">
+                            <td style="color: var(--js-ink, #15284b);">
 
                                 {{ applicant.email }}
 
@@ -570,7 +570,7 @@
 
                             <!-- PHONE -->
 
-                            <td style="color: #15284b;">
+                            <td style="color: var(--js-ink, #15284b);">
 
                                 {{ applicant.phone_number }}
 

@@ -21,18 +21,18 @@
         --primary-light: var(--js-tint, #eff6ff);
         --primary-border: var(--js-tint-3, #bfdbfe);
 
-        --text: #0f172a;
-        --text-secondary: #475569;
-        --text-muted: #64748b;
+        --text: var(--dk-text, #0f172a);
+        --text-secondary: var(--dk-text-2, #475569);
+        --text-muted: var(--dk-muted, #64748b);
 
-        --border: #e2e8f0;
-        --border-light: #f1f5f9;
+        --border: var(--dk-line, #e2e8f0);
+        --border-light: var(--dk-line, #f1f5f9);
 
-        --surface: #ffffff;
-        --surface-soft: #f8fafc;
+        --surface: var(--dk-surface, #ffffff);
+        --surface-soft: var(--dk-surface-2, #f8fafc);
 
         --danger: #dc2626;
-        --danger-light: #fef2f2;
+        --danger-light: var(--dk-danger-bg, #fef2f2);
 
         --transition: 0.25s ease;
     }
@@ -45,7 +45,7 @@
     .employer-registration-wrapper {
         width: 100%;
         padding: 40px 20px 60px;
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
     }
 
     .form-workspace-card {
@@ -74,7 +74,7 @@
     .registration-header {
         padding: 32px 40px 28px;
         border-bottom: 1px solid var(--border-light);
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
         position: relative;
     }
 
@@ -185,7 +185,7 @@
 
         padding: 9px 16px;
 
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
 
         border: 1px solid var(--border);
         border-radius: 8px;
@@ -208,7 +208,7 @@
 
         border-radius: 50%;
 
-        background: #f1f5f9;
+        background: var(--dk-surface-2, #f1f5f9);
         color: var(--text-muted);
 
         font-size: 0.75rem;
@@ -221,7 +221,7 @@
         border-color: var(--primary-border);
         color: var(--primary-dark);
 
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
 
         box-shadow: 0 4px 12px rgba(var(--js-primary-rgb, 37, 99, 235), 0.08);
     }
@@ -234,7 +234,7 @@
     .step-node.completed {
         border-color: var(--primary-border);
         color: var(--primary-dark);
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
     }
 
     .step-node.completed .step-number {
@@ -390,7 +390,7 @@
 
         padding: 12px 14px;
 
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
 
         border: 1px solid var(--border);
         border-radius: 8px;
@@ -418,7 +418,7 @@
 
         padding: 12px 14px;
 
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
 
         border: 1px solid var(--border);
         border-radius: 8px;
@@ -438,7 +438,7 @@
 
     .field-group input::placeholder,
     .field-group textarea::placeholder {
-        color: #94a3b8;
+        color: var(--dk-muted, #94a3b8);
     }
 
     .field-group input[type="file"] {
@@ -480,7 +480,7 @@
 
     .field-group input:hover,
     .field-group textarea:hover {
-        border-color: #cbd5e1;
+        border-color: var(--dk-line, #cbd5e1);
     }
 
     .field-group input:focus:hover,
@@ -593,7 +593,7 @@
 
         border-radius: 50%;
 
-        background: #e2e8f0;
+        background: var(--dk-line, #e2e8f0);
         color: #ffffff;
     }
 
@@ -676,14 +676,14 @@
     }
 
     .btn-flow-back {
-        background: #ffffff;
+        background: var(--dk-surface, #ffffff);
         color: var(--text-secondary);
         border-color: var(--border);
     }
 
     .btn-flow-back:hover {
         background: var(--surface-soft);
-        border-color: #cbd5e1;
+        border-color: var(--dk-line, #cbd5e1);
         color: var(--text);
     }
 

@@ -17,7 +17,7 @@
     .page-title h2 {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         letter-spacing: -0.012em;
     }
 
@@ -25,20 +25,20 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.9rem;
     }
 
     .admin-profile strong {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .profile-badge {
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        background: var(--js-tint, #eff6ff);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -47,7 +47,7 @@
     .profile-badge svg {
         width: 20px;
         height: 20px;
-        stroke: #2563eb;
+        stroke: var(--js-primary, #2563eb);
         fill: none;
     }
 
@@ -102,13 +102,13 @@
         margin: 0 0 8px 0;
         font-size: 1.5rem;
         font-weight: 700;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .entity-status-wrapper {
         margin: 0;
         font-size: 0.9rem;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         display: flex;
         align-items: center;
         gap: 8px;
@@ -126,9 +126,9 @@
     }
 
     .badge-status.active {
-        background: #dbeafe;
-        color: #15284b;
-        border: 1px solid #bfdbfe;
+        background: var(--js-tint-2, #dbeafe);
+        color: var(--js-ink, #15284b);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
     }
 
     .badge-status.suspended {
@@ -155,7 +155,7 @@
         width: 25%;
         font-weight: 600;
         font-size: 0.85rem;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         background-color: #f8fafc;
         border-bottom: 1px solid #e2e8f0;
         text-transform: uppercase;
@@ -164,7 +164,7 @@
 
     .details-table td {
         padding: 16px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.95rem;
         border-bottom: 1px solid #f1f5f9;
         vertical-align: top;
@@ -174,7 +174,7 @@
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         font-size: 0.9rem;
         background: #f1f5f9;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         padding: 4px 8px;
         border-radius: 6px;
         border: 1px solid #e2e8f0;
@@ -187,7 +187,7 @@
         gap: 8px;
         padding: 10px 20px;
         background-color: #ffffff;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         border: 1px solid #cbd5e1;
         border-radius: 8px;
         font-size: 0.9rem;
@@ -200,7 +200,7 @@
     .btn-secondary:hover {
         background-color: #f8fafc;
         border-color: #94a3b8;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 </style>
 
@@ -268,7 +268,7 @@
                 <tbody>
                     <tr>
                         <th>System Username</th>
-                        <td style="color: #2563eb; font-weight: 600;">{{ employer.employer.username }}</td>
+                        <td style="color: var(--js-primary, #2563eb); font-weight: 600;">{{ employer.employer.username }}</td>
                     </tr>
                     <tr>
                         <th>Official Email Address</th>
@@ -284,13 +284,13 @@
                     </tr>
                     <tr>
                         <th>Corporate Profile Summary</th>
-                        <td style="line-height: 1.6; color: #15284b;">
+                        <td style="line-height: 1.6; color: var(--js-ink, #15284b);">
                             {{ employer.description|default:"No corporate summary details provided yet." }}
                         </td>
                     </tr>
                     <tr>
                         <th>System Registration Timestamp</th>
-                        <td style="color: #15284b;">
+                        <td style="color: var(--js-ink, #15284b);">
                             {{ employer.created_at|date:"F d, Y" }} at {{ employer.created_at|date:"h:i A" }}
                         </td>
                     </tr>

@@ -18,11 +18,11 @@ body.peso-admin-pages {
   --a-ink: #0f172a;
   --a-ink-2: #334155;
   --a-muted: #64748b;
-  --a-brand: #1d4ed8;
-  --a-brand-hover: #1e40af;
-  --a-brand-soft: #eff6ff;
-  --a-navy: #0b1a33;
-  --a-navy-2: #12264a;
+  --a-brand: var(--js-primary-dark, #1d4ed8);
+  --a-brand-hover: var(--js-primary-deep, #1e40af);
+  --a-brand-soft: var(--js-tint, #eff6ff);
+  --a-navy: var(--js-ink, #0b1a33);
+  --a-navy-2: var(--js-ink-dark, #12264a);
   --a-success: #15803d; --a-success-bg: #ecfdf3; --a-success-line: #bbf7d0;
   --a-warning: #b45309; --a-warning-bg: #fffbeb; --a-warning-line: #fde68a;
   --a-danger: #b91c1c;  --a-danger-bg: #fef2f2;  --a-danger-line: #fecaca;
@@ -72,11 +72,11 @@ body.peso-admin-pages .sidebar-reports summary:hover {
 body.peso-admin-pages .sidebar-menu-item.active a,
 body.peso-admin-pages .sidebar-reports.active > details > summary {
   background: rgba(96, 165, 250, .16); color: #fff; font-weight: 600;
-  box-shadow: inset 3px 0 0 #60a5fa;
+  box-shadow: inset 3px 0 0 var(--js-bright-2, #60a5fa);
   border: 0;
 }
 body.peso-admin-pages .sidebar-menu-item.active a::after { display: none; }
-body.peso-admin-pages .sidebar :is(a, summary):focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+body.peso-admin-pages .sidebar :is(a, summary):focus-visible { outline: 2px solid var(--js-tint-4, #93c5fd); outline-offset: 2px; }
 
 body.peso-admin-pages .nav-count {
   margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px;
@@ -136,7 +136,7 @@ body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-hiring {
   background: var(--a-surface); border: 1px solid var(--a-line); border-radius: var(--a-radius);
   box-shadow: var(--a-shadow); transition: border-color .15s ease, box-shadow .15s ease;
 }
-body.peso-admin-pages .dashboard-summary-cards a.stat-card:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(15, 23, 42, .08); }
+body.peso-admin-pages .dashboard-summary-cards a.stat-card:hover { border-color: var(--js-tint-4, #93c5fd); box-shadow: 0 4px 12px rgba(15, 23, 42, .08); }
 body.peso-admin-pages .dashboard-summary-cards .stat-label { color: var(--a-muted); font-size: 12.5px; font-weight: 600; }
 body.peso-admin-pages .dashboard-summary-cards .stat-value,
 body.peso-admin-pages .dashboard-summary-cards :is(.summary-green, .summary-red, .summary-amber, .summary-blue) .stat-value {
@@ -242,13 +242,13 @@ body.peso-admin-pages :is(.search-input, .report-filter input[type="date"], .pub
 }
 body.peso-admin-pages :is(.search-input, .report-filter input, .publication-reject textarea)::placeholder { color: #64748b; }
 body.peso-admin-pages :is(.search-input, .report-filter input, .publication-reject textarea):focus {
-  border-color: var(--a-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); outline: none;
+  border-color: var(--a-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none;
 }
 body.peso-admin-pages .report-filter-group label { color: var(--a-ink-2); font-size: 12.5px; font-weight: 600; }
 
 /* ---------- Alerts ---------- */
 body.peso-admin-pages .report-alert-error { background: var(--a-danger-bg); border: 1px solid var(--a-danger-line); color: var(--a-danger); }
-body.peso-admin-pages .report-alert-info { background: var(--a-brand-soft); border: 1px solid #bfdbfe; color: #1e3a8a; }
+body.peso-admin-pages .report-alert-info { background: var(--a-brand-soft); border: 1px solid var(--js-tint-3, #bfdbfe); color: var(--js-primary-deep, #1e3a8a); }
 body.peso-admin-pages :is(.hired-report-note, .report-footer) { color: var(--a-muted); }
 
 /* ---------- Responsive ---------- */
@@ -425,7 +425,7 @@ body.peso-admin-pages .ab-tile-value.is-empty { color: var(--a-line-strong); }
 body.peso-admin-pages .ab-tile-note { color: var(--a-muted); font-size: 12px; }
 
 /* meter: brand fill on a lighter step of the same hue */
-body.peso-admin-pages .ab-meter { display: block; height: 6px; margin-top: 4px; border-radius: 999px; background: #dbeafe; overflow: hidden; }
+body.peso-admin-pages .ab-meter { display: block; height: 6px; margin-top: 4px; border-radius: 999px; background: var(--js-tint-2, #dbeafe); overflow: hidden; }
 body.peso-admin-pages .ab-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--a-brand); }
 
 /* probation outcomes split */
@@ -451,7 +451,7 @@ body.peso-admin-pages .ab-stats dd small { display: block; color: var(--a-muted)
 body.peso-admin-pages .ab-skills { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid #eef2f6; }
 body.peso-admin-pages .ab-skills-label { color: var(--a-muted); font-size: 12px; font-weight: 600; }
 body.peso-admin-pages .ab-skills ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-body.peso-admin-pages .ab-skills li { padding: 4px 10px; border: 1px solid #bfdbfe; border-radius: 999px; background: var(--a-brand-soft); color: #1e3a8a; font-size: 12.5px; font-weight: 600; }
+body.peso-admin-pages .ab-skills li { padding: 4px 10px; border: 1px solid var(--js-tint-3, #bfdbfe); border-radius: 999px; background: var(--a-brand-soft); color: var(--js-primary-deep, #1e3a8a); font-size: 12.5px; font-weight: 600; }
 body.peso-admin-pages .ab-skills li span { color: #475569; font-weight: 500; }
 body.peso-admin-pages .ab-skills p { margin: 0; color: var(--a-muted); font-size: 12.5px; }
 
@@ -542,7 +542,7 @@ body.peso-admin-pages .hr-search input {
   width: 100%; height: 38px; padding: 0 12px 0 36px; box-sizing: border-box;
   border: 1px solid var(--a-line-strong); border-radius: 8px; color: var(--a-ink); font: inherit; font-size: 13.5px;
 }
-body.peso-admin-pages .hr-search input:focus { border-color: var(--a-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); outline: none; }
+body.peso-admin-pages .hr-search input:focus { border-color: var(--a-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 body.peso-admin-pages #main-content .hr-records { gap: 0; padding: 0; overflow: hidden; }
 body.peso-admin-pages #main-content .hr-records .hr-head { padding: 18px 24px; }
 body.peso-admin-pages #main-content .hr-records .report-table-wrap { margin: 0; border-top: 1px solid var(--a-line); }
@@ -639,7 +639,7 @@ body.peso-admin-pages .st-input {
   border: 1px solid var(--a-line-strong); border-radius: 8px; background: var(--a-surface);
   color: var(--a-ink); font: inherit; font-size: 14px;
 }
-body.peso-admin-pages .st-input:focus { border-color: var(--a-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); outline: none; }
+body.peso-admin-pages .st-input:focus { border-color: var(--a-brand); box-shadow: 0 0 0 3px rgba(var(--js-primary-dark-rgb, 29, 78, 216), .15); outline: none; }
 body.peso-admin-pages .st-input[aria-invalid="true"] { border-color: var(--a-danger); }
 body.peso-admin-pages .st-password { position: relative; }
 body.peso-admin-pages .st-password .st-input { padding-right: 68px; }
@@ -676,7 +676,7 @@ body.peso-admin-pages .st-btn-primary:hover { background: var(--a-brand-hover); 
 body.peso-admin-pages #main-content .btn-action.btn-review {
   border-color: var(--a-brand); background: var(--a-brand); color: #fff;
 }
-body.peso-admin-pages #main-content .btn-action.btn-review:hover { background: #1e40af; border-color: #1e40af; color: #fff; }
+body.peso-admin-pages #main-content .btn-action.btn-review:hover { background: var(--js-primary-deep, #1e40af); border-color: var(--js-primary-deep, #1e40af); color: #fff; }
 body.peso-admin-pages #main-content .btn-action.btn-review svg { flex: none; }
 
 /* Job Posts / Employers: the actions column always fits its buttons (no overlap) */
@@ -701,7 +701,7 @@ body.peso-admin-pages #main-content .btn-action.btn-action-approve img { filter:
 body.peso-admin-pages #main-content :is(#jobTable, #employerTable) td:nth-child(2) > * { white-space: nowrap; }
 
 /* Dashboard summary cards: soft pastel tint per meaning (text stays dark for readability) */
-body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-blue    { background: #eef4fd; border-color: #d6e4f8; }
+body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-blue    { background: var(--js-tint, #eef4fd); border-color: var(--js-tint-2, #d6e4f8); }
 body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-green   { background: #edf7f1; border-color: #d3eadb; }
 body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-amber   { background: #fdf6e9; border-color: #f1e2c2; }
 body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-red     { background: #fcf0f1; border-color: #f1d9dc; }
@@ -709,6 +709,6 @@ body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-hiring  { back
 body.peso-admin-pages .dashboard-summary-cards .stat-card .summary-card-icon { background: rgba(255, 255, 255, .75); }
 
 /* Business permit link (uploaded file) in admin tables and details */
-body.peso-admin-pages .permit-link { color: var(--a-brand, #1d4ed8); font-weight: 600; text-decoration: none; white-space: nowrap; }
+body.peso-admin-pages .permit-link { color: var(--a-brand, var(--js-primary-dark, #1d4ed8)); font-weight: 600; text-decoration: none; white-space: nowrap; }
 body.peso-admin-pages .permit-link:hover, body.peso-admin-pages .permit-link:focus-visible { text-decoration: underline; }
 body.peso-admin-pages .permit-missing { color: var(--a-muted, #64748b); }

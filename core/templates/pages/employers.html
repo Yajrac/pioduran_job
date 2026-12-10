@@ -22,7 +22,7 @@
     .page-title h2 {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         letter-spacing: -0.012em;
     }
 
@@ -30,20 +30,20 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         font-size: 0.9rem;
     }
 
     .admin-profile strong {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .profile-badge {
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        background: var(--js-tint, #eff6ff);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -52,7 +52,7 @@
     .profile-badge svg {
         width: 20px;
         height: 20px;
-        stroke: #2563eb;
+        stroke: var(--js-primary, #2563eb);
         fill: none;
     }
 
@@ -90,15 +90,15 @@
         border: 1px solid #cbd5e1;
         border-radius: 8px;
         font-size: 0.9rem;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         outline: none;
         transition: border-color 0.2s, box-shadow 0.2s;
         box-sizing: border-box;
     }
 
     .search-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        border-color: var(--js-primary, #2563eb);
+        box-shadow: 0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.1);
     }
 
     /* =========================================================
@@ -122,7 +122,7 @@
     .data-card-header h3 {
         font-size: 1.1rem;
         font-weight: 700;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .table-responsive {
@@ -139,7 +139,7 @@
 
     th {
         background: #f8fafc;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         padding: 14px 24px;
         font-weight: 600;
         font-size: 0.8rem;
@@ -151,7 +151,7 @@
     td {
         padding: 16px 24px;
         border-bottom: 1px solid #f1f5f9;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         vertical-align: middle;
     }
 
@@ -167,7 +167,7 @@
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         font-size: 0.85rem;
         background: #f1f5f9;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         padding: 4px 8px;
         border-radius: 6px;
         border: 1px solid #e2e8f0;
@@ -209,14 +209,14 @@
     }
 
     .btn-view {
-        color: #2563eb;
-        border: 1px solid #bfdbfe;
-        background: #eff6ff;
+        color: var(--js-primary, #2563eb);
+        border: 1px solid var(--js-tint-3, #bfdbfe);
+        background: var(--js-tint, #eff6ff);
     }
 
     .btn-view:hover {
-        background: #dbeafe;
-        color: #1d4ed8;
+        background: var(--js-tint-2, #dbeafe);
+        color: var(--js-primary-dark, #1d4ed8);
     }
 
     .btn-suspend {
@@ -231,14 +231,14 @@
     }
 
     .btn-activate {
-        color: #15284b;
+        color: var(--js-ink, #15284b);
         border: 1px solid #dcfce7;
         background: #f0fdf4;
     }
 
     .btn-activate:hover {
         background: #dcfce7;
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
     .btn-delete {
@@ -467,7 +467,7 @@
                             <div
                                 style="
                                     font-weight: 700;
-                                    color: #15284b;
+                                    color: var(--js-ink, #15284b);
                                 "
                             >
                                 {{ i.company_name }}
@@ -476,7 +476,7 @@
                             <div
                                 style="
                                     font-size: 0.78rem;
-                                    color: #15284b;
+                                    color: var(--js-ink, #15284b);
                                     margin-top: 2px;
                                 "
                             >
@@ -498,7 +498,7 @@
 
                         <!-- CONTACT -->
 
-                        <td style="color: #15284b;">
+                        <td style="color: var(--js-ink, #15284b);">
 
                             {{ i.contact_no }}
 
@@ -640,7 +640,7 @@
                             colspan="5"
                             style="
                                 text-align: center;
-                                color: #15284b;
+                                color: var(--js-ink, #15284b);
                                 padding: 40px 0;
                             "
                         >

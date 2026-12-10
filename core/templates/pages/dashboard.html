@@ -34,7 +34,7 @@
 
         font-weight: 700;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         letter-spacing: -0.012em;
     }
@@ -48,7 +48,7 @@
 
         gap: 12px;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         font-size: 0.9rem;
     }
@@ -56,7 +56,7 @@
 
     .admin-profile strong {
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
 
@@ -68,9 +68,9 @@
 
         border-radius: 50%;
 
-        background: #eff6ff;
+        background: var(--js-tint, #eff6ff);
 
-        border: 1px solid #bfdbfe;
+        border: 1px solid var(--js-tint-3, #bfdbfe);
 
         display: flex;
 
@@ -86,7 +86,7 @@
 
         height: 20px;
 
-        stroke: #2563eb;
+        stroke: var(--js-primary, #2563eb);
 
         fill: none;
     }
@@ -225,7 +225,7 @@
 
     .stat-card.employers {
 
-        background: #2563eb;
+        background: var(--js-primary, #2563eb);
 
         color: #ffffff;
     }
@@ -249,7 +249,7 @@
 
     .stat-card.jobs {
 
-        background: #2563eb;
+        background: var(--js-primary, #2563eb);
 
         color: #ffffff;
     }
@@ -366,7 +366,7 @@
 
         font-weight: 700;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
 
@@ -374,7 +374,7 @@
 
         margin-top: 4px;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         font-size: 0.82rem;
     }
@@ -408,7 +408,7 @@
 
         background: #f8fafc;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         padding: 14px 24px;
 
@@ -432,7 +432,7 @@
 
         border-bottom: 1px solid #f1f5f9;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         vertical-align: middle;
     }
@@ -454,7 +454,7 @@
 
         font-weight: 700;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
 
@@ -464,7 +464,7 @@
 
     .category-tag {
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         font-weight: 700;
     }
@@ -497,11 +497,11 @@
     .badge-status.active,
     .badge-status.approved {
 
-        background: #dbeafe;
+        background: var(--js-tint-2, #dbeafe);
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
-        border: 1px solid #bfdbfe;
+        border: 1px solid var(--js-tint-3, #bfdbfe);
     }
 
 
@@ -544,7 +544,7 @@
 
         text-align: center;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
 
         padding: 50px 20px !important;
     }
@@ -568,7 +568,7 @@
 
         font-size: 0.9rem;
 
-        color: #15284b;
+        color: var(--js-ink, #15284b);
     }
 
 
@@ -967,7 +967,7 @@
                         <td data-label="Category" class="category-tag"><span class="activity-category category-employer">Employer</span></td>
 
 
-                        <td data-label="Date" style="color: #15284b;">
+                        <td data-label="Date" style="color: var(--js-ink, #15284b);">
 
                             {{ employer.created_at|date:"M d, Y" }}
 
@@ -1020,7 +1020,7 @@
                         <td data-label="Category" class="category-tag"><span class="activity-category category-applicant">Applicant</span></td>
 
 
-                        <td data-label="Date" style="color: #15284b;">
+                        <td data-label="Date" style="color: var(--js-ink, #15284b);">
 
                             {{ applicant.user.date_joined|date:"M d, Y" }}
 
@@ -1062,7 +1062,7 @@
                         <td data-label="Category" class="category-tag"><span class="activity-category category-job">Job Post</span></td>
 
 
-                        <td data-label="Date" style="color: #15284b;">
+                        <td data-label="Date" style="color: var(--js-ink, #15284b);">
 
                             {{ job.created_at|date:"M d, Y" }}
 

@@ -26,7 +26,7 @@ def download_demand_report(context):
         if not rows:
             data.append([Paragraph("No applications found for the selected date range.", cell)] + [""] * (len(headers) - 1))
         result = LongTable(data, colWidths=[doc.width * w for w in weights], repeatRows=1, hAlign="LEFT")
-        commands = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e3a8a")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        commands = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#134e4a")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                     ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f4f7")]),
                     ("BOTTOMPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 8),
                     ("LINEBELOW", (0, 0), (-1, -1), .4, colors.HexColor("#dfe2e8"))]
@@ -106,7 +106,7 @@ def download_report(key, context):
         data.append([Paragraph("No records found for the selected date range.", cell)] + [""] * (len(headers[key]) - 1))
     weights = {"hired": [.04, .18, .16, .22, .14, .14, .12], "employers": [.05, .23, .25, .15, .12, .20], "applicants": [.05, .25, .30, .18, .22], "jobs": [.05, .23, .18, .17, .12, .11, .14]}[key]
     table = LongTable(data, colWidths=[doc.width * weight for weight in weights], repeatRows=1, hAlign="LEFT")
-    commands = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e3a8a")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    commands = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#134e4a")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f3f6")]),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 9), ("TOPPADDING", (0, 0), (-1, -1), 9),
                 ("LINEBELOW", (0, 0), (-1, -1), .4, colors.HexColor("#dfe2e8"))]
@@ -124,7 +124,7 @@ def download_report(key, context):
             for group in stats['breakdown']:
                 breakdown.append([Paragraph(escape(str(group[field])), cell) for field in ['employer', 'job', 'count', 'average_days']])
             summary = LongTable(breakdown, colWidths=[doc.width * weight for weight in [.3, .4, .15, .15]], repeatRows=1)
-            summary.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1e3a8a')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 8)]))
+            summary.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#134e4a')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 8)]))
             story.extend([Spacer(1, 12), summary])
 
     def footer(canvas, document):
@@ -146,7 +146,7 @@ def download_employer_report(context):
     doc = SimpleDocTemplate(output, pagesize=landscape(A4), rightMargin=28, leftMargin=28, topMargin=30, bottomMargin=34)
     styles = getSampleStyleSheet()
     # Same palette as the employer portal: navy ink, blue accent, light blue-grey surfaces.
-    ink, accent, muted = colors.HexColor("#15284b"), colors.HexColor("#2563eb"), colors.HexColor("#475569")
+    ink, accent, muted = colors.HexColor("#134e4a"), colors.HexColor("#0f766e"), colors.HexColor("#475569")
     head_bg, stripe, line = colors.HexColor("#eff6ff"), colors.HexColor("#f8fafc"), colors.HexColor("#e0e3e8")
     cell = ParagraphStyle("ReportCell", parent=styles["Normal"], fontSize=8.5, leading=11, wordWrap="CJK", textColor=ink)
     heading = ParagraphStyle("ReportHeader", parent=cell, textColor=accent, fontName="Helvetica-Bold")

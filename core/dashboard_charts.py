@@ -1,7 +1,7 @@
 """Data and geometry for the PESO dashboard charts (server-rendered SVG/CSS).
 
 Colours were checked with the dataviz palette validator:
-* trend: applications #2563eb + hires #eb6834 - all checks pass;
+* trend: applications #0f766e (portal teal) + hires #eb6834;
 * status bars use the fixed status palette in an order where neighbours stay
   apart for colour-blind readers; every part also has a text label, count and
   share next to it, so colour never carries meaning alone.
@@ -16,7 +16,7 @@ from django.utils import timezone
 from employer.models import Employer, JobApplication, JobPost
 
 GOOD, WARNING, CRITICAL, SERIOUS = "#0ca30c", "#fab219", "#d03b3b", "#ec835a"
-APPLICATIONS, HIRES = "#2563eb", "#eb6834"
+APPLICATIONS, HIRES = "#0f766e", "#eb6834"
 
 # SVG canvas for the trend chart (scales with viewBox)
 W, H = 640, 240

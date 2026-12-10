@@ -1,5 +1,5 @@
         :root {
-            --gov-blue: #0c2340;     /* Official Institutional Navy Blue */
+            --gov-blue: var(--js-ink-dark, #0c2340);     /* Official Institutional Navy Blue */
             --gov-red: #8b0000;      /* Secondary Accent Red */
             --border-gray: #ccd1d9;
             --bg-light: #f4f6f9;
