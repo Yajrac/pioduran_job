@@ -55,3 +55,15 @@ class BrowseJobsSearchAndProfileTests(TestCase):
         browse = self.client.get(reverse('browse-job')).context['profile_card']['profile_completion']
         profile = self.client.get(reverse('applicant-profile')).context['profile_completion']
         self.assertEqual(browse, profile)
+
+
+class BrowseToolbarTests(TestCase):
+    def test_search_and_filters_live_in_one_toolbar(self):
+        response = self.client.get(reverse('browse-job'))
+        html = response.content.decode()
+        toolbar = html[html.index('id="bjToolbar"'):html.index('id="jobList"')]
+        for piece in ('id="liveSearch"', 'data-dd="category"', 'data-dd="type"', 'data-dd="employer"', 'id="sortJobs"', 'id="jobsCount"'):
+            self.assertIn(piece, toolbar)
+
+    def test_profile_rail_only_for_applicants(self):
+        self.assertNotContains(self.client.get(reverse('browse-job')), 'has-side')
