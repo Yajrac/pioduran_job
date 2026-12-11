@@ -1,14 +1,17 @@
-// Applicants list: filters apply on their own - dropdowns at once, the skill box after a short pause in typing.
+// Applicants list: filters apply on their own - dropdowns at once, the text boxes
+// (confirmed skill, keyword in resume) after a short pause in typing.
 (function () {
     var form = document.getElementById('candidateFilters');
     if (!form) return;
-    var skill = form.querySelector('#candidateSkill');
+    var boxes = ['candidateSkill', 'candidateKeyword']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
     var timer;
-    var KEY = 'candidateFilters.focusSkill';
+    var KEY = 'candidateFilters.focus';
 
-    function submit(fromSkill) {
+    function submit(fromBox) {
         clearTimeout(timer);
-        try { if (fromSkill) sessionStorage.setItem(KEY, '1'); } catch (e) {}
+        try { if (fromBox) sessionStorage.setItem(KEY, fromBox.id); } catch (e) {}
         // A new filter starts again on page 1.
         var page = form.querySelector('input[name=page]');
         if (page) page.remove();
@@ -16,23 +19,25 @@
     }
 
     form.addEventListener('change', function (event) {
-        if (event.target.tagName === 'SELECT') submit(false);
+        if (event.target.tagName === 'SELECT') submit(null);
     });
 
-    if (skill) {
-        var last = skill.value;
-        skill.addEventListener('input', function () {
+    boxes.forEach(function (box) {
+        var last = box.value;
+        box.addEventListener('input', function () {
             clearTimeout(timer);
-            if (skill.value.trim() === last.trim()) return;
-            timer = setTimeout(function () { submit(true); }, 600);
+            if (box.value.trim() === last.trim()) return;
+            timer = setTimeout(function () { submit(box); }, 600);
         });
-        // Keep typing where you left off after the page reloads with the new results.
-        var refocus = false;
-        try { refocus = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); } catch (e) {}
-        if (refocus) {
-            skill.focus();
-            var end = skill.value.length;
-            skill.setSelectionRange(end, end);
-        }
+    });
+
+    // Keep typing where you left off after the page reloads with the new results.
+    var focusId = null;
+    try { focusId = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+    var target = focusId && document.getElementById(focusId);
+    if (target) {
+        target.focus();
+        var end = target.value.length;
+        target.setSelectionRange(end, end);
     }
 })();

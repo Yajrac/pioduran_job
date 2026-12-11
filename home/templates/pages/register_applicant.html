@@ -1597,7 +1597,7 @@
 
 
                             <div class="file-upload-tip">
-                                Supports PDF or DOCX up to 5MB
+                                Supports PDF, DOCX or a clear photo (JPG/PNG) up to 5MB
                             </div>
 
 
@@ -1605,7 +1605,7 @@
                                 type="file"
                                 id="resume"
                                 name="resume"
-                                accept=".pdf,.docx"
+                                accept=".pdf,.docx,.jpg,.jpeg,.png"
                                 onchange="handleFileSelection(this, 'resumeSelectedName')"
                             >
 {% if field_errors.resume %}<p style="color:#b83f39;font-size:12px;margin-top:8px" role="alert">{{ field_errors.resume }}</p>{% endif %}

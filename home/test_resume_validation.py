@@ -37,7 +37,9 @@ class ResumeValidationTests(SimpleTestCase):
         self.assertEqual(upload.tell(), 0)
 
     def test_wrong_type_and_large_upload(self):
-        self.assertEqual(inspect_resume(SimpleUploadedFile('photo.png', b'image'))['error'], NOT_RESUME)
+        # A photo resume is allowed, but a file merely renamed to .png is not.
+        self.assertTrue(inspect_resume(SimpleUploadedFile('photo.png', b'image'))['error'])
+        self.assertEqual(inspect_resume(SimpleUploadedFile('notes.txt', b'text'))['error'], NOT_RESUME)
         upload = SimpleUploadedFile('resume.pdf', b'')
         upload.size = 6 * 1024 * 1024
         self.assertTrue(inspect_resume(upload)['error'])

@@ -25,3 +25,18 @@ class PasswordResetCode(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class ResumeText(models.Model):
+    """Text read once from a saved resume file (PDF, DOCX or photo via OCR).
+
+    Keyed by the stored file name and size, so a replaced file is read again.
+    Used by the "Keyword in resume" search so files are not re-read every time.
+    """
+    file_name = models.CharField(max_length=255)
+    file_size = models.PositiveBigIntegerField()
+    text = models.TextField(blank=True)
+    read_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["file_name", "file_size"], name="unique_resume_text_file")]

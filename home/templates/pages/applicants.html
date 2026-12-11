@@ -219,12 +219,13 @@
 
     <form method="get" class="candidate-filters" id="candidateFilters">
         <div><label for="candidateSkill">Confirmed skill</label><input type="search" id="candidateSkill" name="skill" maxlength="60" value="{{ filter_skill }}" placeholder="e.g. Customer Service"></div>
+        <div><label for="candidateKeyword">Keyword in resume</label><input type="search" id="candidateKeyword" name="keyword" maxlength="60" value="{{ filter_keyword }}" placeholder="e.g. forklift, Excel"></div>
         <div><label for="candidateJob">Job position</label><select id="candidateJob" name="job"><option value="">All positions</option>{% for job in filter_jobs %}<option value="{{ job.pk }}" {% if filter_job == job.pk|stringformat:'s' %}selected{% endif %}>{{ job.title }}</option>{% endfor %}</select></div>
         <div><label for="candidateStatus">Status</label><select id="candidateStatus" name="status"><option value="">All statuses</option><option value="awaiting" {% if filter_status == 'awaiting' %}selected{% endif %}>Awaiting review (Pending + Reviewing)</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if filter_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
         <div><label for="candidateSort">Sort by</label><select id="candidateSort" name="sort"><option value="match" {% if filter_sort == 'match' %}selected{% endif %}>Most skills matched</option><option value="likelihood" {% if filter_sort == 'likelihood' %}selected{% endif %}>Likelihood of Success</option><option value="recent" {% if filter_sort == 'recent' %}selected{% endif %}>Newest Application</option></select></div>
         <a href="{% url 'applicants' %}">Reset</a>
     </form>
-    <div class="candidate-results-bar"><strong role="status">{{ result_count }} application{{ result_count|pluralize }} found</strong><details><summary>How matching works</summary><p>Each applicant's confirmed skills are compared with the job's required skills. When the job requires work experience, applicants with related experience are listed higher. Compare applicants for the same position. This helps you review; it does not decide who gets hired.</p></details></div>
+    <div class="candidate-results-bar"><strong role="status">{{ result_count }} application{{ result_count|pluralize }} found</strong><details><summary>How matching works</summary><p>Each applicant's confirmed skills are compared with the job's required skills. When the job requires work experience, applicants with related experience are listed higher. Compare applicants for the same position. This helps you review; it does not decide who gets hired.</p><p>"Keyword in resume" searches the words inside each applicant's resume (PDF or Word). Scanned resumes that are only pictures cannot be searched.</p></details></div>
     <!-- MAIN DATA INTERFACE PANEL -->
     <div class="table-responsive">
         <table class="applicants-table">
@@ -394,5 +395,5 @@
 <nav class="candidate-pagination" aria-label="Applicant list pages">{% if page_obj.has_previous %}<a href="?{{ page_query }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{{ page_query }}&amp;page={{ page_obj.next_page_number }}">Next</a>{% endif %}</nav>
 <script src="{% static 'js/candidate-actions.js' %}"></script>
 <script src="{% static 'js/match-details-modal.js' %}"></script>
-<script src="{% static 'js/candidate-filters.js' %}"></script>
+<script src="{% static 'js/candidate-filters.js' %}?v=2"></script>
 {% endblock %}

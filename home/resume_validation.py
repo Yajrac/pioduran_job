@@ -5,10 +5,14 @@ from zipfile import ZipFile
 from xml.etree import ElementTree
 
 NOT_RESUME = "This file does not appear to be a resume."
+RESUME_EXTENSIONS = {".pdf", ".docx", ".jpg", ".jpeg", ".png"}   # photos are read with OCR
+NOT_AN_IMAGE = "This photo could not be opened. Upload a JPG or PNG image, a PDF or a Word file."
+PHOTO_UNCLEAR = ("Your photo was uploaded, but its text could not be read clearly. "
+                 "Upload a clearer photo or a PDF if you can, and check your skills below.")
 
 
 def extract_resume_text(upload):
-    """Read bounded PDF/DOCX text without changing the file position."""
+    """Read bounded PDF/DOCX text (or photo text via OCR) without changing the file position."""
     try:
         upload.seek(0)
         extension = Path(upload.name).suffix.lower()
@@ -25,7 +29,24 @@ def extract_resume_text(upload):
                     return ""
                 root = ElementTree.fromstring(archive.read(info))
                 return " ".join(root.itertext())[:200000]
+        if extension in {".jpg", ".jpeg", ".png"}:
+            from .ocr import image_text
+            return image_text(upload)
         return ""
+    finally:
+        upload.seek(0)
+
+
+def _is_real_image(upload):
+    """True only for a JPG/PNG that Pillow can actually open (not a renamed file)."""
+    from PIL import Image
+    try:
+        upload.seek(0)
+        with Image.open(upload) as image:
+            image.verify()
+            return image.format in {"JPEG", "PNG"}
+    except Exception:
+        return False
     finally:
         upload.seek(0)
 
@@ -36,9 +57,12 @@ def inspect_resume(upload):
     if upload.size > 5 * 1024 * 1024:
         return {"error": "The file must not exceed 5 MB.", "warning": ""}
     extension = Path(upload.name).suffix.lower()
-    if extension not in {".pdf", ".docx"}:
+    if extension not in RESUME_EXTENSIONS:
         return {"error": NOT_RESUME, "warning": ""}
-    warning = "The file could not be read clearly. Its resume content could not be verified."
+    photo = extension in {".jpg", ".jpeg", ".png"}
+    if photo and not _is_real_image(upload):
+        return {"error": NOT_AN_IMAGE, "warning": ""}
+    warning = PHOTO_UNCLEAR if photo else "The file could not be read clearly. Its resume content could not be verified."
     try:
         upload.seek(0)
         text = extract_resume_text(upload)
@@ -47,7 +71,10 @@ def inspect_resume(upload):
         text = text.casefold()
         groups = [r"\b(resume|résumé|curriculum vitae|biodata)\b", r"\b(education|educational background|school|university|college)\b", r"\b(skills|competencies|qualifications)\b", r"\b(work experience|employment history|professional experience|internship)\b", r"\b(career objective|professional summary|personal information|references|certifications)\b"]
         matches = sum(bool(re.search(pattern, text)) for pattern in groups)
-        return {"error": NOT_RESUME if matches < 2 else "", "warning": ""}
+        if matches < 2:
+            # OCR can misread words, so a photo is never rejected on its content alone.
+            return {"error": "", "warning": warning} if photo else {"error": NOT_RESUME, "warning": ""}
+        return {"error": "", "warning": ""}
     except Exception:
         return {"error": "", "warning": warning}
     finally:

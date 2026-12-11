@@ -819,7 +819,7 @@
                             id="resume"
                             name="resume"
                             class="file-input"
-                            accept=".pdf,.docx"
+                            accept=".pdf,.docx,.jpg,.jpeg,.png"
                         >
 {% if resume_error %}<p style="color:#b83f39;font-size:12px;margin-top:8px" role="alert">{{ resume_error }}</p>{% endif %}
 
@@ -862,7 +862,7 @@
                             id="resume"
                             name="resume"
                             class="file-input"
-                            accept=".pdf,.docx"
+                            accept=".pdf,.docx,.jpg,.jpeg,.png"
                             required
                         >
 {% if resume_error %}<p style="color:#b83f39;font-size:12px;margin-top:8px" role="alert">{{ resume_error }}</p>{% endif %}
@@ -884,7 +884,7 @@
 
 
                     <span class="file-limit">
-                        PDF or DOCX • Maximum 5 MB
+                        PDF, DOCX or a clear photo (JPG/PNG) • Maximum 5 MB
                     </span>
 
                 </div>
@@ -1253,10 +1253,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 5 * 1024 * 1024;
 
 
-            const allowedExtensions = [
-                ".pdf",
-                ".docx"
-            ];
+            // A resume may also be a photo (read with OCR); a cover letter may not.
+            const allowedByField = {
+                "Resume": [".pdf", ".docx", ".jpg", ".jpeg", ".png"],
+                "Cover letter": [".pdf", ".docx"]
+            };
 
 
             function validateFile(
@@ -1285,6 +1286,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         .toLowerCase();
 
 
+                const allowedExtensions = allowedByField[fieldName] || [".pdf", ".docx"];
+
                 if (
                     !allowedExtensions.includes(
                         extension
@@ -1293,7 +1296,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     alert(
                         fieldName +
-                        " must be a PDF or DOCX file."
+                        (fieldName === "Resume" ? " must be a PDF, DOCX, JPG or PNG file." : " must be a PDF or DOCX file.")
                     );
 
                     input.focus();

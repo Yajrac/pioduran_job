@@ -1923,10 +1923,13 @@ def apply_job(request, id):
                     f"{field_name} must not exceed 5 MB."
                 )
 
-            allowed_extensions = [
-                ".pdf",
-                ".docx"
-            ]
+            # A resume may also be a photo (read with OCR); a cover letter may not.
+            if field_name == "Resume":
+                allowed_extensions = [".pdf", ".docx", ".jpg", ".jpeg", ".png"]
+                allowed_label = "a PDF, DOCX, JPG or PNG file"
+            else:
+                allowed_extensions = [".pdf", ".docx"]
+                allowed_label = "a PDF or DOCX file"
 
             extension = os.path.splitext(
                 uploaded_file.name
@@ -1935,7 +1938,7 @@ def apply_job(request, id):
             if extension not in allowed_extensions:
 
                 return (
-                    f"{field_name} must be a PDF or DOCX file."
+                    f"{field_name} must be {allowed_label}."
                 )
 
             return None
@@ -2185,6 +2188,7 @@ def applicants(request):
     jobs = employer.jobs.order_by('title')
     status = request.GET.get('status', '')
     skill = request.GET.get('skill', '').strip()[:60]
+    keyword = request.GET.get('keyword', '').strip()[:60]
     job_id = request.GET.get('job', '')
     applications = JobApplication.objects.filter(job__employer=employer).select_related(
         'applicant', 'applicant__user', 'job', 'assessment',
@@ -2214,6 +2218,10 @@ def applicants(request):
         application.benchmark = compare(application, benchmarks, application.match['score'], confirmed, experiences)
         if skill and not any(skill_in_text(skill, s) or skill_in_text(s, skill) for s in confirmed):
             continue
+        if keyword:
+            from .resume_search import resume_has_keyword
+            if not resume_has_keyword(application, keyword):
+                continue
         results.append(application)
     sort = request.GET.get('sort', 'match')
     if sort == 'likelihood':
@@ -2230,7 +2238,7 @@ def applicants(request):
     return render(request, 'pages/applicants.html', {
         'applications':page, 'page_obj':page, 'result_count':len(results), 'filter_jobs':jobs,
         'status_choices':JobApplication.STATUS_CHOICES, 'filter_status':status,
-        'filter_skill':skill, 'filter_job':job_id,
+        'filter_skill':skill, 'filter_keyword':keyword, 'filter_job':job_id,
         'page_query':params.urlencode(), 'filter_sort':sort,
     })
 
@@ -2548,20 +2556,18 @@ def edit_applicant_profile(request):
         if resume_result["error"]:
             errors["resume"] = resume_result["error"]
 
-        # Optional file validation
-        allowed_extensions = {".pdf", ".docx"}
-
+        # Optional file validation (a resume may also be a photo, read with OCR)
         from pathlib import Path
 
-        for field_name, uploaded_file in (
-            ("resume", resume),
-            ("cover_letter", cover_letter),
+        for field_name, uploaded_file, allowed_extensions, allowed_label in (
+            ("resume", resume, {".pdf", ".docx", ".jpg", ".jpeg", ".png"}, "Only PDF, DOCX, JPG and PNG files are allowed."),
+            ("cover_letter", cover_letter, {".pdf", ".docx"}, "Only PDF and DOCX files are allowed."),
         ):
             if uploaded_file:
                 extension = Path(uploaded_file.name).suffix.lower()
 
                 if extension not in allowed_extensions:
-                    errors[field_name] = "Only PDF and DOCX files are allowed."
+                    errors[field_name] = allowed_label
                 elif uploaded_file.size > 5 * 1024 * 1024:
                     errors[field_name] = "The file must not exceed 5 MB."
 
