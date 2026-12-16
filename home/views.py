@@ -1668,9 +1668,12 @@ def employer_company_profile(request):
     completeness = round(sum(done for _, done in checklist) / len(checklist) * 100)
     recent_jobs = (employer.jobs.annotate(application_count=Count('applications'))
                    .order_by('-created_at')[:5])
+    from .employer_documents import document_overview
+    documents, missing_documents = document_overview(employer)
     return render(request, 'pages/employer_company_profile.html', {
         'employer': employer, 'stats': stats, 'checklist': checklist,
         'completeness': completeness, 'about_too_short': len(about) < 100, 'recent_jobs': recent_jobs,
+        'documents': documents, 'missing_documents': missing_documents,
     })
 
 

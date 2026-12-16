@@ -12,3 +12,7 @@ def permit_storage():
 
 def permit_path(instance, filename):
     return f"business_permits/{uuid4().hex}{Path(filename).suffix.lower()}"
+
+
+def document_path(instance, filename):
+    return f"employer_documents/{uuid4().hex}{Path(filename).suffix.lower()}"

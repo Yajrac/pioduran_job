@@ -3,7 +3,7 @@ from user.models import User
 from applicant.models import Applicant
 from django.utils import timezone
 from .job_categories import CATEGORY_CHOICES
-from .permit_storage import permit_path, permit_storage
+from .permit_storage import document_path, permit_path, permit_storage
 
 
 class Employer(models.Model):
@@ -266,3 +266,31 @@ class ApplicantAssessment(models.Model):
             models.CheckConstraint(condition=models.Q(skills_score__isnull=True) | models.Q(skills_score__lte=5), name='assessment_skills_max_five'),
             models.CheckConstraint(condition=models.Q(interview_score__isnull=True) | models.Q(interview_score__lte=5), name='assessment_interview_max_five'),
         ]
+
+
+class EmployerDocument(models.Model):
+    """A supporting business document. Private: only the employer and PESO admins may open it."""
+    KIND_CHOICES = [
+        ('registration', 'DTI / SEC Registration'),
+        ('mayors_permit', "Mayor's Permit"),
+        ('bir', 'BIR Certificate of Registration (2303)'),
+        ('barangay', 'Barangay Clearance'),
+        ('sanitary', 'Sanitary Permit'),
+        ('other', 'Other'),
+    ]
+    employer = models.ForeignKey(Employer, on_delete=models.CASCADE, related_name='documents')
+    kind = models.CharField(max_length=20, choices=KIND_CHOICES)
+    title = models.CharField(max_length=100, blank=True)   # only for "Other"
+    file = models.FileField(storage=permit_storage, upload_to=document_path)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-uploaded_at', '-pk']
+
+    @property
+    def name(self):
+        return self.title if self.kind == 'other' and self.title else self.get_kind_display()
+
+    @property
+    def is_image(self):
+        return self.file.name.lower().endswith(('.jpg', '.jpeg', '.png'))

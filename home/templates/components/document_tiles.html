@@ -1,0 +1,16 @@
+{# Uploaded business documents as tiles (`documents` from document_overview); images show a preview. #}
+<ul class="doc-tiles">
+    {% for item in documents %}
+    <li>
+        <a class="doc-tile" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+            {% if item.image %}<img src="{{ item.image }}" alt="" loading="lazy">{% else %}<span class="doc-pdf" aria-hidden="true">PDF</span>{% endif %}
+            <strong>{{ item.name }}<span class="visually-hidden"> (opens in a new tab)</span></strong>
+            <small>{% if item.detail %}{{ item.detail }}{% elif item.uploaded_at %}Uploaded {{ item.uploaded_at|date:'M j, Y' }}{% else %}View file{% endif %}</small>
+        </a>
+        {% if can_edit %}
+        {% if item.permit %}<a class="doc-action" href="{% url 'edit-employer-company-profile' %}">Replace</a>
+        {% else %}<form method="post" action="{% url 'delete-employer-document' item.pk %}" data-confirm-delete="{{ item.name }}">{% csrf_token %}<button type="submit" class="doc-action is-danger">Delete</button></form>{% endif %}
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>

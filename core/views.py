@@ -127,10 +127,25 @@ def employer_list(request):
 
 @admin_required
 def employer_detail(request, id):
-    employer = get_object_or_404(Employer, id=id)
+    from home.employer_documents import document_overview
 
+    employer = get_object_or_404(Employer.objects.select_related("employer"), id=id)
+    documents, missing_documents = document_overview(employer)
+    applications = JobApplication.objects.filter(job__employer=employer)
+    days = [(hired - applied).days for applied, hired in
+            applications.filter(status="hired", hired_at__isnull=False).values_list("applied_at", "hired_at") if hired >= applied]
     return render(request, "pages/employer_detail.html", {
-        "employer": employer
+        "employer": employer,
+        "documents": documents,
+        "missing_documents": missing_documents,
+        "job_posts": employer.jobs.annotate(application_count=Count("applications")).order_by("-created_at")[:10],
+        "summary": {
+            "jobs": employer.jobs.count(),
+            "open_jobs": employer.jobs.filter(status="approved", deadline__gte=timezone.localdate()).count(),
+            "applications": applications.count(),
+            "hired": applications.filter(status="hired").count(),
+            "days_to_hire": round(sum(days) / len(days), 1) if days else None,
+        },
     })
 
 @admin_required

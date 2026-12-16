@@ -2,6 +2,7 @@
 {% load static %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/company-profile-v2.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/document-tiles.css' %}?v=1">
 <div class="cp">
 
     <!-- Identity -->
@@ -60,6 +61,16 @@
                     <a href="{% url 'edit-employer-company-profile' %}">Write a description &rarr;</a>
                 </div>
                 {% endif %}
+            </section>
+
+            <!-- Documents -->
+            <section class="cp-card" aria-labelledby="cp-docs-title">
+                <header class="cp-head">
+                    <h2 id="cp-docs-title">Business documents</h2>
+                    <a class="cp-link" href="{% url 'employer-documents' %}">Manage documents &rarr;</a>
+                </header>
+                {% if documents %}{% include 'components/document_tiles.html' %}{% else %}<p class="doc-empty">No documents yet. Upload your business permit and other papers so PESO can verify your company.</p>{% endif %}
+                {% if missing_documents %}<p class="doc-missing"><b>Not uploaded yet:</b> {{ missing_documents|join:', ' }}</p>{% endif %}
             </section>
 
             <!-- Recent jobs -->

@@ -1,0 +1,13 @@
+/* Business documents page (employer) */
+.edoc-head h1 { margin: 6px 0 4px; color: var(--c-ink); font-size: 26px; font-weight: 800; }
+.edoc-head p { margin: 0; color: var(--c-muted); font-size: 14px; }
+.edoc-notice { margin: 0; padding: 12px 16px; border: 1px solid var(--c-good-line); border-radius: 12px; background: var(--c-good-bg); color: var(--c-good); font-size: 14px; }
+.edoc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; align-items: start; }
+.edoc-field { display: grid; gap: 6px; min-width: 0; }
+.edoc-field[hidden] { display: none; }
+.edoc-field label { color: var(--c-ink-2); font-size: 13px; font-weight: 600; }
+.edoc-field :is(input, select) { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--c-line-strong); border-radius: 10px; background: #fff; color: var(--c-ink); font: inherit; font-size: 14px; }
+.edoc-field :is(input, select):focus { border-color: var(--c-brand); outline: 2px solid var(--js-tint-3, #bfdbfe); }
+.edoc-field small { color: var(--c-muted); font-size: 12px; }
+.edoc-error { margin: 0; color: #b91c1c; font-size: 12.5px; }
+.edoc-form .cp-btn { grid-column: 1 / -1; justify-self: start; }

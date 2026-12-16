@@ -2,7 +2,8 @@
 {% load static %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/admin/pages/employer-detail.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/admin/pages/employer-detail.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/components/document-tiles.css' %}?v=1">
 
 <!-- Content Control Bar Header -->
 <header class="content-header">
@@ -27,6 +28,7 @@
 
     <dialog id="employerReviewDialog" class="job-delete-dialog employer-status-dialog" aria-labelledby="employerReviewTitle"><h2 id="employerReviewTitle">Confirm employer review?</h2><p id="employerReviewText"></p><div class="job-delete-dialog-actions"><button type="button" id="employerReviewCancel" autofocus>Cancel</button><button type="button" id="employerReviewConfirm">Confirm</button></div></dialog>
     <script src="{% static 'js/employer-review.js' %}"></script>
+    <div class="employer-detail-main">
     <!-- PROFILE DETAILED CARD -->
     <div class="data-card">
         
@@ -89,6 +91,10 @@
                         </td>
                     </tr>
                     <tr>
+                        <th>Last Sign In</th>
+                        <td>{% if employer.employer.last_login %}{{ employer.employer.last_login|date:"F d, Y" }} at {{ employer.employer.last_login|date:"h:i A" }}{% else %}Has not signed in yet{% endif %}</td>
+                    </tr>
+                    <tr>
                         <th>System Registration Timestamp</th>
                         <td style="color: var(--js-ink, #15284b);">
                             {{ employer.created_at|date:"F d, Y" }} at {{ employer.created_at|date:"h:i A" }}
@@ -98,8 +104,31 @@
             </table>
         </div>
 
-        <!-- Action Section Layout Controls -->
-        <div style="display: flex; justify-content: flex-start;">
+    </div>
+
+    <section class="data-card" aria-labelledby="employerDocumentsTitle">
+        <h3 class="employer-section-title" id="employerDocumentsTitle">Business documents</h3>
+        {% if employer.approval_status == 'pending' and not employer.business_permit_file %}<p class="doc-alert" role="note"><strong>No business permit file.</strong> Ask the employer to upload it before you approve this account.</p>{% endif %}
+        {% if documents %}{% include 'components/document_tiles.html' %}{% else %}<p class="doc-empty">This employer has not uploaded any document.</p>{% endif %}
+        {% if missing_documents %}<p class="doc-missing"><b>Not uploaded:</b> {{ missing_documents|join:', ' }}</p>{% endif %}
+    </section>
+
+    <section class="data-card" aria-labelledby="employerJobsTitle">
+        <h3 class="employer-section-title" id="employerJobsTitle">Job posts <span>{{ summary.jobs }}</span></h3>
+        {% if job_posts %}
+        <ul class="employer-job-list">
+            {% for job in job_posts %}
+            <li>
+                <div><a href="{% url 'view-job' job.pk %}">{{ job.title }}</a><small>{{ job.category_label }} &middot; posted {{ job.created_at|date:'M j, Y' }} &middot; closes {{ job.deadline|date:'M j, Y' }}</small></div>
+                <span class="badge-status {% if job.status == 'approved' %}active{% elif job.status == 'pending' %}review-pending{% else %}suspended{% endif %}">{{ job.get_status_display }}</span>
+                <span class="employer-job-count">{{ job.application_count }} applicant{{ job.application_count|pluralize }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}<p class="doc-empty">No job posts yet.</p>{% endif %}
+    </section>
+
+        <div class="employer-detail-actions">
             <a href="{% url 'employer-list' %}" class="btn-secondary">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -108,9 +137,9 @@
                 <span>Return to List</span>
             </a>
         </div>
-
     </div>
 
+    <aside class="employer-detail-side">
     <section class="employer-review-card">
         <h3>PESO Registration Review</h3><p>Approval status: <strong>{{ employer.get_approval_status_display }}</strong></p>
         {% if employer.approval_remarks %}<p>{{ employer.approval_remarks|linebreaksbr }}</p>{% endif %}
@@ -121,5 +150,15 @@
         <p class="employer-review-complete">Registration review completed.{% if employer.approval_status == 'approved' %} Manage account access using Suspend/Activate in the employer list.{% endif %}</p>
         {% endif %}
     </section>
+    <section class="employer-review-card" aria-labelledby="employerSummaryTitle">
+        <h3 id="employerSummaryTitle">Hiring summary</h3>
+        <dl class="employer-summary">
+            <div><dt>Open jobs</dt><dd>{{ summary.open_jobs }}</dd></div>
+            <div><dt>Applications</dt><dd>{{ summary.applications }}</dd></div>
+            <div><dt>Hired</dt><dd>{{ summary.hired }}</dd></div>
+            <div><dt>Average time to hire</dt><dd>{% if summary.days_to_hire is not None %}{{ summary.days_to_hire }} days{% else %}No hires yet{% endif %}</dd></div>
+        </dl>
+    </section>
+    </aside>
 </div>
 {% endblock %}

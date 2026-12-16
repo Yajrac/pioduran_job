@@ -121,7 +121,7 @@
                 </a>
 
                 <p class="es-group">Company</p>
-                <a href="{% url 'employer-company-profile' %}" class="sidebar-link{% if url_name == 'employer-company-profile' or url_name == 'edit-employer-company-profile' %} active{% endif %}"{% if url_name == 'employer-company-profile' %} aria-current="page"{% endif %}>
+                <a href="{% url 'employer-company-profile' %}" class="sidebar-link{% if url_name == 'employer-company-profile' or url_name == 'edit-employer-company-profile' or url_name == 'employer-documents' %} active{% endif %}"{% if url_name == 'employer-company-profile' %} aria-current="page"{% endif %}>
                     <svg class="es-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg><span>Company Profile</span>
                 </a>
                 <a href="{% url 'change-password' %}" class="sidebar-link{% if url_name == 'change-password' %} active{% endif %}"{% if url_name == 'change-password' %} aria-current="page"{% endif %}>
