@@ -1,0 +1,421 @@
+.job-saved { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 20px; padding: 14px 16px; border: 1px solid #bbf7d0; border-radius: 12px; background: #ecfdf3; color: #14532d; }
+.job-saved svg { width: 22px; height: 22px; flex-shrink: 0; color: #15803d; }
+.job-saved div { display: grid; gap: 2px; }
+.job-saved strong { font-size: 14.5px; }
+.job-saved span { font-size: 13.5px; line-height: 1.5; }
+.job-saved.is-info { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+.job-saved.is-info svg { color: #b45309; }
+/* =========================================================
+   MODERN UI VARIABLES
+========================================================= */
+
+:root {
+    --primary-dark: var(--js-ink-dark, #0c2340);
+    --accent-blue: var(--js-primary, #2563eb);
+    --accent-blue-hover: var(--js-primary-dark, #1d4ed8);
+    --bg-surface: #ffffff;
+    --bg-body: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+}
+
+
+/* =========================================================
+   PAGE CONTAINER
+========================================================= */
+
+.page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 20px;
+}
+
+.page-header-title h1 {
+    color: var(--primary-dark);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.012em;
+    margin: 0 0 4px 0;
+}
+
+.page-header-title p {
+    color: var(--dk-muted, var(--text-muted));
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================================================
+   ADD JOB BUTTON
+========================================================= */
+
+.add-btn {
+    background: var(--accent-blue);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(var(--js-primary-rgb, 37, 99, 235), 0.2);
+    transition: all 0.25s ease;
+}
+
+.add-btn:hover {
+    background: var(--accent-blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(var(--js-primary-rgb, 37, 99, 235), 0.3);
+}
+
+
+/* =========================================================
+   JOB BENTO GRID
+========================================================= */
+
+.job-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+}
+
+
+/* =========================================================
+   JOB CARD
+========================================================= */
+
+.job-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--dk-line, var(--border-color));
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.02),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--dk-line, #cbd5e1);
+    box-shadow:
+        0 12px 20px -3px rgba(0, 0, 0, 0.05),
+        0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.card-header-zone {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.job-title {
+    color: var(--primary-dark);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* =========================================================
+   JOB TYPE BADGES
+========================================================= */
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.fulltime {
+    background: #dcfce7;
+    color: var(--js-ink, #15284b);
+}
+
+.parttime {
+    background: var(--js-tint-2, #dbeafe);
+    color: var(--js-primary-dark, #1d4ed8);
+}
+
+.contract {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.internship {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.temporary {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+
+/* =========================================================
+   STATUS BADGES
+========================================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: var(--js-ink, #15284b);
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* =========================================================
+   META CHIPS
+========================================================= */
+
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--dk-muted, var(--text-muted));
+    background: var(--dk-surface-2, #f1f5f9);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.meta-chip.salary {
+    background: #f0fdf4;
+    color: var(--js-ink, #15284b);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   DETAILS SECTIONS
+========================================================= */
+
+.details-section {
+    margin-bottom: 16px;
+}
+
+.section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dk-muted, var(--text-muted));
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.details-text {
+    font-size: 14px;
+    color: var(--js-ink, #15284b);
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* =========================================================
+   CARD FOOTER ACTIONS
+========================================================= */
+
+.card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--dk-line, #f1f5f9);
+}
+
+.action-btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* UPDATE */
+
+.edit-btn {
+    background: var(--dk-surface-2, #f1f5f9);
+    color: var(--primary-dark);
+    border: 1px solid var(--dk-line, var(--border-color));
+}
+
+.edit-btn:hover {
+    background: #e2e8f0;
+    color: var(--dk-text, #000000);
+}
+
+
+/* DELETE */
+
+.delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.delete-btn:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-container {
+    grid-column: 1 / -1;
+    background: var(--bg-surface);
+    border: 2px dashed var(--dk-line, var(--border-color));
+    border-radius: 16px;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-container svg {
+    color: var(--dk-muted, var(--text-muted));
+    margin-bottom: 16px;
+    opacity: 0.7;
+}
+
+.empty-container h3 {
+    color: var(--primary-dark);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.empty-container p {
+    color: var(--dk-muted, var(--text-muted));
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .add-btn {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .job-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-card {
+        padding: 18px;
+    }
+
+    .card-header-zone {
+        flex-direction: column;
+    }
+
+    .badge {
+        align-self: flex-start;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+}

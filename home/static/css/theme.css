@@ -1,24 +1,25 @@
-/* Portal theme (teal / green) for the applicant, employer and admin pages.
+/* Portal theme (navy from the PESO logo, with its yellow as a small accent) for the applicant, employer and admin pages.
    Loaded by every portal base template; each themed rule keeps its old colour as a fallback. */
 :root {
-  --js-ink: #134e4a;
-  --js-ink-dark: #0b2f2c;
-  --js-primary: #0f766e;
-  --js-primary-dark: #115e59;
-  --js-primary-deep: #134e4a;
-  --js-bright: #14b8a6;
-  --js-bright-2: #2dd4bf;
-  --js-muted: #5f9e98;
-  --js-tint: #f0fdfa;
-  --js-tint-2: #ccfbf1;
-  --js-tint-3: #99f6e4;
-  --js-tint-4: #5eead4;
-  --js-primary-rgb: 15, 118, 110;
-  --js-primary-dark-rgb: 17, 94, 89;
-  --js-bright-rgb: 20, 184, 166;
-  --js-deep-rgb: 19, 78, 74;
+  --js-ink: #14214f;
+  --js-ink-dark: #0b1433;
+  --js-primary: #1e3a8a;
+  --js-primary-dark: #1a2f73;
+  --js-primary-deep: #14235c;
+  --js-bright: #3b5bdb;
+  --js-bright-2: #6484ee;
+  --js-muted: #7084b8;
+  --js-tint: #f1f4fd;
+  --js-tint-2: #dfe6fa;
+  --js-tint-3: #bccbf3;
+  --js-tint-4: #93aaea;
+  --js-primary-rgb: 30, 58, 138;
+  --js-primary-dark-rgb: 26, 47, 115;
+  --js-bright-rgb: 59, 91, 219;
+  --js-deep-rgb: 20, 35, 92;
+  --js-gold: #f5c518;        /* yellow of the PESO logo: thin lines only, never text */
 
-  /* main action buttons (Apply, Browse Jobs, Post a job): same green as the rest */
+  /* main action buttons (Apply, Browse Jobs, Post a job): same navy as the rest */
   --js-accent: var(--js-primary);
   --js-accent-dark: var(--js-primary-dark);
   --js-accent-tint: var(--js-tint);
@@ -58,3 +59,8 @@ html body a.cp-btn-primary[href$="/post-job/"]:focus-visible {
   outline: 3px solid rgba(var(--js-primary-rgb), .35);
   outline-offset: 2px;
 }
+
+/* Yellow accent line: under the public header and beside the open sidebar item. */
+html body .site-header.site-header { box-shadow: inset 0 -3px 0 var(--js-gold); }
+html .employer-portal #employerSidebar .sidebar-link.active,
+html body.peso-admin-pages .sidebar-menu-item.active a { box-shadow: inset 3px 0 0 var(--js-gold); }

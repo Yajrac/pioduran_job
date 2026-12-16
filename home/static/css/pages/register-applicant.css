@@ -1,0 +1,1104 @@
+/* =========================================================
+   REGISTRATION PAGE
+========================================================= */
+
+.job-page-wrapper {
+    width: 100%;
+    min-height: calc(100vh - 140px);
+
+    padding: 50px 20px 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: var(--dk-surface, #ffffff);
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   MAIN FORM CARD
+========================================================= */
+
+.form-workspace-card {
+    width: 100%;
+    max-width: 1050px;
+
+    display: flex;
+
+    background: var(--dk-surface, #ffffff);
+
+    border: 1px solid var(--dk-line, #e5e7eb);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.07);
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   LEFT SIDEBAR
+========================================================= */
+
+.form-sidebar-panel {
+    width: 310px;
+    flex-shrink: 0;
+
+    background: var(--dk-surface, #ffffff);
+
+    padding: 40px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    border-right: 1px solid var(--dk-line, #e5e7eb);
+
+    color: var(--js-ink, #15284b);
+}
+
+
+/* =========================================================
+   SIDEBAR BRAND
+========================================================= */
+
+.sidebar-brand {
+    position: relative;
+}
+
+.sidebar-brand::before {
+    content: "";
+
+    display: block;
+
+    width: 42px;
+    height: 4px;
+
+    margin-bottom: 22px;
+
+    background: var(--js-primary, #2563eb);
+
+    border-radius: 2px;
+}
+
+
+.sidebar-brand h2 {
+    margin: 0 0 12px;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 1.65rem;
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.25px;
+}
+
+
+.sidebar-brand p {
+    margin: 0;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.88rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   STEP INDICATOR
+========================================================= */
+
+.step-indicator-bar {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin: 45px 0;
+
+    position: relative;
+}
+
+
+.step-indicator-bar::before {
+    content: "";
+
+    position: absolute;
+
+    left: 22px;
+
+    top: 22px;
+    bottom: 22px;
+
+    width: 2px;
+
+    background: #e5e7eb;
+
+    z-index: 1;
+}
+
+
+.step-node {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    font-size: 0.88rem;
+
+    font-weight: 600;
+
+    color: var(--dk-muted, #9ca3af);
+
+    transition: all 0.25s ease;
+}
+
+
+.step-node-dot {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--dk-surface, #ffffff);
+
+    border: 2px solid var(--dk-line, #d1d5db);
+
+    color: var(--dk-muted, #9ca3af);
+
+    font-size: 0.85rem;
+
+    font-weight: 800;
+
+    transition: all 0.25s ease;
+}
+
+
+.step-node.active {
+    color: var(--js-ink, #15284b);
+}
+
+
+.step-node.active .step-node-dot {
+    background: var(--js-primary, #2563eb);
+
+    border-color: var(--js-primary, #2563eb);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 5px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
+}
+
+
+.step-node.completed {
+    color: var(--js-ink, #15284b);
+}
+
+
+.step-node.completed .step-node-dot {
+    background: var(--js-tint, #eff6ff);
+
+    border-color: var(--js-primary, #2563eb);
+
+    color: var(--js-ink, #15284b);
+}
+
+
+/* =========================================================
+   SIDEBAR FOOTER
+========================================================= */
+
+.sidebar-footer {
+    padding-top: 20px;
+
+    border-top: 1px solid var(--dk-line, #e5e7eb);
+
+    color: var(--dk-muted, #9ca3af) !important;
+
+    font-size: 0.72rem !important;
+}
+
+
+/* =========================================================
+   RIGHT FORM PANEL
+========================================================= */
+
+.form-body-panel {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 42px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--dk-surface, #ffffff);
+}
+
+
+/* =========================================================
+   FORM STEPS
+========================================================= */
+
+.form-step-panel {
+    display: none;
+}
+
+.form-step-panel.active {
+    display: block;
+}
+
+
+/* =========================================================
+   FIELD LAYOUT
+========================================================= */
+
+.field-row {
+    display: flex;
+
+    gap: 20px;
+}
+
+
+.field-group {
+    flex: 1;
+
+    margin-bottom: 24px;
+}
+
+
+.field-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.78rem;
+
+    font-weight: 750;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.05em;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.field-group input[type="text"],
+.field-group input[type="email"],
+.field-group input[type="password"],
+.field-group textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--dk-line, #d1d5db);
+
+    border-radius: 6px;
+
+    outline: none;
+
+    background: var(--dk-surface, #ffffff);
+
+    color: var(--js-ink, #15284b);
+
+    font-family: inherit;
+
+    font-size: 0.94rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+
+.field-group input:hover,
+.field-group textarea:hover {
+    border-color: #9ca3af;
+}
+
+
+.field-group input:focus,
+.field-group textarea:focus {
+    border-color: var(--js-primary, #2563eb);
+
+    background: var(--dk-surface, #ffffff);
+
+    box-shadow:
+        0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
+}
+
+
+.field-group textarea {
+    min-height: 120px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+.field-group textarea::placeholder,
+.field-group input::placeholder {
+    color: var(--dk-muted, #9ca3af);
+}
+
+
+/* =========================================================
+   SKILLS HELP
+========================================================= */
+
+.skills-help {
+    margin-top: 8px;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+}
+
+
+.skills-help strong {
+    color: var(--js-ink, #15284b);
+}
+
+
+.skills-example {
+    margin-top: 8px;
+
+    padding: 10px 12px;
+
+    background: var(--js-tint, #eff6ff);
+
+    border-left: 3px solid var(--js-primary, #2563eb);
+
+    color: var(--js-primary-dark, #1d4ed8);
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+.password-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+    width: 100%;
+
+    padding: 13px 48px 13px 15px;
+
+    border: 1px solid var(--dk-line, #d1d5db);
+
+    border-radius: 6px;
+
+    outline: none;
+
+    background: var(--dk-surface, #ffffff);
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.94rem;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.password-wrapper input:focus {
+    border-color: var(--js-primary, #2563eb);
+
+    box-shadow:
+        0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), 0.10);
+}
+
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.password-toggle {
+    position: absolute;
+
+    right: 7px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: var(--js-ink, #15284b);
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.password-toggle:hover {
+    color: var(--js-ink, #15284b);
+
+    background: var(--js-tint, #eff6ff);
+}
+
+
+.password-toggle:focus {
+    outline: 2px solid rgba(var(--js-primary-rgb, 37, 99, 235), 0.20);
+
+    outline-offset: 1px;
+}
+
+
+/* Centred without transform so global button hover/active transforms cannot move it */
+.password-toggle,
+.password-toggle:hover,
+.password-toggle:active,
+.password-toggle:focus {
+    top: 0;
+    bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    transform: none;
+    translate: none;
+}
+
+.password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* The eye button is as tall as the field, so the icon always sits in the
+   vertical middle whatever global button sizes apply. */
+.password-wrapper .password-toggle,
+.password-wrapper .password-toggle:hover,
+.password-wrapper .password-toggle:active,
+.password-wrapper .password-toggle:focus {
+    top: 0;
+    bottom: 0;
+    right: 4px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+}
+
+
+/* =========================================================
+   PASSWORD REQUIREMENTS
+========================================================= */
+
+.password-requirements {
+    margin-top: 10px;
+
+    padding: 14px;
+
+    background: var(--dk-surface-2, #f9fafb);
+
+    border: 1px solid var(--dk-line, #e5e7eb);
+
+    border-radius: 7px;
+}
+
+
+.password-requirements-title {
+    margin-bottom: 9px;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.75rem;
+
+    font-weight: 750;
+}
+
+
+.password-rule {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 6px 0;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.74rem;
+}
+
+
+.password-rule .rule-icon {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #d1d5db;
+
+    color: #ffffff;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    transition: all 0.2s ease;
+}
+
+
+.password-rule.valid {
+    color: var(--js-ink, #15284b);
+}
+
+
+.password-rule.valid .rule-icon {
+    background: var(--js-primary, #2563eb);
+}
+
+
+.password-rule.invalid {
+    color: var(--js-ink, #15284b);
+}
+
+
+/* =========================================================
+   PASSWORD ERROR
+========================================================= */
+
+.password-error {
+    display: none;
+
+    margin-top: 8px;
+
+    padding: 9px 11px;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 6px;
+
+    color: #b91c1c;
+
+    font-size: 0.75rem;
+
+    font-weight: 600;
+}
+
+
+.password-error.show {
+    display: block;
+}
+
+
+/* =========================================================
+   FILE DROPZONE
+========================================================= */
+
+.file-dropzone-wrapper {
+    position: relative;
+
+    min-height: 145px;
+
+    padding: 25px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    text-align: center;
+
+    background: var(--dk-surface, #ffffff);
+
+    border: 2px dashed var(--dk-line, #d1d5db);
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.file-dropzone-wrapper:hover {
+    border-color: var(--js-primary, #2563eb);
+
+    background: var(--js-tint, #eff6ff);
+}
+
+
+.file-dropzone-wrapper > svg {
+    color: var(--js-ink, #15284b);
+
+    transition: color 0.2s ease;
+}
+
+
+.file-dropzone-wrapper:hover > svg {
+    color: var(--js-ink, #15284b);
+}
+
+
+.file-dropzone-wrapper input[type="file"] {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+
+.file-upload-text {
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.88rem;
+}
+
+
+.file-upload-text strong {
+    color: var(--js-ink, #15284b);
+}
+
+
+.file-upload-tip {
+    color: var(--dk-muted, #9ca3af);
+
+    font-size: 0.73rem;
+}
+
+
+.file-selected-name {
+    display: none;
+
+    margin-top: 4px;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   NAVIGATION FOOTER
+========================================================= */
+
+.flow-control-footer {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-top: auto;
+
+    padding-top: 30px;
+
+    border-top: 1px solid var(--dk-line, #e5e7eb);
+}
+
+
+.btn-flow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 0 22px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    font-family: inherit;
+
+    font-size: 0.88rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.btn-flow-back {
+    background: var(--dk-surface-2, #f3f4f6);
+
+    color: var(--js-ink, #15284b);
+
+    border: 1px solid var(--dk-line, #e5e7eb);
+}
+
+
+.btn-flow-back:hover {
+    background: #e5e7eb;
+
+    color: var(--js-ink, #15284b);
+}
+
+
+/* =========================================================
+   NEXT BUTTON
+========================================================= */
+
+.btn-flow-next {
+    margin-left: auto;
+
+    background: var(--js-primary, #2563eb);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(var(--js-primary-rgb, 37, 99, 235), 0.18);
+}
+
+
+.btn-flow-next:hover {
+    background: var(--js-primary-dark, #1d4ed8);
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 18px rgba(var(--js-primary-rgb, 37, 99, 235), 0.22);
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.btn-flow-submit {
+    margin-left: auto;
+
+    background: var(--js-primary, #2563eb);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(var(--js-primary-rgb, 37, 99, 235), 0.18);
+}
+
+
+.btn-flow-submit:hover {
+    background: var(--js-primary-dark, #1d4ed8);
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 18px rgba(var(--js-primary-rgb, 37, 99, 235), 0.22);
+}
+
+
+.btn-flow:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none !important;
+
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   SERVER ERROR
+========================================================= */
+
+.form-error {
+    margin-bottom: 22px;
+
+    padding: 12px 15px;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    border-left: 3px solid #dc2626;
+
+    border-radius: 6px;
+
+    color: #b91c1c;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   FORM STEP HEADER
+========================================================= */
+
+.form-step-panel::before {
+    display: block;
+
+    margin-bottom: 28px;
+
+    color: var(--js-ink, #15284b);
+
+    font-size: 1.35rem;
+
+    font-weight: 800;
+}
+
+
+#step-panel-1::before {
+    content: "Create Your Account";
+}
+
+
+#step-panel-2::before {
+    content: "Personal & Professional Details";
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .job-page-wrapper {
+        padding-top: 25px;
+    }
+
+
+    .form-workspace-card {
+        flex-direction: column;
+    }
+
+
+    .form-sidebar-panel {
+        width: 100%;
+
+        padding: 30px;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--dk-line, #e5e7eb);
+    }
+
+
+    .sidebar-brand::before {
+        margin-bottom: 16px;
+    }
+
+
+    .step-indicator-bar {
+        flex-direction: row;
+
+        justify-content: space-between;
+
+        margin: 28px 0 0;
+
+        gap: 12px;
+    }
+
+
+    .step-indicator-bar::before {
+        display: block;
+
+        left: 23px;
+        right: 23px;
+
+        top: 22px;
+        bottom: auto;
+
+        width: auto;
+        height: 2px;
+    }
+
+
+    .step-node {
+        flex-direction: column;
+
+        gap: 7px;
+
+        text-align: center;
+    }
+
+
+    .step-node span {
+        display: block;
+
+        font-size: 0.72rem;
+    }
+
+
+    .sidebar-footer {
+        display: none;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .job-page-wrapper {
+        padding: 15px 10px 50px;
+    }
+
+
+    .form-workspace-card {
+        border-radius: 7px;
+
+        box-shadow:
+            0 8px 25px rgba(15, 23, 42, 0.06);
+    }
+
+
+    .form-sidebar-panel {
+        padding: 25px 20px;
+    }
+
+
+    .sidebar-brand h2 {
+        font-size: 1.4rem;
+    }
+
+
+    .sidebar-brand p {
+        font-size: 0.82rem;
+    }
+
+
+    .step-indicator-bar {
+        margin-top: 25px;
+    }
+
+
+    .step-node span {
+        display: none;
+    }
+
+
+    .form-body-panel {
+        padding: 28px 20px;
+    }
+
+
+    .field-row {
+        flex-direction: column;
+
+        gap: 0;
+    }
+
+
+    .flow-control-footer {
+        flex-wrap: wrap;
+    }
+
+
+    .btn-flow {
+        min-height: 42px;
+
+        padding: 0 17px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .form-body-panel {
+        padding: 25px 16px;
+    }
+
+
+    .form-sidebar-panel {
+        padding: 24px 17px;
+    }
+
+
+    .form-step-panel::before {
+        font-size: 1.2rem;
+    }
+}

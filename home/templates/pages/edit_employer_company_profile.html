@@ -68,26 +68,5 @@
         </footer>
     </form>
 </div>
-<script>
-(function () {
-    const about = document.getElementById('{{ form.description.id_for_label }}');
-    const count = document.getElementById('aboutCount');
-    if (about && count) {
-        const update = () => { count.textContent = about.value.trim().length; };
-        about.addEventListener('input', update); update();
-    }
-    const file = document.getElementById('{{ form.company_logo.id_for_label }}');
-    if (file) {
-        file.addEventListener('change', function () {
-            const preview = document.getElementById('logoPreview');
-            const chosen = file.files && file.files[0];
-            if (!chosen || !chosen.type.startsWith('image/')) return;
-            const img = document.createElement('img');
-            img.className = 'cp-logo'; img.id = 'logoPreview'; img.alt = 'New logo preview'; img.width = 88; img.height = 88;
-            img.src = URL.createObjectURL(chosen);
-            preview.replaceWith(img);
-        });
-    }
-})();
-</script>
+<script src="{% static 'js/pages/edit-employer-company-profile.js' %}?v=1" data-about-id="{{ form.description.id_for_label }}" data-logo-id="{{ form.company_logo.id_for_label }}"></script>
 {% endblock %}

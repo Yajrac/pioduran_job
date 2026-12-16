@@ -338,3 +338,24 @@ a.bj-me-stats:hover { background: var(--dk-surface-2, #f8fafc); }
 /* profile card without the coloured banner */
 .bj-me-head { margin-top: 0; padding-top: 22px; }
 .bj-me-photo { border: 1px solid var(--b-line); box-shadow: none; }
+
+/* ---------- For you / All jobs ---------- */
+.bj-main { gap: 18px; }
+.bj-tabs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.bj-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--b-line); border-radius: 12px; background: var(--dk-surface, #fff); }
+.bj-tab { min-height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: none; color: var(--b-ink-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.bj-tab span { margin-left: 4px; font-weight: 500; opacity: .75; }
+.bj-tab:hover { background: var(--b-brand-soft); }
+.bj-tab[aria-pressed="true"] { background: var(--b-brand); color: #fff; }
+.bj-tab:focus-visible { outline: 2px solid var(--b-brand); outline-offset: 2px; }
+.bj-tab-note { margin: -6px 0 0; color: var(--b-muted); font-size: 13.5px; }
+.bj-tab-note[hidden] { display: none; }
+.bj-divider { margin: 10px 0 0; color: var(--b-ink); font-size: 17px; font-weight: 700; }
+.bj-card-text { flex: 1; }
+.bj-why { display: grid; gap: 3px; margin: 10px 0 0; color: var(--b-ink-2); font-size: 13px; }
+.bj-why b { color: var(--b-brand); font-weight: 600; }
+.bj-card-match { display: grid; justify-items: center; gap: 4px; flex-shrink: 0; }
+.bj-card-match small { color: var(--b-muted); font-size: 11.5px; }
+html[data-theme="dark"] .bj-why b { color: #a9bbff; }
+#searchAllHint { margin-top: 14px; }
+.bj-btn.bj-btn-applied, .bj-btn.bj-btn-applied:hover { border-color: var(--b-green-line); background: var(--b-green-bg); color: var(--b-green); }

@@ -40,7 +40,7 @@ class ThemeSwitchTests(TestCase):
         self.assertContains(response, 'id="themeToggle"')
         self.assertContains(response, 'css/theme-dark.css')
         self.assertContains(response, 'js/theme-toggle.js')
-        self.assertContains(response, "localStorage.getItem('pdTheme')")
+        self.assertContains(response, 'js/layouts/theme-init.js')
 
     def test_employer_and_admin_pages_have_no_theme_switch(self):
         from employer.models import Employer

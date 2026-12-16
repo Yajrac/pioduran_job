@@ -180,76 +180,11 @@ from django.contrib.auth.hashers import make_password
 from .sms import SMS_BRAND, send_sms, format_ph_mobile
 from .landing import signed_in_users_go_home
 
-def normalize_skill(skill):
-    """
-    Normalize a skill for matching.
-    """
-    return re.sub(r"\s+", " ", skill.strip().lower())
-
-
-def skill_matches_text(skill, text):
-    from .skill_extraction import skill_in_text
-    return skill_in_text(skill, text)
-
-
 def get_job_recommendation(job, applicant_skills):
-    """
-    Calculate how closely a job matches the applicant's skills.
-    """
-
-    if not applicant_skills:
-        return 0, []
-
-    # Combine all relevant job information
-    job_text = " ".join([
-        str(getattr(job, "title", "") or ""),
-        str(getattr(job, "description", "") or ""),
-        str(getattr(job, "qualifications", "") or ""),
-        str(getattr(job, "responsibilities", "") or ""),
-        str(getattr(job, "location", "") or ""),
-    ])
-
-    # Applicant skills can be separated by:
-    # comma
-    # semicolon
-    # new line
-    # |
-    raw_skills = re.split(
-        r"[,;\n|]+",
-        applicant_skills
-    )
-
-    normalized_skills = []
-
-    for raw_skill in raw_skills:
-
-        skill = normalize_skill(raw_skill)
-
-        if skill and skill not in normalized_skills:
-            normalized_skills.append(skill)
-
-    if not normalized_skills:
-        return 0, []
-
-    matched_skills = []
-
-    for skill in normalized_skills:
-
-        if skill_matches_text(
-            skill,
-            job_text
-        ):
-            matched_skills.append(skill)
-
-    # Calculate percentage
-    score = round(
-        (
-            len(matched_skills)
-            / len(normalized_skills)
-        ) * 100
-    )
-
-    return score, matched_skills
+    """(score, matched skills in lower case) of one job for a skills text."""
+    from .job_matching import skill_match, split_skills
+    score, matched = skill_match(job, split_skills(applicant_skills))
+    return score, [skill.lower() for skill in matched]
 
 
 @signed_in_users_go_home(("GET", "HEAD"))
@@ -1500,82 +1435,19 @@ def browse_job(request):
     }
 
 
-    # =========================================================
-    # DEFAULT RECOMMENDATIONS
-    # =========================================================
-
-    recommended_jobs = []
-
-
-    # =========================================================
-    # GET APPLICANT PROFILE
-    # =========================================================
-
-    applicant = getattr(
-        request.user,
-        "applicant_profile",
-        None
-    )
-
-
-    # =========================================================
-    # SKILL-BASED RECOMMENDATIONS
-    # =========================================================
-
-    from .skill_extraction import experience_matches
-    experiences = list(applicant.work_experiences.all()) if applicant else []
-    if applicant and (applicant.skills or experiences):
-
-        for current_job in job:
-
-            score, matched_skills = (
-                get_job_recommendation(
-                    current_job,
-                    applicant.skills
-                )
-            )
-
-            matched_experience = experience_matches(current_job, experiences)
-            if experiences:
-                # Relevant experience contributes 20%; skill overlap contributes 80%.
-                score = round(score * 0.8 + (20 if matched_experience else 0))
-
-            # Only recommend jobs with
-            # at least one matching skill
-            if score > 0:
-
-                recommended_jobs.append({
-                    "job": current_job,
-                    "score": score,
-                    "matched_skills": matched_skills,
-                    "matched_experience": matched_experience,
-                })
-
-
-        # Highest matching jobs first
-        recommended_jobs.sort(
-            key=lambda item: (
-                item["score"],
-                item["job"].created_at
-            ),
-            reverse=True
-        )
-
-
-        # Show only the top 5 recommendations
-        recommended_jobs = recommended_jobs[:5]
-
-
-    # =========================================================
-    # RENDER
-    # =========================================================
+    # Applicants get a "For you" list: matches first, then suggestions (never empty).
+    applicant = getattr(request.user, "applicant_profile", None)
+    if applicant:
+        from .job_matching import match_jobs
+        job = match_jobs(job, applicant)
 
     return render(
         request,
         "pages/browse_job.html",
         {
             "job": job,
-            "recommended_jobs": recommended_jobs,
+            "matched_count": sum(item.match_kind == "match" for item in job) if applicant else 0,
+            "for_you_count": sum(bool(item.match_kind) for item in job) if applicant else 0,
             "applied_job_ids": applied_job_ids,
             "browse_filters": browse_filters,
             "profile_card": applicant_summary(applicant) if applicant else None,

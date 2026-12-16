@@ -6,7 +6,7 @@
 {% block main_class %}portal-main{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
-<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=10">
+<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=11">
 {% endblock %}
 
 {% block content %}
@@ -114,6 +114,7 @@
                             <span class="bj-count" role="status"><strong id="jobsCount">{{ job|length }}</strong> job<span id="jobsPlural">{{ job|length|pluralize }}</span></span>
                             <label class="bj-sort"><span>Sort</span>
                                 <select id="sortJobs" class="bj-select">
+                                    {% if profile_card %}<option value="match">Best match</option>{% endif %}
                                     <option value="newest">Newest</option>
                                     <option value="closing">Closing soon</option>
                                     <option value="salary">Highest salary</option>
@@ -123,34 +124,16 @@
                     </div>
                 </div>
 
-                <!-- ================= Recommendations (applicants) ================= -->
-                {% if request.user.is_authenticated and request.user.role == "applicant" %}
-                <section class="bj-recs" aria-labelledby="bj-recs-title">
-                    <header class="bj-section-head">
-                        <div>
-                            <h2 id="bj-recs-title">Recommended for you</h2>
-                            <p>Based on the skills and experience in your profile.</p>
-                        </div>
-                        <a href="{% url 'review-resume-skills' %}" class="bj-link">Update my skills &rarr;</a>
-                    </header>
-                    {% if recommended_jobs %}
-                    <div class="bj-recs-row">
-                        {% for rec in recommended_jobs %}{% with i=rec.job %}
-                        <a class="bj-rec" href="{% url 'job_details' i.id %}">
-                            <div class="bj-rec-top">
-                                <span class="bj-match" style="--p:{{ rec.score }}" aria-label="{{ rec.score }} percent match"><span>{{ rec.score }}%</span></span>
-                                {% if i.id in applied_job_ids %}<span class="bj-applied">Applied</span>{% endif %}
-                            </div>
-                            <strong class="bj-rec-title">{{ i.title }}</strong>
-                            <span class="bj-rec-company">{{ i.employer.company_name }}</span>
-                            {% if rec.matched_skills %}<span class="bj-rec-skills">{{ rec.matched_skills|join:', '|truncatechars:60 }}</span>{% endif %}
-                        </a>
-                        {% endwith %}{% endfor %}
+                {% if profile_card and job %}
+                <!-- ================= For you / All jobs ================= -->
+                <div class="bj-tabs-row">
+                    <div class="bj-tabs" role="group" aria-label="Which jobs to show">
+                        <button type="button" class="bj-tab" data-tab="foryou" aria-pressed="true">For you <span>{{ for_you_count }}</span></button>
+                        <button type="button" class="bj-tab" data-tab="all" aria-pressed="false">All jobs <span>{{ job|length }}</span></button>
                     </div>
-                    {% else %}
-                    <p class="bj-muted-box">No matching jobs yet. Add more skills to your profile to get recommendations.</p>
-                    {% endif %}
-                </section>
+                    <a href="{% url 'review-resume-skills' %}" class="bj-link">Update my skills &rarr;</a>
+                </div>
+                <p class="bj-tab-note" id="forYouNote">{% if matched_count %}Ranked by how well each job matches the skills and work experience in your profile.{% else %}These jobs are close to your background or open to anyone. Add more skills to your profile for exact matches.{% endif %}</p>
                 {% endif %}
 
             <section class="bj-results" aria-labelledby="bj-results-title">
@@ -167,6 +150,7 @@
                         data-type="{{ i.job_type }}"
                         data-salary="{{ i.salary_monthly_estimate }}"
                         data-posted="{{ i.created_at|date:'U' }}"
+                        {% if profile_card %}data-kind="{{ i.match_kind }}" data-rank="{{ i.match_rank }}"{% endif %}
                         data-days-left="{% if i.days_left != None %}{{ i.days_left }}{% else %}99999{% endif %}"
                         data-searchable="{{ i.title|lower }} {{ i.employer.company_name|lower }} {{ i.location|lower }} {{ i.category_label|lower }} {{ i.required_skills|lower }} {{ i.description|lower }} {{ i.qualifications|lower }}">
                         <div class="bj-card-main">
@@ -184,7 +168,15 @@
                                     {% if i.salary %}<li class="bj-tag-salary">{{ i.salary_display }}</li>{% endif %}
                                 </ul>
                                 {% if i.description %}<p class="bj-desc">{{ i.description }}</p>{% endif %}
+                                {% if i.match_kind == "match" %}
+                                <p class="bj-why">{% if i.match_skills %}<span><b>Your matching skills:</b> {{ i.match_skills|join:", " }}</span>{% endif %}{% if i.match_experience %}<span><b>Related experience:</b> {{ i.match_experience|join:", " }}</span>{% endif %}</p>
+                                {% elif i.match_kind == "similar" %}
+                                <p class="bj-why"><span>{{ i.match_reason }}</span></p>
+                                {% endif %}
                             </div>
+                            {% if i.match_kind == "match" %}
+                            <div class="bj-card-match"><span class="bj-match" style="--p:{{ i.match_score }}" aria-hidden="true"><span>{{ i.match_score }}%</span></span><small><span class="visually-hidden">{{ i.match_score }} percent </span>match</small></div>
+                            {% endif %}
                         </div>
                         <footer class="bj-card-foot">
                             <div class="bj-facts">
@@ -210,11 +202,13 @@
                         <p>There are no approved vacancies right now. Please check again soon.</p>
                     </div>
                     {% endfor %}
+                    {% if profile_card and job %}<h3 class="bj-divider" id="similarHeading" hidden>You may also like</h3>{% endif %}
                 </div>
 
                 <div class="bj-empty" id="searchEmpty" hidden role="status">
                     <h3>No jobs match your filters</h3>
                     <p>Try another keyword, or <button type="button" class="bj-inline-btn" data-clear>clear all filters</button>.</p>
+                    {% if profile_card %}<p id="searchAllHint" hidden><button type="button" class="bj-btn" id="searchAll"></button></p>{% endif %}
                 </div>
             </section>
             </div>
@@ -222,191 +216,5 @@
     </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    'use strict';
-    const list = document.getElementById('jobList');
-    const cards = Array.from(document.querySelectorAll('.bj-card'));
-    const search = document.getElementById('liveSearch');
-    const employer = document.getElementById('employerFilter');
-    const sort = document.getElementById('sortJobs');
-    const empty = document.getElementById('searchEmpty');
-    const count = document.getElementById('jobsCount');
-    const plural = document.getElementById('jobsPlural');
-    const clearButton = document.getElementById('clearFilters');
-    const dropdowns = Array.from(document.querySelectorAll('.bj-dd'));
-
-    const checked = name => Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(i => i.value).filter(Boolean);
-
-    function apply() {
-        const q = (search.value || '').toLowerCase().trim();
-        const cats = checked('category'), types = checked('type'), emp = employer.value;
-        let shown = 0;
-        cards.forEach(function (card) {
-            const ok = (!q || card.dataset.searchable.includes(q))
-                && (!cats.length || cats.includes(card.dataset.category))
-                && (!types.length || types.includes(card.dataset.type))
-                && (!emp || card.dataset.company === emp);
-            card.hidden = !ok;
-            if (ok) shown++;
-        });
-        count.textContent = shown;
-        plural.textContent = shown === 1 ? '' : 's';
-        empty.hidden = shown > 0 || cards.length === 0;
-        const active = cats.length + types.length + (emp ? 1 : 0);
-        clearButton.hidden = !active;
-        labels(cats, types, emp);
-    }
-
-    function order() {
-        const key = sort.value;
-        const value = {
-            newest: c => -Number(c.dataset.posted),
-            closing: c => { const d = Number(c.dataset.daysLeft); return d < 0 ? 1e6 + d : d; },
-            salary: c => -Number(c.dataset.salary),
-        }[key];
-        cards.slice().sort((a, b) => value(a) - value(b)).forEach(c => list.appendChild(c));
-    }
-
-    function clearAll() {
-        document.querySelectorAll('.bj-dds input[type="checkbox"]').forEach(i => { i.checked = false; });
-        document.querySelector('input[name="category"][value=""]').checked = true;
-        employer.value = '';
-        search.value = '';
-        apply();
-        search.focus();
-    }
-
-    search.addEventListener('input', apply);
-    employer.addEventListener('change', apply);
-    sort.addEventListener('change', order);
-    document.querySelectorAll('.bj-dds input[type="checkbox"], .bj-dds input[type="radio"]').forEach(i => i.addEventListener('change', apply));
-    document.getElementById('clearFilters').addEventListener('click', clearAll);
-    document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', clearAll));
-
-    // ---------- keyword suggestions while typing ----------
-    const box = document.getElementById('searchSuggest');
-    const GROUPS = [['title', 'Job title'], ['skill', 'Skill'], ['company', 'Company'], ['location', 'Location']];
-    const pool = { title: new Map(), skill: new Map(), company: new Map(), location: new Map() };
-    function add(group, text) {
-        text = (text || '').replace(/\s+/g, ' ').trim();
-        if (text.length < 2) return;
-        const key = text.toLowerCase();
-        const item = pool[group].get(key) || { text: text, count: 0 };
-        item.count++;
-        pool[group].set(key, item);
-    }
-    function place(text) {
-        // "Purok 2, Barangay Caratagan, Pio Duran, Albay" -> "Barangay Caratagan"
-        const parts = (text || '').split(',').map(s => s.trim()).filter(Boolean);
-        return parts.find(s => /^(barangay|brgy\.?)\s/i.test(s)) || parts[0] || '';
-    }
-    cards.forEach(function (card) {
-        add('title', card.dataset.title);
-        add('company', card.dataset.companyName);
-        add('location', place(card.dataset.location));
-        new Set((card.dataset.skills || '').split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(Boolean))
-            .forEach(s => add('skill', s.charAt(0).toUpperCase() + s.slice(1)));
-    });
-
-    let options = [], active = -1;
-    const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    function mark(text, q) {
-        const i = text.toLowerCase().indexOf(q);
-        if (i < 0) return esc(text);
-        return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
-    }
-    function closeSuggest() {
-        box.hidden = true; box.innerHTML = ''; options = []; active = -1;
-        search.setAttribute('aria-expanded', 'false');
-        search.removeAttribute('aria-activedescendant');
-    }
-    function showSuggest() {
-        const q = (search.value || '').toLowerCase().trim();
-        if (q.length < 2) { closeSuggest(); return; }
-        let html = '', left = 8, n = 0;
-        options = [];
-        GROUPS.forEach(function ([group, label]) {
-            if (left <= 0) return;
-            const hits = Array.from(pool[group].values())
-                .filter(item => item.text.toLowerCase().includes(q))
-                .sort((a, b) => (b.text.toLowerCase().startsWith(q) - a.text.toLowerCase().startsWith(q)) || b.count - a.count || a.text.localeCompare(b.text))
-                .slice(0, Math.min(3, left));
-            if (!hits.length) return;
-            left -= hits.length;
-            html += '<div class="bj-suggest-group" role="presentation">' + label + '</div>';
-            hits.forEach(function (item) {
-                const id = 'suggest-' + n++;
-                options.push(item.text);
-                html += '<div class="bj-suggest-item" role="option" id="' + id + '" aria-selected="false" data-value="' + esc(item.text) + '">'
-                     + '<span>' + mark(item.text, q) + '</span><em>' + item.count + ' job' + (item.count === 1 ? '' : 's') + '</em></div>';
-            });
-        });
-        if (!options.length) html = '<p class="bj-suggest-empty">No matching keywords.</p>';
-        box.innerHTML = html; box.hidden = false; active = -1;
-        search.setAttribute('aria-expanded', 'true');
-        search.removeAttribute('aria-activedescendant');
-    }
-    function highlight(index) {
-        const items = box.querySelectorAll('.bj-suggest-item');
-        if (!items.length) return;
-        active = (index + items.length) % items.length;
-        items.forEach((el, i) => el.setAttribute('aria-selected', String(i === active)));
-        search.setAttribute('aria-activedescendant', items[active].id);
-        items[active].scrollIntoView({ block: 'nearest' });
-    }
-    function choose(value) {
-        search.value = value;
-        closeSuggest();
-        apply();
-    }
-    search.addEventListener('input', showSuggest);
-    search.addEventListener('focus', showSuggest);
-    search.addEventListener('keydown', function (event) {
-        if (event.key === 'ArrowDown') { event.preventDefault(); if (box.hidden) showSuggest(); highlight(active + 1); }
-        else if (event.key === 'ArrowUp') { event.preventDefault(); highlight(active - 1); }
-        else if (event.key === 'Enter') { if (active >= 0) { event.preventDefault(); choose(options[active]); } else closeSuggest(); }
-        else if (event.key === 'Escape') { if (!box.hidden) { event.preventDefault(); closeSuggest(); } }
-    });
-    box.addEventListener('mousedown', event => event.preventDefault());   // keep focus in the input
-    box.addEventListener('click', function (event) {
-        const item = event.target.closest('.bj-suggest-item');
-        if (item) choose(item.dataset.value);
-    });
-    search.addEventListener('blur', closeSuggest);
-
-    // ---------- filter dropdowns: label shows the choice, one open at a time ----------
-    function labels(cats, types, emp) {
-        const text = (name, fallback) => {
-            const el = document.querySelector('.bj-dd[data-dd="' + name + '"]');
-            const label = el.querySelector('.bj-dd-label');
-            label.textContent = fallback;
-            el.classList.toggle('is-set', fallback !== label.dataset.empty);
-        };
-        document.querySelectorAll('.bj-dd-label').forEach(l => { if (!l.dataset.empty) l.dataset.empty = l.textContent; });
-        const catInput = document.querySelector('input[name="category"]:checked');
-        text('category', cats.length ? catInput.nextElementSibling.textContent : 'Category');
-        const typeNames = types.map(v => document.querySelector('input[name="type"][value="' + v + '"]').nextElementSibling.textContent);
-        text('type', typeNames.length === 0 ? 'Job type' : typeNames.length === 1 ? typeNames[0] : 'Job type (' + typeNames.length + ')');
-        text('employer', emp ? employer.options[employer.selectedIndex].text.replace(/\s*\(\d+\)$/, '') : 'Employer');
-    }
-    dropdowns.forEach(function (dd) {
-        dd.addEventListener('toggle', function () {
-            if (dd.open) dropdowns.forEach(other => { if (other !== dd) other.open = false; });
-        });
-    });
-    // picking a category closes its list
-    document.querySelectorAll('input[name="category"]').forEach(i => i.addEventListener('change', () => { i.closest('.bj-dd').open = false; }));
-    employer.addEventListener('change', () => { employer.closest('.bj-dd').open = false; });
-    document.addEventListener('click', function (event) {
-        if (!event.target.closest('.bj-dd')) dropdowns.forEach(dd => { dd.open = false; });
-    });
-    document.addEventListener('keydown', function (event) {
-        if (event.key !== 'Escape') return;
-        const open = dropdowns.find(dd => dd.open);
-        if (open) { open.open = false; open.querySelector('summary').focus(); }
-    });
-    apply();
-});
-</script>
+<script src="{% static 'js/pages/browse-job.js' %}?v=1"></script>
 {% endblock %}
