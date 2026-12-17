@@ -1,0 +1,25 @@
+{% load static %}
+{# SMS code page shared by both registrations. role: applicant | employer #}
+<div class="rg">
+<a class="rg-back" href="{% url 'home' %}">&larr; Back to home</a>
+<div class="rg-card">
+    {% include 'components/registration_panel.html' with step=3 %}
+    <div class="rg-form-wrap rg-verify">
+        <header class="rg-head"><p>Step 3 of 3</p><h2>Verify your mobile number</h2></header>
+        <p class="rg-lead">We sent a 6-digit code to your mobile number. It is valid for 5 minutes.</p>
+        {% if error %}<p class="rg-alert" role="alert">{{ error }}</p>{% endif %}
+        {% for message in messages %}{% if 'registration' in message.tags %}<p class="rg-alert{% if message.level_tag == 'success' %} is-ok{% endif %}" role="alert">{{ message }}</p>{% endif %}{% endfor %}
+        {% include 'components/demo_sms.html' %}
+        <form method="POST" id="verificationForm">{% csrf_token %}
+            <input type="hidden" name="otp" id="otp">
+            <fieldset class="rg-code">
+                <legend>Verification code</legend>
+                <div>{% for digit in '123456' %}<input type="text" class="otp-box" maxlength="1" inputmode="numeric" {% if digit == '1' %}autocomplete="one-time-code" {% endif %}aria-label="Digit {{ digit }} of 6">{% endfor %}</div>
+            </fieldset>
+            <p class="field-feedback" id="otp-feedback" aria-live="polite"></p>
+            <div class="rg-actions"><button type="submit" class="rg-btn">Verify and finish</button></div>
+        </form>
+    </div>
+</div>
+</div>
+<script src="{% static 'js/pages/verify-code.js' %}?v=1"></script>

@@ -1,733 +1,113 @@
 {% extends 'home_base.html' %}
 {% load static %}
-
-{% block body_class %}portal-home portal-registration registration-applicant{% endblock %}
+{% block title %}Applicant Registration{% endblock %}
 {% block main_class %}portal-main{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'css/landing.css' %}">
-<link rel="stylesheet" href="{% static 'css/registration.css' %}?v=icon3">
+<link rel="stylesheet" href="{% static 'css/pages/registration.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
+<div class="rg">
+<a class="rg-back" href="{% url 'home' %}">&larr; Back to home</a>
+<div class="rg-card">
+    {% include 'components/registration_panel.html' with role='applicant' step=1 %}
 
-<link rel="stylesheet" href="{% static 'css/pages/register-applicant.css' %}?v=1">
+    <div class="rg-form-wrap">
+        {% if error %}<p class="rg-alert" role="alert">{{ error }}</p>{% endif %}
+        <form id="registrationForm" method="POST" enctype="multipart/form-data" novalidate>{% csrf_token %}
 
-
-<!-- =========================================================
-     REGISTRATION PAGE
-========================================================= -->
-
-<div class="job-page-wrapper">
-
-    <div class="form-workspace-card">
-
-
-        <!-- =================================================
-             LEFT SIDEBAR
-        ================================================== -->
-
-        <div class="form-sidebar-panel">
-
-            <div>
-
-                <div class="sidebar-brand">
-
-                    <h2>
-                        Applicant Registration
-                    </h2>
-
-                    <p>
-                        Create your account to browse available
-                        jobs, submit applications, and manage your
-                        employment profile.
-                    </p>
-
+            <!-- Step 1: account -->
+            <div class="rg-panel form-step-panel" id="step-panel-1">
+                <header><p>Step 1 of 3</p><h2>Create your account</h2></header>
+                <div class="rg-field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" value="{{ form_values.username|default:'' }}" aria-describedby="username-feedback" maxlength="150" autocomplete="username" required>
+                    <p class="field-feedback" id="username-feedback" aria-live="polite">{{ field_errors.username }}</p>
                 </div>
-
-
-                <!-- =================================================
-                     STEP INDICATOR
-                ================================================== -->
-
-                <div class="step-indicator-bar">
-
-                    <div
-                        class="step-node active"
-                        id="indicator-1"
-                    >
-
-                        <div class="step-node-dot">
-                            1
-                        </div>
-
-                        <span>
-                            Account Setup
-                        </span>
-
-                    </div>
-
-
-                    <div
-                        class="step-node"
-                        id="indicator-2"
-                    >
-
-                        <div class="step-node-dot">
-                            2
-                        </div>
-
-                        <span>
-                            Personal Profile
-                        </span>
-
-                    </div>
-
-                </div>
-
+                {% include 'components/registration_password.html' %}
             </div>
 
-
-            <div class="sidebar-footer">
-                PESO Pio Duran © 2026
+            <!-- Step 2: profile -->
+            <div class="rg-panel form-step-panel" id="step-panel-2" hidden>
+                <header><p>Step 2 of 3</p><h2>Tell us about yourself</h2></header>
+                <div class="rg-row">
+                    <div class="rg-field">
+                        <label for="first_name">First name</label>
+                        <input type="text" id="first_name" name="first_name" value="{{ form_values.first_name|default:'' }}" aria-describedby="first_name-feedback" autocomplete="given-name" required>
+                        <p class="field-feedback" id="first_name-feedback" aria-live="polite">{{ field_errors.first_name }}</p>
+                    </div>
+                    <div class="rg-field">
+                        <label for="last_name">Last name</label>
+                        <input type="text" id="last_name" name="last_name" value="{{ form_values.last_name|default:'' }}" aria-describedby="last_name-feedback" autocomplete="family-name" required>
+                        <p class="field-feedback" id="last_name-feedback" aria-live="polite">{{ field_errors.last_name }}</p>
+                    </div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-field">
+                        <label for="middle_name">Middle name <span>(optional)</span></label>
+                        <input type="text" id="middle_name" name="middle_name" value="{{ form_values.middle_name|default:'' }}" aria-describedby="middle_name-feedback" autocomplete="additional-name">
+                        <p class="field-feedback" id="middle_name-feedback" aria-live="polite">{{ field_errors.middle_name }}</p>
+                    </div>
+                    <div class="rg-field">
+                        <label for="phone_number">Mobile number</label>
+                        <input type="text" id="phone_number" name="phone_number" value="{{ form_values.phone_number|default:'' }}" aria-describedby="phone_number-feedback" placeholder="09XXXXXXXXX" maxlength="11" minlength="11" inputmode="numeric" autocomplete="tel" required>
+                        <p class="field-feedback" id="phone_number-feedback" aria-live="polite">{{ field_errors.phone_number }}</p>
+                    </div>
+                </div>
+                <div class="rg-field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" value="{{ form_values.email|default:'' }}" aria-describedby="email-feedback" placeholder="juan@email.com" autocomplete="email" required>
+                    <p class="field-feedback" id="email-feedback" aria-live="polite">{{ field_errors.email }}</p>
+                </div>
+                <div class="rg-field">
+                    <label for="skills">Skills</label>
+                    <textarea id="skills" name="skills" placeholder="Enter your skills separated by commas" required>{{ form_values.skills|default:'' }}</textarea>
+                    <div id="skills-editor" class="skills-editor" hidden>
+                        <ul id="skill-tags" class="skill-tags" aria-label="Added skills"></ul>
+                        <div class="skill-entry-row">
+                            <input type="text" id="skill-entry" maxlength="60" placeholder="e.g. Customer Service" aria-describedby="skills-help skills-feedback" autocomplete="off">
+                            <button type="button" id="skill-add">Add</button>
+                        </div>
+                    </div>
+                    <p class="field-feedback" id="skills-feedback" aria-live="polite">{{ field_errors.skills }}</p>
+                    <p class="rg-help" id="skills-help">Used to match you with jobs. Press Enter after each skill.</p>
+                    <div class="skill-suggestions" id="skill-suggestions" hidden>
+                        <span>Suggestions</span>
+                        <button type="button">Customer Service</button><button type="button">Sales</button><button type="button">Cooking</button><button type="button">Driving</button><button type="button">Computer Literacy</button>
+                    </div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-field">
+                        <label for="resume">Resume</label>
+                        <div class="rg-drop">
+                            <strong id="resumeSelectedName">Choose a file or drop it here</strong>
+                            <small>PDF, DOCX or a clear photo (JPG/PNG), up to 5 MB</small>
+                            <input type="file" id="resume" name="resume" accept=".pdf,.docx,.jpg,.jpeg,.png" data-name-in="resumeSelectedName">
+                        </div>
+                        {% if field_errors.resume %}<p class="field-feedback" role="alert">{{ field_errors.resume }}</p>{% endif %}
+                    </div>
+                    <div class="rg-field">
+                        <label for="cover_letter">Cover letter</label>
+                        <div class="rg-drop">
+                            <strong id="coverLetterSelectedName">Choose a file or drop it here</strong>
+                            <small>PDF or DOCX, up to 5 MB</small>
+                            <input type="file" id="cover_letter" name="cover_letter" accept=".pdf,.docx" data-name-in="coverLetterSelectedName">
+                        </div>
+                    </div>
+                </div>
             </div>
 
-        </div>
-
-
-        <!-- =================================================
-             RIGHT FORM PANEL
-        ================================================== -->
-
-        <div class="form-body-panel">
-
-
-            <!-- =================================================
-                 SERVER ERROR
-            ================================================== -->
-
-            {% if error %}
-
-                <div class="form-error">
-                    {{ error }}
-                </div>
-
-            {% endif %}
-
-
-            <form
-                id="registrationForm"
-                method="POST"
-                enctype="multipart/form-data"
-                action=""
-            >
-
-                {% csrf_token %}
-
-
-                <!-- =================================================
-                     STEP 1
-                ================================================== -->
-
-                <div
-                    class="form-step-panel active"
-                    id="step-panel-1"
-                >
-
-
-                    <!-- USERNAME -->
-
-                    <div class="field-group">
-
-                        <label for="username">
-                            Username
-                        </label>
-
-                        <input
-                            type="text"
-                            id="username"
-                            name="username" value="{{ form_values.username|default:'' }}" aria-describedby="username-feedback" maxlength="150"
-                            placeholder="Choose a unique username"
-                            autocomplete="username"
-                            required
-                        >
-<p class="field-feedback" id="username-feedback" aria-live="polite">{{ field_errors.username }}</p>
-
-                    </div>
-
-
-                    <!-- PASSWORD -->
-
-                    <div class="field-group">
-
-                        <label for="password">
-                            Password
-                        </label>
-
-
-                        <div class="password-wrapper">
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Create a secure password"
-                                autocomplete="new-password"
-                                minlength="8"
-                                required
-                            >
-
-
-                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password" title="Show password" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-
-                        </div>
-
-
-                        <!-- PASSWORD REQUIREMENTS -->
-
-                        <div class="password-requirements">
-
-                            <div class="password-requirements-title">
-                                Password must contain:
-                            </div>
-
-
-                            <div
-                                class="password-rule invalid"
-                                id="rule-length"
-                            >
-
-                                <span class="rule-icon">
-                                    ✓
-                                </span>
-
-                                <span>
-                                    At least 8 characters
-                                </span>
-
-                            </div>
-
-
-                            <div
-                                class="password-rule invalid"
-                                id="rule-uppercase"
-                            >
-
-                                <span class="rule-icon">
-                                    ✓
-                                </span>
-
-                                <span>
-                                    At least 1 uppercase letter (A-Z)
-                                </span>
-
-                            </div>
-
-
-                            <div
-                                class="password-rule invalid"
-                                id="rule-lowercase"
-                            >
-
-                                <span class="rule-icon">
-                                    ✓
-                                </span>
-
-                                <span>
-                                    At least 1 lowercase letter (a-z)
-                                </span>
-
-                            </div>
-
-
-                            <div
-                                class="password-rule invalid"
-                                id="rule-number"
-                            >
-
-                                <span class="rule-icon">
-                                    ✓
-                                </span>
-
-                                <span>
-                                    At least 1 number (0-9)
-                                </span>
-
-                            </div>
-
-
-                            <div
-                                class="password-rule invalid"
-                                id="rule-special"
-                            >
-
-                                <span class="rule-icon">
-                                    ✓
-                                </span>
-
-                                <span>
-                                    At least 1 special character
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div
-                            class="password-error"
-                            id="passwordError"
-                        >
-                            Password does not meet the required
-                            security rules.
-                        </div>
-
-                    </div>
-
-                    <div class="field-group">
-                        <label for="confirm_password">Confirm Password</label>
-                        <div class="password-wrapper">
-                            <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" placeholder="Retype your password" aria-describedby="confirm_password-feedback" required>
-                            <button type="button" class="password-toggle" data-toggle-password="confirm_password" aria-label="Show password" title="Show password" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                        </div>
-                        <p class="field-feedback" id="confirm_password-feedback" aria-live="polite">{{ field_errors.confirm_password }}</p>
-                    </div>
-                </div>
-
-
-                <!-- =================================================
-                     STEP 2
-                ================================================== -->
-
-                <div
-                    class="form-step-panel"
-                    id="step-panel-2"
-                >
-
-
-                    <!-- NAME -->
-
-                    <div class="field-row">
-
-                        <div class="field-group">
-
-                            <label for="first_name">
-                                First Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="first_name"
-                                name="first_name"
-                                value="{{ form_values.first_name|default:'' }}"
-                                aria-describedby="first_name-feedback"
-                                placeholder="First Name"
-                                required
-                            >
-                            <p class="field-feedback" id="first_name-feedback" aria-live="polite">{{ field_errors.first_name }}</p>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="last_name">
-                                Last Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="last_name"
-                                name="last_name"
-                                value="{{ form_values.last_name|default:'' }}"
-                                aria-describedby="last_name-feedback"
-                                placeholder="Last Name"
-                                required
-                            >
-                            <p class="field-feedback" id="last_name-feedback" aria-live="polite">{{ field_errors.last_name }}</p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- MIDDLE NAME -->
-
-                    <div class="field-group">
-
-                        <label for="middle_name">
-                            Middle Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="middle_name"
-                            name="middle_name"
-                                value="{{ form_values.middle_name|default:'' }}"
-                                aria-describedby="middle_name-feedback"
-                            placeholder="Middle Name (Optional)"
-                        >
-                            <p class="field-feedback" id="middle_name-feedback" aria-live="polite">{{ field_errors.middle_name }}</p>
-
-                    </div>
-
-
-                    <!-- CONTACT -->
-
-                    <div class="field-row">
-
-                        <div class="field-group">
-
-                            <label for="email">
-                                Email Address
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email" aria-describedby="email-feedback"
-                                placeholder="e.g. juandelacruz@email.com"
-                                required
-                            >
-<p class="field-feedback" id="email-feedback" aria-live="polite"></p>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="phone_number">
-                                Phone Number
-                            </label>
-
-                            <input
-                                type="text"
-                                id="phone_number"
-                                name="phone_number"
-                                value="{{ form_values.phone_number|default:'' }}"
-                                aria-describedby="phone_number-feedback"
-                                placeholder="e.g. 09123456789"
-                                maxlength="11"
-                                minlength="11"
-                                inputmode="numeric"
-                                required
-                            >
-                            <p class="field-feedback" id="phone_number-feedback" aria-live="polite">{{ field_errors.phone_number }}</p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- SKILLS -->
-
-                    <div class="field-group">
-
-                        <label for="skills">
-                            Skills
-                        </label>
-
-                        <textarea id="skills" name="skills" placeholder="Enter your skills separated by commas" required>{{ form_values.skills|default:'' }}</textarea>
-                        <div id="skills-editor" class="skills-editor" hidden>
-                            <ul id="skill-tags" class="skill-tags" aria-label="Added skills"></ul>
-                            <div class="skill-entry-row">
-                                <input type="text" id="skill-entry" maxlength="60" placeholder="e.g. Customer Service" aria-describedby="skills-help skills-feedback" autocomplete="off">
-                                <button type="button" id="skill-add">Add</button>
-                            </div>
-                        </div>
-                        <p class="skills-help" id="skills-help">Add skills relevant to the jobs you want. Press Enter or comma after each skill.</p>
-                        <p class="field-feedback" id="skills-feedback" aria-live="polite">{{ field_errors.skills }}</p>
-                        <div class="skill-suggestions" id="skill-suggestions" hidden>
-                            <span>Suggestions</span>
-                            <button type="button">Customer Service</button><button type="button">Sales</button><button type="button">Cooking</button><button type="button">Driving</button><button type="button">Computer Literacy</button>
-                        </div>
-                    </div>
-
-
-                    <!-- RESUME -->
-
-                    <div class="field-group">
-
-                        <label>
-                            Upload Resume
-                        </label>
-
-
-                        <div class="file-dropzone-wrapper">
-
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="36"
-                                height="36"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-
-                                <path
-                                    d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-                                />
-
-                                <path
-                                    d="M12 12v9"
-                                />
-
-                                <path
-                                    d="m15 15-3-3-3 3"
-                                />
-
-                            </svg>
-
-
-                            <div class="file-upload-text">
-
-                                Drop your resume here or
-                                <strong>browse files</strong>
-
-                            </div>
-
-
-                            <div class="file-upload-tip">
-                                Supports PDF, DOCX or a clear photo (JPG/PNG) up to 5MB
-                            </div>
-
-
-                            <input
-                                type="file"
-                                id="resume"
-                                name="resume"
-                                accept=".pdf,.docx,.jpg,.jpeg,.png"
-                                onchange="handleFileSelection(this, 'resumeSelectedName')"
-                            >
-{% if field_errors.resume %}<p style="color:#b83f39;font-size:12px;margin-top:8px" role="alert">{{ field_errors.resume }}</p>{% endif %}
-
-
-                            <div
-                                class="file-selected-name"
-                                id="resumeSelectedName"
-                            ></div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- COVER LETTER -->
-
-                    <div class="field-group">
-
-                        <label>
-                            Upload Cover Letter
-                        </label>
-
-
-                        <div class="file-dropzone-wrapper">
-
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="36"
-                                height="36"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-
-                                <path
-                                    d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
-                                />
-
-                                <polyline
-                                    points="14 2 14 8 20 8"
-                                />
-
-                                <line
-                                    x1="12"
-                                    y1="18"
-                                    x2="12"
-                                    y2="12"
-                                />
-
-                                <line
-                                    x1="9"
-                                    y1="15"
-                                    x2="15"
-                                    y2="15"
-                                />
-
-                            </svg>
-
-
-                            <div class="file-upload-text">
-
-                                Drop your cover letter here or
-                                <strong>browse files</strong>
-
-                            </div>
-
-
-                            <div class="file-upload-tip">
-                                Supports PDF or DOCX up to 5MB
-                            </div>
-
-
-                            <input
-                                type="file"
-                                id="cover_letter"
-                                name="cover_letter"
-                                accept=".pdf,.docx"
-                                onchange="handleFileSelection(this, 'coverLetterSelectedName')"
-                            >
-
-
-                            <div
-                                class="file-selected-name"
-                                id="coverLetterSelectedName"
-                            ></div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- =================================================
-                     NAVIGATION
-                ================================================== -->
-
-                <div class="flow-control-footer">
-
-
-                    <!-- BACK -->
-
-                    <button
-                        type="button"
-                        class="btn-flow btn-flow-back"
-                        id="btnBack"
-                        style="display: none;"
-                        onclick="navigateStep(-1)"
-                    >
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <line
-                                x1="19"
-                                y1="12"
-                                x2="5"
-                                y2="12"
-                            />
-
-                            <polyline
-                                points="12 19 5 12 12 5"
-                            />
-
-                        </svg>
-
-                        Back
-
-                    </button>
-
-
-                    <!-- NEXT -->
-
-                    <button
-                        type="button"
-                        class="btn-flow btn-flow-next"
-                        id="btnNext"
-                        onclick="navigateStep(1)"
-                    >
-
-                        Next Step
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <line
-                                x1="5"
-                                y1="12"
-                                x2="19"
-                                y2="12"
-                            />
-
-                            <polyline
-                                points="12 5 19 12 12 19"
-                            />
-
-                        </svg>
-
-                    </button>
-
-
-                    <!-- SUBMIT -->
-
-                    <button
-                        type="submit"
-                        class="btn-flow btn-flow-submit"
-                        id="btnSubmit"
-                        style="display: none;"
-                    >
-
-                        Complete Registration
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <polyline
-                                points="20 6 9 17 4 12"
-                            />
-
-                        </svg>
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
+            {% include 'components/registration_actions.html' %}
+        </form>
     </div>
-
+</div>
 </div>
 
-
-<script src="{% static 'js/pages/register-applicant-steps.js' %}?v=1" data-start-step="{% if field_errors and not account_errors %}2{% else %}1{% endif %}"></script>
-
+<script src="{% static 'js/pages/registration.js' %}?v=1" data-start-step="{% if field_errors and not account_errors %}2{% else %}1{% endif %}"></script>
 {{ field_errors|json_script:"registration-field-errors" }}
-<script src="{% static 'js/pages/register-applicant-checks.js' %}?v=1" data-username-url="{% url 'check-registration-username' %}"></script>
+<script src="{% static 'js/pages/register-applicant-checks.js' %}?v=2" data-username-url="{% url 'check-registration-username' %}"></script>
 <script src="{% static 'js/skills-input.js' %}"></script>
 <script src="{% static 'js/password-toggle.js' %}?v=2"></script>
 <script src="{% static 'js/email-availability.js' %}?v=2" data-email-url="{% url 'check-registration-email' %}"></script>

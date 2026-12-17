@@ -1,0 +1,165 @@
+/* Applicant and employer registration + SMS code. Same two-panel look as the login page. */
+.rg {
+  --r-ink: var(--dk-text, #0f172a); --r-ink-2: var(--dk-text-2, #334155); --r-muted: var(--dk-muted, #64748b);
+  --r-line: var(--dk-line, #e2e8f0); --r-field: var(--dk-line-strong, #cbd5e1); --r-surface: var(--dk-surface, #fff);
+  --r-brand: var(--js-primary, #2563eb); --r-brand-dark: var(--js-primary-dark, #1d4ed8); --r-link: var(--js-primary, #2563eb);
+  --r-ring: 0 0 0 3px rgba(var(--js-primary-rgb, 37, 99, 235), .16); --r-bad: #b91c1c; --r-ok: #15803d;
+  position: relative; display: grid; align-content: center; min-height: 100vh; padding: 32px 24px 48px; box-sizing: border-box; background: linear-gradient(180deg, var(--js-tint, #eef4ff) 0%, var(--dk-canvas, #f6f8fb) 100%);
+}
+html[data-theme="dark"] .rg { --r-link: #a9bbff; --r-bad: #fca5a5; --r-ok: #4ade80; --r-ring: 0 0 0 3px rgba(169, 187, 255, .28); }
+.rg *, .rg *::before { box-sizing: border-box; }
+.rg [hidden] { display: none !important; }
+.rg-card {
+  display: grid; grid-template-columns: 340px minmax(0, 1fr); width: min(1080px, 100%); margin: 0 auto; overflow: hidden; scroll-margin-top: 16px;
+  border: 1px solid var(--r-line); border-radius: 20px; background: var(--r-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 20px 48px rgba(15, 23, 42, .08);
+}
+
+/* the page has no site header, so this is the way back */
+/* it sits just above the card, level with the card's left edge */
+.rg-back { justify-self: start; margin: 0 0 14px max(0px, calc((100% - 1080px) / 2)); color: var(--r-ink-2); font-size: 14px; font-weight: 600; text-decoration: none; }
+.rg-back:hover { color: var(--r-link); }
+
+/* ---------- navy panel (same colours in light and dark) ---------- */
+.rg-info { display: flex; flex-direction: column; gap: 30px; padding: 36px 32px; background: linear-gradient(160deg, #1e3a8a 0%, #14235c 100%); color: #fff; }
+.rg-brand { display: flex; align-items: center; gap: 12px; }
+.rg-brand img { flex-shrink: 0; border-radius: 50%; background: #fff; }
+.rg-brand span { display: grid; }
+.rg-brand strong { font-size: 15px; font-weight: 800; }
+.rg-brand small { color: #dfe6fa; font-size: 12px; }
+.rg-intro h1 { margin: 0; color: #fff; font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.rg-intro p { margin: 10px 0 0; color: #dfe6fa; font-size: 15px; line-height: 1.5; }
+.rg-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.rg-steps li { position: relative; display: flex; align-items: center; gap: 14px; padding-bottom: 22px; color: #c3cff0; font-size: 14.5px; font-weight: 600; }
+.rg-steps li:last-child { padding-bottom: 0; }
+.rg-steps li:not(:last-child)::before { content: ""; position: absolute; top: 32px; bottom: 0; left: 15px; width: 2px; background: rgba(255, 255, 255, .22); }
+.rg-dot { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border: 2px solid rgba(255, 255, 255, .4); border-radius: 50%; font-size: 13.5px; font-weight: 700; }
+.rg-steps :is(.is-current, .is-done) { color: #fff; }
+.rg-steps .is-current .rg-dot { border-color: #f5c518; background: #f5c518; color: #14235c; }
+.rg-steps .is-done .rg-dot { border-color: #fff; background: #fff; color: #14235c; font-size: 0; }
+.rg-steps .is-done .rg-dot::after { content: ""; width: 7px; height: 12px; margin-top: -3px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.rg-prepare { margin-top: auto; padding: 16px 18px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(255, 255, 255, .08); }
+.rg-prepare h2 { margin: 0 0 8px; color: #fff; font-size: 14px; font-weight: 700; }
+.rg-prepare ul { display: grid; gap: 5px; margin: 0; padding-left: 18px; color: #dfe6fa; font-size: 13px; line-height: 1.5; }
+
+/* ---------- form ---------- */
+.rg-form-wrap { min-width: 0; padding: 36px 40px 32px; }
+.rg-panel { display: grid; gap: 18px; }
+.rg :is(.rg-panel > header, .rg-head) p { margin: 0 0 4px; color: var(--r-link); font-size: 13px; font-weight: 700; }
+.rg :is(.rg-panel > header, .rg-head) h2 { margin: 0; color: var(--r-ink); font-size: 25px; font-weight: 800; letter-spacing: -.015em; }
+.rg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.rg-field { min-width: 0; }
+.rg-field > label { display: block; margin: 0 0 6px; color: var(--r-ink-2); font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.rg-field > label span { color: var(--r-muted); font-weight: 500; }
+.rg-field :is(input:not([type=file]), textarea) {
+  display: block; width: 100%; min-height: 46px; margin: 0; padding: 11px 14px; border: 1px solid var(--r-field); border-radius: 11px;
+  background: var(--r-surface); color: var(--r-ink); font: inherit; font-size: 14.5px; box-shadow: none; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.rg-field textarea { min-height: 104px; line-height: 1.5; resize: vertical; }
+.rg-field ::placeholder { color: var(--r-muted); opacity: .85; }
+.rg-field :is(input, textarea).field-valid { border-color: var(--r-ok); }
+.rg-field :is(input, textarea).field-invalid { border-color: var(--r-bad); }
+.rg-field :is(input:not([type=file]), textarea):focus { outline: none; box-shadow: var(--r-ring); }
+.rg-field :is(input, textarea):focus:not(.field-invalid, .field-valid) { border-color: var(--r-brand); }
+.rg .field-feedback { margin: 6px 0 0; color: var(--r-bad); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.rg .field-feedback:empty { display: none; }
+.rg-help { margin: 6px 0 0; color: var(--r-muted); font-size: 12.5px; line-height: 1.5; }
+.rg-alert { margin: 0 0 18px; padding: 11px 14px; border: 1px solid #fecaca; border-radius: 11px; background: var(--dk-danger-bg, #fef2f2); color: var(--r-bad); font-size: 13.5px; line-height: 1.5; }
+.rg-alert.is-ok { border-color: #bbf7d0; background: transparent; color: var(--r-ok); }
+html[data-theme="dark"] .rg-alert { border-color: #5b2723; }
+
+/* show / hide password: full field height, centred by flex so nothing can move it */
+.rg-password { position: relative; }
+.rg-field .rg-password input { padding-right: 48px; }
+.rg .rg-password button, .rg .rg-password button:is(:hover, :active, :focus) {
+  position: absolute; top: 0; right: 4px; bottom: 0; display: flex; align-items: center; justify-content: center; width: 40px; height: auto; min-height: 0; margin: 0; padding: 0;
+  border: 0; background: none; box-shadow: none; color: var(--r-muted); transform: none; cursor: pointer;
+}
+.rg .rg-password button:hover { color: var(--r-ink); }
+.rg-password svg { width: 19px; height: 19px; }
+
+/* password rules: an empty circle until the rule is met */
+.rg-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 7px 14px; margin: -4px 0 0; padding: 0; list-style: none; }
+.rg-rules li { position: relative; padding-left: 25px; color: var(--r-muted); font-size: 13px; line-height: 18px; }
+.rg-rules li::before { content: ""; position: absolute; top: 1px; left: 0; width: 16px; height: 16px; border: 1.5px solid var(--r-field); border-radius: 50%; }
+.rg-rules .is-ok { color: var(--r-ok); font-weight: 600; }
+.rg-rules .is-ok::before { border-color: #15803d; background: #15803d; }
+.rg-rules .is-ok::after { content: ""; position: absolute; top: 4px; left: 6px; width: 4px; height: 8px; box-sizing: content-box; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.85); }
+
+/* files */
+.rg-drop { position: relative; display: grid; gap: 3px; padding: 14px 16px; border: 1.5px dashed var(--r-field); border-radius: 12px; background: var(--dk-surface-2, #f8fafc); transition: border-color .15s ease, background-color .15s ease; }
+.rg-drop:is(:hover, :focus-within) { border-color: var(--r-brand); background: var(--js-tint, #eff6ff); }
+.rg-drop:focus-within { box-shadow: var(--r-ring); }
+.rg-drop.has-file { border-style: solid; }
+.rg-drop strong { color: var(--r-link); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.rg-drop small { color: var(--r-muted); font-size: 12.5px; line-height: 1.5; }
+.rg .rg-drop input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.rg-drop:has(input.field-invalid) { border-color: var(--r-bad); }
+
+/* skills */
+.rg .skills-editor { padding: 10px 12px; border: 1px solid var(--r-field); border-radius: 11px; background: var(--r-surface); }
+.rg .skills-editor:focus-within { border-color: var(--r-brand); box-shadow: var(--r-ring); }
+.rg .skills-invalid { border-color: var(--r-bad); }
+.rg .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.rg .skill-tags:not(:empty) { margin-bottom: 8px; }
+.rg .skill-tags li { display: flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 4px 3px 11px; border-radius: 999px; background: var(--js-tint-2, #dbeafe); color: var(--r-ink); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.rg .skill-tags button { width: 26px; height: 26px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+.rg .skill-tags button:hover { background: rgba(100, 116, 139, .25); }
+.rg .skill-entry-row { display: flex; align-items: center; gap: 10px; }
+.rg .rg-field .skill-entry-row input, .rg .rg-field .skill-entry-row input:focus { flex: 1; min-width: 0; min-height: 34px; padding: 4px 2px; border: 0; box-shadow: none; }
+.rg #skill-add { min-height: 34px; padding: 0 14px; border: 1px solid var(--r-field); border-radius: 9px; background: none; color: var(--r-ink-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.rg .skill-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 10px; }
+.rg .skill-suggestions span { color: var(--r-muted); font-size: 12.5px; }
+.rg .skill-suggestions button { padding: 5px 12px; border: 1px solid var(--r-line); border-radius: 999px; background: none; color: var(--r-ink-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.rg .skill-suggestions button:hover:not(:disabled) { border-color: var(--r-brand); color: var(--r-link); }
+.rg .skill-suggestions button:disabled { opacity: .45; cursor: default; }
+
+/* buttons */
+.rg-actions { display: flex; gap: 12px; margin-top: 24px; }
+.rg .rg-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-height: 50px; margin: 0; padding: 0 22px; border: 1px solid var(--r-brand); border-radius: 12px;
+  background: var(--r-brand); color: #fff; font: inherit; font-size: 15px; font-weight: 700; box-shadow: none; transform: none; cursor: pointer; transition: background-color .15s ease;
+}
+.rg .rg-btn:hover:not(:disabled) { background: var(--r-brand-dark); }
+.rg .rg-btn:disabled { opacity: .7; cursor: wait; }
+.rg .rg-btn-ghost { flex: 0 0 120px; border-color: var(--r-field); background: none; color: var(--r-ink-2); }
+.rg .rg-btn-ghost:hover:not(:disabled) { background: var(--dk-surface-2, #f1f5f9); }
+.rg-signin { margin: 18px 0 0; color: var(--r-muted); font-size: 14px; text-align: center; }
+.rg-signin a { color: var(--r-link); font-weight: 700; text-decoration: none; }
+.rg-signin a:hover { text-decoration: underline; }
+.rg :is(.rg-btn, a, .skill-suggestions button, #skill-add, .skill-tags button, .rg-password button):focus-visible { outline: 2px solid var(--r-link); outline-offset: 2px; }
+.registration-submit-spinner { width: 18px; height: 18px; border: 2px solid rgba(255, 255, 255, .4); border-top-color: currentColor; border-radius: 50%; animation: rg-spin .7s linear infinite; }
+@keyframes rg-spin { to { transform: rotate(360deg); } }
+
+/* SMS code */
+.rg-verify { align-self: center; width: 100%; max-width: 560px; margin: 0 auto; }
+.rg-lead { margin: 8px 0 22px; color: var(--r-muted); font-size: 14.5px; line-height: 1.55; }
+.rg-code { margin: 0; padding: 0; border: 0; }
+.rg-code legend { margin-bottom: 8px; padding: 0; color: var(--r-ink-2); font-size: 13.5px; font-weight: 600; }
+.rg-code div { display: flex; gap: 10px; }
+.rg-code .otp-box { flex: 1; width: 0; min-width: 0; height: 60px; padding: 0; border: 1px solid var(--r-field); border-radius: 12px; background: var(--r-surface); color: var(--r-ink); font: inherit; font-size: 24px; font-weight: 700; text-align: center; }
+.rg-code .otp-box.filled { border-color: var(--r-brand); }
+.rg-code .otp-box:focus { border-color: var(--r-brand); outline: none; box-shadow: var(--r-ring); }
+
+/* ---------- tablets and phones: the panel becomes a short bar ---------- */
+@media (max-width: 900px) {
+  .rg { align-content: start; padding: 16px 16px 32px; }
+  .rg-card { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+  .rg-info { gap: 16px; padding: 20px; }
+  .rg-prepare, .rg-intro p { display: none; }
+  .rg-brand img { width: 36px; height: 36px; }
+  .rg-intro h1 { font-size: 22px; }
+  .rg-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rg-steps li { flex-direction: column; align-items: flex-start; gap: 6px; padding: 0; font-size: 12px; line-height: 1.3; }
+  .rg-steps li:not(:last-child)::before { top: 13px; bottom: auto; left: 34px; width: calc(100% - 32px); height: 2px; }
+  .rg-dot { width: 28px; height: 28px; font-size: 12.5px; }
+  .rg-form-wrap { padding: 24px 20px; }
+}
+@media (max-width: 600px) {
+  .rg-row { grid-template-columns: minmax(0, 1fr); }
+  .rg-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg .rg-btn-ghost { flex-basis: 92px; }
+  .rg-code div { gap: 7px; }
+  .rg-code .otp-box { height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .rg *, .rg *::before { transition: none !important; } }

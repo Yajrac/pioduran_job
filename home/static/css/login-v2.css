@@ -85,10 +85,12 @@
 
 /* Stand-alone sign-in page: no site header or footer */
 .portal-login .portal-main { min-height: 100vh; }
-.portal-login .lg { position: relative; min-height: 100vh; box-sizing: border-box; padding: 64px 24px 48px; }
+.portal-login .lg { align-content: center; min-height: 100vh; box-sizing: border-box; padding: 32px 24px 48px; }
+/* just above the card, level with the card's left edge (960px, or 460px for the small card) */
 .lg-back {
-  position: absolute; top: 20px; left: 24px; color: var(--l-ink-2); font-size: 14px; font-weight: 600; text-decoration: none;
+  justify-self: start; margin: 0 0 14px max(0px, calc((100% - var(--card, 960px)) / 2)); color: var(--l-ink-2); font-size: 14px; font-weight: 600; text-decoration: none;
 }
+.lg-back:has(+ .lg-card-solo) { --card: 460px; }
 .lg-back:hover { color: var(--l-brand); }
 .lg-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: #fff; text-decoration: none; }
 .lg-brand img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: var(--dk-surface, #fff); object-fit: contain; }
@@ -97,8 +99,7 @@
 .lg-brand small { color: var(--js-tint-2, #bfdbfe); font-size: 12px; }
 .lg :is(.lg-back, .lg-brand):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
 @media (max-width: 700px) {
-  .portal-login .lg { padding: 56px 16px 32px; }
-  .lg-back { left: 16px; top: 16px; }
+  .portal-login .lg { align-content: start; padding: 16px 16px 32px; }
 }
 
 /* Show/hide password button: centred without transform, so global

@@ -1,0 +1,32 @@
+{% load static %}
+{# Navy side panel of the registration pages. role: applicant | employer; step: 1 (form, two steps) or 3 (SMS code). #}
+<section class="rg-info" aria-label="About registration">
+    <div class="rg-brand"><img src="{% static 'images/PESO.png' %}" alt="" width="44" height="44"><span><strong>Pio Duran Job Portal</strong><small>Public Employment Service Office</small></span></div>
+    <div class="rg-intro">
+        {% if role == 'employer' %}
+        <h1>Hire local talent.</h1>
+        <p>Post jobs and review ranked applicants from Pio Duran.</p>
+        {% else %}
+        <h1>Find work near you.</h1>
+        <p>Get job matches based on your skills and experience.</p>
+        {% endif %}
+    </div>
+    <ol class="rg-steps" aria-label="Registration steps">
+        <li id="indicator-1" class="{% if step == 3 %}is-done{% else %}is-current{% endif %}"><span class="rg-dot" aria-hidden="true">1</span><span>Account setup</span></li>
+        <li id="indicator-2" class="{% if step == 3 %}is-done{% endif %}"><span class="rg-dot" aria-hidden="true">2</span><span>{% if role == 'employer' %}Company details{% else %}Personal profile{% endif %}</span></li>
+        <li id="indicator-3" class="{% if step == 3 %}is-current{% endif %}"><span class="rg-dot" aria-hidden="true">3</span><span>Verify mobile number</span></li>
+    </ol>
+    <div class="rg-prepare">
+        <h2>What you need</h2>
+        <ul>
+            {% if role == 'employer' %}
+            <li>Business permit (PDF, JPG or PNG)</li>
+            <li>Company email and description</li>
+            {% else %}
+            <li>Resume (PDF, Word or a clear photo)</li>
+            <li>Email address</li>
+            {% endif %}
+            <li>Mobile number that can receive an SMS code</li>
+        </ul>
+    </div>
+</section>

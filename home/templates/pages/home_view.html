@@ -5,7 +5,7 @@
 {% block body_class %}portal-home{% endblock %}
 {% block main_class %}portal-main{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=local1">
 {% endblock %}
 
 {% block content %}
@@ -159,11 +159,7 @@
 
                 <div class="visual-caption"><span class="caption-icon" aria-hidden="true">&#8599;</span><div><strong>A world of possibilities.</strong><span>Right here in your community.</span></div></div>
 
-                <img
-                    src="{% static 'images/peso-hero.png' %}"
-                    alt="Illustration of employers connecting with job seekers"
-                    class="hero-image"
-                >
+                <img class="hero-image hero-local" src="{% static 'images/local-workers.svg' %}?v=1" alt="Illustration of a farmer, a market vendor, a fisherman and a construction worker in front of a volcano and the sea" width="460" height="424">
 
                 <div class="vacancy-note"><span class="vacancy-dot" aria-hidden="true"></span><strong>{{ active_job_vacancies }}</strong> active job vacancies</div>
 

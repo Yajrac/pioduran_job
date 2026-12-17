@@ -1,598 +1,94 @@
 {% extends 'home_base.html' %}
 {% load static %}
-
-{% block body_class %}portal-home portal-registration registration-employer{% endblock %}
+{% block title %}Employer Registration{% endblock %}
 {% block main_class %}portal-main{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'css/landing.css' %}">
-<link rel="stylesheet" href="{% static 'css/registration.css' %}?v=icon3">
+<link rel="stylesheet" href="{% static 'css/pages/registration.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
+<div class="rg">
+<a class="rg-back" href="{% url 'home' %}">&larr; Back to home</a>
+<div class="rg-card">
+    {% include 'components/registration_panel.html' with role='employer' step=1 %}
 
-<link rel="stylesheet" href="{% static 'css/pages/register-employer.css' %}?v=1">
+    <div class="rg-form-wrap">
+        {% for message in messages %}{% if 'registration' in message.tags %}<p class="rg-alert" role="alert">{{ message }}</p>{% endif %}{% endfor %}
+        <form id="registrationForm" method="POST" enctype="multipart/form-data" novalidate>{% csrf_token %}
 
-
-<div class="employer-registration-wrapper">
-
-    <div class="form-workspace-card">
-
-        <!-- =====================================================
-             HEADER
-        ====================================================== -->
-
-        <div class="registration-header">
-
-            <div class="registration-header-content">
-
-                <div class="registration-icon">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M3 21h18M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16M9 7h2M9 11h2M9 15h2M14 7h2M14 11h2M14 15h2"
-                        />
-                    </svg>
+            <!-- Step 1: account -->
+            <div class="rg-panel form-step-panel" id="step-panel-1">
+                <header><p>Step 1 of 3</p><h2>Create your employer account</h2></header>
+                <div class="rg-row">
+                    <div class="rg-field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" value="{{ form_values.username|default:'' }}" aria-describedby="username-feedback username-help" autocomplete="username" minlength="4" maxlength="30" required>
+                        <p class="field-feedback" id="username-feedback" aria-live="polite">{{ field_errors.username }}</p>
+                        <p class="rg-help" id="username-help">4–30 characters. Start with a letter; letters, numbers, dots (.) or underscores (_).</p>
+                    </div>
+                    <div class="rg-field">
+                        <label for="email">Company email</label>
+                        <input type="email" id="email" name="email" value="{{ form_values.email|default:'' }}" aria-describedby="email-feedback" placeholder="info@company.com" autocomplete="email" required>
+                        <p class="field-feedback" id="email-feedback" aria-live="polite">{{ field_errors.email }}</p>
+                    </div>
                 </div>
-
-                <div>
-                    <h2>Employer Registration</h2>
-
-                    <p>
-                        Partner with PESO Pio Duran to post jobs and recruit qualified candidates.
-                    </p>
-                </div>
-
+                {% include 'components/registration_password.html' %}
             </div>
 
-        </div>
-
-
-        <!-- =====================================================
-             STEP INDICATOR
-        ====================================================== -->
-
-        <div class="step-section">
-
-            <div class="step-indicator-bar">
-
-                <div class="step-node active" id="indicator-1">
-
-                    <span class="step-number">1</span>
-
-                    <span class="step-label">
-                        Account Credentials
-                    </span>
-
+            <!-- Step 2: company -->
+            <div class="rg-panel form-step-panel" id="step-panel-2" hidden>
+                <header><p>Step 2 of 3</p><h2>Company details</h2></header>
+                <div class="rg-row">
+                    <div class="rg-field">
+                        <label for="company_name">Company name</label>
+                        <input type="text" id="company_name" name="company_name" value="{{ form_values.company_name|default:'' }}" aria-describedby="company_name-feedback company_name-help" maxlength="150" autocomplete="organization" required>
+                        <p class="field-feedback" id="company_name-feedback" aria-live="polite">{{ field_errors.company_name }}</p>
+                        <p class="rg-help" id="company_name-help">As written on your permit, e.g. Rawis General Merchandise.</p>
+                    </div>
+                    <div class="rg-field">
+                        <label for="contact_no">Mobile number</label>
+                        <input type="tel" id="contact_no" name="contact_no" value="{{ form_values.contact_no|default:'' }}" aria-describedby="contact_no-feedback contact_no-help" placeholder="09XXXXXXXXX" inputmode="numeric" autocomplete="tel" maxlength="11" pattern="09[0-9]{9}" required>
+                        <p class="field-feedback" id="contact_no-feedback" aria-live="polite">{{ field_errors.contact_no }}</p>
+                        <p class="rg-help" id="contact_no-help">We will send the SMS code to this number.</p>
+                    </div>
                 </div>
-
-
-                <div class="step-node" id="indicator-2">
-
-                    <span class="step-number">2</span>
-
-                    <span class="step-label">
-                        Company Details
-                    </span>
-
+                <div class="rg-row">
+                    <div class="rg-field">
+                        <label for="permit_file">Business permit</label>
+                        <div class="rg-drop">
+                            <strong id="permitSelectedName">Choose a file or drop it here</strong>
+                            <small id="permit_file-help">Clear scan or photo (PDF, JPG or PNG), up to 5 MB. Only PESO can view it.</small>
+                            <input type="file" id="permit_file" name="business_permit_file" aria-describedby="permit_file-feedback permit_file-help" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-name-in="permitSelectedName" required>
+                        </div>
+                        <p class="field-feedback" id="permit_file-feedback" aria-live="polite">{{ field_errors.business_permit_file }}</p>
+                    </div>
+                    <div class="rg-field">
+                        <label for="company_logo">Company logo <span>(optional)</span></label>
+                        <div class="rg-drop">
+                            <strong id="logoSelectedName">Choose a file or drop it here</strong>
+                            <small>PNG, JPG or WebP, up to 5 MB</small>
+                            <input type="file" id="company_logo" name="company_logo" aria-describedby="company_logo-feedback" accept="image/png,image/jpeg,image/webp" data-name-in="logoSelectedName">
+                        </div>
+                        <p class="field-feedback" id="company_logo-feedback" aria-live="polite">{{ field_errors.company_logo }}</p>
+                    </div>
                 </div>
-
+                <div class="rg-field">
+                    <label for="company_description">Company description</label>
+                    <textarea id="company_description" name="description" aria-describedby="company_description-feedback company_description-count" minlength="20" maxlength="1000" rows="4" placeholder="What does your company do?" required>{{ form_values.description|default:'' }}</textarea>
+                    <p class="field-feedback" id="company_description-feedback" aria-live="polite">{{ field_errors.description }}</p>
+                    <p class="rg-help" id="company_description-count">At least 20 characters.</p>
+                </div>
             </div>
 
-        </div>
-
-
-        <!-- =====================================================
-             DJANGO MESSAGES
-        ====================================================== -->
-
-        {% if messages %}
-
-            {% for message in messages %}
-
-                {% if 'registration' in message.tags %}
-
-                    <div class="alert alert-{{ message.level_tag }}">
-                        {{ message }}
-                    </div>
-
-                {% endif %}
-
-            {% endfor %}
-
-        {% endif %}
-
-
-        <!-- =====================================================
-             FORM BODY
-        ====================================================== -->
-
-        <div class="form-body">
-
-            <form
-                id="registrationForm"
-                novalidate
-                method="POST"
-                enctype="multipart/form-data"
-            >
-
-                {% csrf_token %}
-
-
-                <!-- =================================================
-                     STEP 1
-                ================================================== -->
-
-                <div
-                    class="form-step-panel active"
-                    id="step-panel-1"
-                >
-
-                    <div class="step-heading">
-
-                        <h3>Account Credentials</h3>
-
-                        <p>
-                            Create the login credentials that will be used
-                            to access the employer portal.
-                        </p>
-
-                    </div>
-
-
-                    <div class="field-row">
-
-                        <div class="field-group">
-
-                            <label for="username">
-                                Username
-                                <span class="required-mark">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                id="username"
-                                name="username" aria-describedby="username-feedback" value="{{ form_values.username|default:'' }}"
-                                placeholder="Enter portal username"
-                                autocomplete="username"
-                                minlength="4"
-                                maxlength="30"
-                                required
-                            >
-<p class="field-feedback" id="username-feedback" aria-live="polite">{{ field_errors.username }}</p>
-                            <div class="field-help">4–30 characters. Start with a letter; letters, numbers, dots (.) or underscores (_).</div>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="email">
-                                Email Address
-                                <span class="required-mark">*</span>
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email" aria-describedby="email-feedback" value="{{ form_values.email|default:'' }}"
-                                placeholder="info@company.com"
-                                autocomplete="email"
-                                required
-                            >
-<p class="field-feedback" id="email-feedback" aria-live="polite">{{ field_errors.email }}</p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="field-group">
-
-                        <label for="password">
-                            Password
-                            <span class="required-mark">*</span>
-                        </label>
-
-                        <div class="password-wrapper">
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password" aria-describedby="password-feedback"
-                                placeholder="Create a secure password"
-                                autocomplete="new-password"
-                                required
-                            >
-
-
-                            <button type="button" class="toggle-password-btn" data-toggle-password="password" aria-label="Show password" title="Show password" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-
-                        </div>
-                        <p class="field-feedback" id="password-feedback" aria-live="polite">{{ field_errors.password }}</p>
-
-
-                        <!-- PASSWORD REQUIREMENTS -->
-
-                        <ul
-                            id="passwordChecklist"
-                            class="password-checklist"
-                        >
-                            <li class="employer-checklist-title">Password must contain:</li>
-
-                            <li
-                                id="rule-length"
-                                class="checklist-item rule-invalid"
-                            >
-                                <span class="rule-icon">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="3"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M5 13l4 4L19 7"
-                                        />
-                                    </svg>
-                                </span>
-
-                                At least 8 characters long
-                            </li>
-
-
-                            <li
-                                id="rule-uppercase"
-                                class="checklist-item rule-invalid"
-                            >
-                                <span class="rule-icon">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="3"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M5 13l4 4L19 7"
-                                        />
-                                    </svg>
-                                </span>
-
-                                At least one uppercase letter (A-Z)
-                            </li>
-
-
-                            <li
-                                id="rule-lowercase"
-                                class="checklist-item rule-invalid"
-                            >
-                                <span class="rule-icon">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="3"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M5 13l4 4L19 7"
-                                        />
-                                    </svg>
-                                </span>
-
-                                At least one lowercase letter (a-z)
-                            </li>
-
-
-                            <li
-                                id="rule-number"
-                                class="checklist-item rule-invalid"
-                            >
-                                <span class="rule-icon">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="3"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M5 13l4 4L19 7"
-                                        />
-                                    </svg>
-                                </span>
-
-                                At least one digit (0-9)
-                            </li>
-
-
-                            <li
-                                id="rule-special"
-                                class="checklist-item rule-invalid"
-                            >
-                                <span class="rule-icon">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="3"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M5 13l4 4L19 7"
-                                        />
-                                    </svg>
-                                </span>
-
-                                At least one special character (e.g. @ # $ ! % *)
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    <div class="field-group">
-                        <label for="confirm_password">Confirm Password <span class="required-mark">*</span></label>
-                        <div class="password-wrapper">
-                            <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" placeholder="Retype your password" required aria-describedby="confirm_password-feedback">
-                            <button type="button" class="toggle-password-btn" data-toggle-password="confirm_password" aria-label="Show password" title="Show password" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                        </div>
-                        <p class="field-feedback" id="confirm_password-feedback" aria-live="polite">{{ field_errors.confirm_password }}</p>
-                    </div>
-                </div>
-
-
-                <!-- =================================================
-                     STEP 2
-                ================================================== -->
-
-                <div
-                    class="form-step-panel"
-                    id="step-panel-2"
-                >
-
-                    <div class="step-heading">
-
-                        <h3>Company Details</h3>
-
-                        <p>
-                            Provide your organization's official information
-                            for employer verification.
-                        </p>
-
-                    </div>
-
-
-                    <div class="field-row">
-
-                        <div class="field-group">
-
-                            <label for="company_name">
-                                Company Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="company_name"
-                                name="company_name" aria-describedby="company_name-feedback" value="{{ form_values.company_name|default:'' }}"
-                                placeholder="Registered commercial entity name"
-                                maxlength="150"
-                             required>
-<p class="field-feedback" id="company_name-feedback" aria-live="polite">{{ field_errors.company_name }}</p>
-                            <div class="field-help">As written on your permit, e.g. Rawis General Merchandise or J&amp;B Trading Co.</div>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="permit_file">
-                                Business Permit
-                            </label>
-
-                            <input
-                                type="file"
-                                id="permit_file"
-                                name="business_permit_file" aria-describedby="permit_file-feedback permit_file-help"
-                                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                             required>
-<p class="field-feedback" id="permit_file-feedback" aria-live="polite">{{ field_errors.business_permit_file }}</p>
-                            <div class="field-help" id="permit_file-help">Upload a clear scan or photo of your current business permit (PDF, JPG or PNG, up to 5 MB). Only PESO can view it.</div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="field-row">
-
-                        <div class="field-group">
-
-                            <label for="contact_no">
-                                Mobile Number
-                            </label>
-
-                            <input
-                                class="tel"
-                                type="tel"
-                                id="contact_no"
-                                name="contact_no" aria-describedby="contact_no-feedback" value="{{ form_values.contact_no|default:'' }}"
-                                placeholder="09XX XXX XXXX"
-                                inputmode="numeric"
-                                autocomplete="tel"
-                                maxlength="11"
-                                pattern="09[0-9]{9}"
-                                title="Enter a valid 11-digit Philippine mobile number starting with 09."
-                             required>
-<p class="field-feedback" id="contact_no-feedback" aria-live="polite">{{ field_errors.contact_no }}</p>
-
-                            <div class="field-help">
-                                Enter your 11-digit Philippine mobile number, e.g., 09171234567.
-                            </div>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="company_logo">
-                                Company Logo
-                            </label>
-
-                            <input
-                                type="file"
-                                id="company_logo"
-                                name="company_logo" aria-describedby="company_logo-feedback"
-                                accept="image/png,image/jpeg,image/webp"
-                            >
-<p class="field-feedback" id="company_logo-feedback" aria-live="polite">{{ field_errors.company_logo }}</p>
-
-                            <div class="field-help">
-                                Optional. PNG, JPG or WebP image, up to 5 MB.
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="field-group">
-
-                        <label for="company_description">
-                            Company Description
-                        </label>
-
-                        <textarea
-                            id="company_description"
-                            name="description" aria-describedby="company_description-feedback company_description-count"
-                            minlength="20"
-                            maxlength="1000"
-                            required
-                            placeholder="Briefly describe your company's industry, core operations, and mission..."
-                        >{{ form_values.description|default:'' }}</textarea>
-<p class="field-feedback" id="company_description-feedback" aria-live="polite">{{ field_errors.description }}</p>
-                        <div class="field-help" id="company_description-count">At least 20 characters.</div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- =================================================
-                     FORM CONTROLS
-                ================================================== -->
-
-                <div class="flow-control-footer">
-
-                    <button
-                        type="button"
-                        class="btn-flow btn-flow-back"
-                        id="btnBack"
-                        style="display: none;"
-                        onclick="navigateStep(-1)"
-                    >
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M15 19l-7-7 7-7"
-                            />
-                        </svg>
-
-                        Back
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="btn-flow btn-flow-next"
-                        id="btnNext"
-                        onclick="navigateStep(1)"
-                    >
-
-                        Next Step
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M9 5l7 7-7 7"
-                            />
-                        </svg>
-
-                    </button>
-
-
-                    <button
-                        type="submit"
-                        class="btn-flow btn-flow-submit"
-                        id="btnSubmit"
-                        style="display: none;"
-                    >
-
-                        Complete Registration
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M5 12l4 4L19 6"
-                            />
-                        </svg>
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
+            {% include 'components/registration_actions.html' %}
+        </form>
     </div>
-
+</div>
 </div>
 
-
-<script src="{% static 'js/pages/register-employer.js' %}?v=1" data-start-step="{% if field_errors and not account_errors %}2{% else %}1{% endif %}"></script>
-
+<script src="{% static 'js/pages/registration.js' %}?v=1" data-start-step="{% if field_errors and not account_errors %}2{% else %}1{% endif %}"></script>
 <script src="{% static 'js/employer-validation.js' %}?v=2" data-username-url="{% url 'check-registration-username' %}" data-company-url="{% url 'check-registration-company' %}"></script>
 <script src="{% static 'js/password-toggle.js' %}?v=2"></script>
 <script src="{% static 'js/email-availability.js' %}?v=2" data-email-url="{% url 'check-registration-email' %}"></script>
