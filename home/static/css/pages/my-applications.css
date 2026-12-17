@@ -186,3 +186,5 @@
     padding: 60px 20px;
     color: var(--js-ink, #15284b);
 }
+
+.cell-flex.is-due { color: #dc2626; }

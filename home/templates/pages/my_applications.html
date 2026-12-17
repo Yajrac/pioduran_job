@@ -11,7 +11,7 @@
 {% for message in messages %}<p class="application-response-notice" role="status">{{ message }}</p>{% endfor %}
 
 
-<link rel="stylesheet" href="{% static 'css/pages/my-applications.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/pages/my-applications.css' %}?v=2">
 
 <div class="applications-wrapper">
     <div class="applications-container">
@@ -83,7 +83,7 @@
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                     Applied: {{ application.applied_at|date:"M d, Y" }}
                                 </span>
-                                <span class="cell-flex" style="color: #dc2626;">
+                                <span class="cell-flex is-due">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                     Due: {{ application.job.deadline|date:"M d, Y" }}
                                 </span>

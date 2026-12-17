@@ -9,16 +9,16 @@
     --green-border: var(--js-tint-2, #dbeafe);
 
     --white: #ffffff;
-    --dark: #111827;
-    --gray-900: #1f2937;
-    --gray-700: #374151;
-    --gray-600: #4b5563;
-    --gray-500: #6b7280;
-    --gray-400: #9ca3af;
-    --gray-300: #d1d5db;
-    --gray-200: #e5e7eb;
-    --gray-100: #f3f4f6;
-    --gray-50: #f9fafb;
+    --dark: var(--dk-text, #111827);
+    --gray-900: var(--dk-text, #1f2937);
+    --gray-700: var(--dk-text-2, #374151);
+    --gray-600: var(--dk-text-2, #4b5563);
+    --gray-500: var(--dk-muted, #6b7280);
+    --gray-400: var(--dk-muted, #9ca3af);
+    --gray-300: var(--dk-line-strong, #d1d5db);
+    --gray-200: var(--dk-line, #e5e7eb);
+    --gray-100: var(--dk-surface-2, #f3f4f6);
+    --gray-50: var(--dk-surface-2, #f9fafb);
 }
 
 html {

@@ -25,6 +25,12 @@ html[data-theme="dark"] {
   --js-tint-3: #344684;
   --js-tint-4: #4d64b0;
   --peso-navy: var(--js-ink);
+
+  /* names used by home-base.css and the pages built on it */
+  --text-dark: var(--dk-text);
+  --text-muted: var(--dk-muted);
+  --border-color: var(--dk-line);
+  --background: var(--dk-canvas);
 }
 
 html[data-theme="dark"] body { background: var(--dk-canvas); color: var(--dk-text-2); }
@@ -128,3 +134,14 @@ html[data-theme="dark"] .lg-info { background: linear-gradient(160deg, #1e3a8a 0
 html[data-theme="dark"] :is(.bj-link, .bj-me-link, .bj-eyebrow, .bj-rec-skills, .bj-btn, .cp-link, .cp-eyebrow, .lg-forgot) { color: #a9bbff; }
 html[data-theme="dark"] .bj-dd.is-set .bj-dd-btn, html[data-theme="dark"] .bj-toolbar .bj-clear { color: #a9bbff; }
 html[data-theme="dark"] .ap-skills li { color: #c5d1ff; }
+
+/* small text that was too dim on the dark background (checked with a contrast audit) */
+html[data-theme="dark"] :is(.view-all-link, .job-view-btn, .section-title span) { color: #a9bbff; }
+html[data-theme="dark"] .applicant-count { color: var(--dk-muted); }
+html[data-theme="dark"] .fp-steps li.is-current { color: #a9bbff; }
+html[data-theme="dark"] .bj-deadline.is-closed { color: #fca5a5; }
+html[data-theme="dark"] .portal-applications .status.reviewing { background: var(--js-tint-2); color: #dfe6fa; }
+html[data-theme="dark"] .cell-flex.is-due { color: #fca5a5; }
+html[data-theme="dark"] .portal-home .job-card:hover { border-color: #a9bbff; }
+/* grey PNG line icons */
+html[data-theme="dark"] main img[src*="images/nav/"] { filter: brightness(0) invert(.8); }
