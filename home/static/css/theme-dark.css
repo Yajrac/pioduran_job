@@ -145,3 +145,21 @@ html[data-theme="dark"] .cell-flex.is-due { color: #fca5a5; }
 html[data-theme="dark"] .portal-home .job-card:hover { border-color: #a9bbff; }
 /* grey PNG line icons */
 html[data-theme="dark"] main img[src*="images/nav/"] { filter: brightness(0) invert(.8); }
+
+/* phone menu (slide-in drawer) */
+@media (max-width: 768px) {
+  html[data-theme="dark"] .site-header .navigation-menu a { color: var(--dk-text-2); }
+  html[data-theme="dark"] .site-header .navigation-menu a:hover,
+  html[data-theme="dark"] .site-header .navigation-menu a.active,
+  html[data-theme="dark"] .portal-home .site-header .navigation-menu a:hover,
+  html[data-theme="dark"] .portal-home .site-header .navigation-menu a.active { background: var(--js-tint-2); color: #fff; }
+  html[data-theme="dark"] .site-header .navigation-menu .nav-auth-btn { color: #fff; }
+  html[data-theme="dark"] .site-header .navigation-menu img.nav-item-icon { filter: brightness(0) invert(.85); }
+}
+/* the theme button inside the white phone menu (it is white-on-navy only in the header bar) */
+@media (max-width: 768px) {
+  .site-header .navigation-menu .theme-toggle { border-color: #cbd5e1; color: var(--js-ink, #15284b); }
+  .site-header .navigation-menu .theme-toggle:hover { background: var(--js-tint, #eff6ff); }
+  .site-header .navigation-menu .theme-toggle:focus-visible { outline-color: var(--js-primary, #2563eb); }
+  html[data-theme="dark"] .site-header .navigation-menu .theme-toggle { border-color: var(--dk-line-strong); color: #fff; }
+}
