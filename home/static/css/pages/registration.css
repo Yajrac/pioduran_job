@@ -67,6 +67,7 @@ html[data-theme="dark"] .rg { --r-link: #a9bbff; --r-bad: #fca5a5; --r-ok: #4ade
 .rg-alert { margin: 0 0 18px; padding: 11px 14px; border: 1px solid #fecaca; border-radius: 11px; background: var(--dk-danger-bg, #fef2f2); color: var(--r-bad); font-size: 13.5px; line-height: 1.5; }
 .rg-alert.is-ok { border-color: #bbf7d0; background: transparent; color: var(--r-ok); }
 html[data-theme="dark"] .rg-alert { border-color: #5b2723; }
+html[data-theme="dark"] .rg-alert.is-ok { border-color: #1f5135; }
 
 /* show / hide password: full field height, centred by flex so nothing can move it */
 .rg-password { position: relative; }
@@ -163,3 +164,12 @@ html[data-theme="dark"] .rg-alert { border-color: #5b2723; }
   .rg-code .otp-box { height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .rg *, .rg *::before { transition: none !important; } }
+
+/* ---------- Resend code / start over, under the code boxes ---------- */
+.rg-resend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--r-line); font-size: 13.5px; color: var(--r-ink-2); }
+.rg-resend form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.rg .rg-link { padding: 0; border: 0; background: none; color: var(--r-link); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.rg .rg-link:hover:not(:disabled) { text-decoration: underline; }
+.rg .rg-link:disabled { color: var(--r-ink-2); font-weight: 500; cursor: default; }
+.rg-resend .rg-muted { color: var(--r-ink-2); }
+.rg-lead strong { color: var(--r-ink); }

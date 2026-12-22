@@ -16,7 +16,7 @@ from user.models import User
 
 @override_settings(DEBUG=False, OTP_DEV_MODE=False)
 class SmsBrandingTests(TempPermitStorageMixin, TestCase):
-    @patch('home.views.send_sms', return_value=SMSResult(True, 'test'))
+    @patch('home.registration_codes.send_sms', return_value=SMSResult(True, 'test'))
     def test_employer_otp_names_the_portal(self, send):
         self.client.post(reverse('employee-registration'), registration_form())
         self.assertTrue(send.call_args.args[1].startswith(f'{SMS_BRAND}: '))

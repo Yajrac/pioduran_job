@@ -44,3 +44,23 @@
     });
     boxes[0].focus();
 })();
+
+// "Resend code": stays off for the seconds the server says, then can be pressed once.
+(function () {
+    const button = document.getElementById('resendBtn');
+    if (!button) return;
+    let left = parseInt(button.dataset.wait, 10) || 0;
+    const label = 'Resend code';
+    function tick() {
+        if (left <= 0) { button.disabled = false; button.textContent = label; return; }
+        button.disabled = true;
+        button.textContent = label + ' (0:' + String(left).padStart(2, '0') + ')';
+        left -= 1;
+        setTimeout(tick, 1000);
+    }
+    tick();
+    document.getElementById('resendForm').addEventListener('submit', function (event) {
+        if (button.disabled) { event.preventDefault(); return; }
+        setTimeout(function () { button.disabled = true; button.textContent = 'Sending…'; }, 0);
+    });
+})();

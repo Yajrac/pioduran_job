@@ -1,4 +1,5 @@
-{% load static %}
+{% load static registration_codes %}
+{% registration_code role as code %}
 {# SMS code page shared by both registrations. role: applicant | employer #}
 <div class="rg">
 <a class="rg-back" href="{% url 'home' %}">&larr; Back to home</a>
@@ -6,7 +7,7 @@
     {% include 'components/registration_panel.html' with step=3 %}
     <div class="rg-form-wrap rg-verify">
         <header class="rg-head"><p>Step 3 of 3</p><h2>Verify your mobile number</h2></header>
-        <p class="rg-lead">We sent a 6-digit code to your mobile number. It is valid for 5 minutes.</p>
+        <p class="rg-lead">We sent a 6-digit code to {% if code.phone %}<strong>{{ code.phone }}</strong>{% else %}your mobile number{% endif %}. It is valid for 5 minutes.</p>
         {% if error %}<p class="rg-alert" role="alert">{{ error }}</p>{% endif %}
         {% for message in messages %}{% if 'registration' in message.tags %}<p class="rg-alert{% if message.level_tag == 'success' %} is-ok{% endif %}" role="alert">{{ message }}</p>{% endif %}{% endfor %}
         {% include 'components/demo_sms.html' %}
@@ -19,7 +20,15 @@
             <p class="field-feedback" id="otp-feedback" aria-live="polite"></p>
             <div class="rg-actions"><button type="submit" class="rg-btn">Verify and finish</button></div>
         </form>
+        <div class="rg-resend">
+            <form method="POST" action="{% url 'resend-registration-code' role %}" id="resendForm">{% csrf_token %}
+                <span>Didn't get the code?</span>
+                {% if code.left %}<button type="submit" class="rg-link" id="resendBtn" data-wait="{{ code.wait }}"{% if code.wait %} disabled{% endif %}>Resend code</button>
+                {% else %}<span class="rg-muted">No more resends left.</span>{% endif %}
+            </form>
+            <a class="rg-link" href="{% url code.start_over %}">Wrong number? Start over</a>
+        </div>
     </div>
 </div>
 </div>
-<script src="{% static 'js/pages/verify-code.js' %}?v=1"></script>
+<script src="{% static 'js/pages/verify-code.js' %}?v=2"></script>

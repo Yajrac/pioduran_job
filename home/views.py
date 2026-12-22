@@ -406,63 +406,12 @@ def employee_registration(request):
         )
 
         # ==========================================
-        # SMS MESSAGE
+        # SEND THE CODE (a failed SMS keeps the registration: the next page offers Resend)
         # ==========================================
 
-        sms_message = (
-            f"{SMS_BRAND}: Your employer registration "
-            f"verification code is {otp_code}. "
-            f"This code will expire in 5 minutes."
-        )
-
-        # ==========================================
-        # SEND SMS
-        # ==========================================
-
-        try:
-
-            response = send_sms(
-                phone_number,
-                sms_message
-            )
-
-            if not response.ok:
-
-                registration.delete()
-
-                messages.error(
-                    request,
-                    "Unable to send verification code. Please try again.",
-                    extra_tags="registration"
-                )
-
-                return redirect(
-                    "employee-registration"
-                )
-
-        except Exception as e:
-
-            registration.delete()
-
-            messages.error(
-                request,
-                "SMS service is currently unavailable. Please try again.",
-                extra_tags="registration"
-            )
-
-            return redirect(
-                "employee-registration"
-            )
-
-        # ==========================================
-        # SAVE REGISTRATION ID IN SESSION
-        # ==========================================
-
-        request.session[
-            "employer_registration_id"
-        ] = registration.id
-        request.session.pop("employer_otp_attempts", None)
-        remember_demo_sms(request, contact_no, sms_message, otp_code)
+        from .registration_codes import SEND_FAILED, send_registration_code
+        if not send_registration_code(request, "employer", registration, first=True):
+            messages.warning(request, SEND_FAILED, extra_tags="registration")
 
         # ==========================================
         # GO TO OTP PAGE
@@ -527,24 +476,16 @@ def verify_employer_registration(request):
     # CHECK OTP EXPIRATION
     # ==========================================
 
-    if registration.is_expired():
-
+    from .registration_codes import CODE_EXPIRED, REGISTRATION_EXPIRED, forget, is_too_old
+    if is_too_old(registration):
         registration.delete()
+        forget(request, "employer")
+        messages.error(request, REGISTRATION_EXPIRED, extra_tags="registration")
+        return redirect("employee-registration")
 
-        request.session.pop(
-            "employer_registration_id",
-            None
-        )
-
-        messages.error(
-            request,
-            "Verification code has expired. Please register again.",
-            extra_tags="registration"
-        )
-
-        return redirect(
-            "employee-registration"
-        )
+    if registration.is_expired():
+        # The person can ask for a new code on this page.
+        return render(request, "pages/verify_employer.html", {"error": CODE_EXPIRED})
 
     # ==========================================
     # VERIFY OTP
@@ -946,69 +887,12 @@ def applicant_registration(request):
         )
 
         # ==========================================
-        # SMS MESSAGE
+        # SEND THE CODE (a failed SMS keeps the registration: the next page offers Resend)
         # ==========================================
 
-        message = (
-            f"{SMS_BRAND}: "
-            f"Your verification code is {otp_code}. "
-            "This code will expire in 5 minutes."
-        )
-
-        # ==========================================
-        # SEND SMS
-        # ==========================================
-
-        try:
-
-            response = send_sms(
-                formatted_phone,
-                message
-            )
-
-            # ======================================
-            # CHECK SMS RESULT (details are logged)
-            # ======================================
-
-            if not response.ok:
-
-                registration.delete()
-
-                return render(
-                    request,
-                    "pages/register_applicant.html",
-                    {
-                        "error": (
-                            "Unable to send verification "
-                            "code. Please try again."
-                        )
-                    }
-                )
-
-        except Exception as e:
-
-            registration.delete()
-
-            return render(
-                request,
-                "pages/register_applicant.html",
-                {
-                    "error": (
-                        "Unable to send verification "
-                        "code. Please try again later."
-                    )
-                }
-            )
-
-        # ==========================================
-        # SAVE REGISTRATION ID IN SESSION
-        # ==========================================
-
-        request.session[
-            "applicant_registration_id"
-        ] = registration.id
-        request.session.pop("applicant_otp_attempts", None)
-        remember_demo_sms(request, phone_number, message, otp_code)
+        from .registration_codes import SEND_FAILED, send_registration_code
+        if not send_registration_code(request, "applicant", registration, first=True):
+            messages.warning(request, SEND_FAILED, extra_tags="registration")
 
         # ==========================================
         # REDIRECT TO OTP PAGE
@@ -1060,24 +944,16 @@ def verify_applicant_registration(request):
     # CHECK EXPIRATION
     # ==========================================
 
-    if registration.is_expired():
+    from .registration_codes import CODE_EXPIRED, REGISTRATION_EXPIRED, forget, is_too_old
+    if is_too_old(registration):
         registration.delete()
+        forget(request, "applicant")
+        messages.error(request, REGISTRATION_EXPIRED, extra_tags="registration")
+        return redirect("applicant-registration")
 
-        request.session.pop(
-            "applicant_registration_id",
-            None
-        )
-
-        return render(
-            request,
-            "pages/verify_applicant.html",
-            {
-                "error": (
-                    "Your verification code has expired. "
-                    "Please register again."
-                )
-            }
-        )
+    if registration.is_expired():
+        # The person can ask for a new code on this page.
+        return render(request, "pages/verify_applicant.html", {"error": CODE_EXPIRED})
 
     # ==========================================
     # VERIFY OTP

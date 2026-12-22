@@ -9,6 +9,7 @@ from .employer_approval import approval_status
 from .assessment_views import review_applicant
 from .applicant_profile_views import employer_applicant_profile
 from .permit_views import business_permit
+from .registration_codes import resend_code
 from .employer_documents import delete_employer_document, employer_document, employer_documents
 from .password_views import AccountPasswordChangeView
 from .report_views import employer_reports
@@ -29,6 +30,7 @@ urlpatterns = [
     path('employer/applications/<int:pk>/review/', review_applicant, name='review-applicant'),
     path('employer/applications/<int:pk>/profile/', employer_applicant_profile, name='employer-applicant-profile'),
     path('employers/<int:pk>/business-permit/', business_permit, name='business-permit'),
+    path('registration/<str:role>/resend-code/', resend_code, name='resend-registration-code'),
     path('employer/documents/', employer_documents, name='employer-documents'),
     path('employer/documents/<int:pk>/', employer_document, name='employer-document'),
     path('employer/documents/<int:pk>/delete/', delete_employer_document, name='delete-employer-document'),
