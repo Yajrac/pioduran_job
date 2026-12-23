@@ -9,3 +9,5 @@ class User(AbstractUser):
     )
 
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="applicant")
+    # PESO admins: when this admin last opened the Applicants page (for the "new applicants" badge).
+    applicants_seen_at = models.DateTimeField(null=True, blank=True)

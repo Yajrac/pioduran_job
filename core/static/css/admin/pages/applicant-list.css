@@ -291,3 +291,8 @@ tr.selected-row td {
         display: none;
     }
 }
+
+/* Applicants who registered since this admin's last visit */
+.applicant-row.is-new td { background: #fffbeb; }
+.applicant-row.is-new td:first-child { box-shadow: inset 3px 0 0 var(--js-gold, #f5c518); }
+.new-pill { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }

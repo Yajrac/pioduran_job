@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-list.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-list.css' %}?v=2">
 
 
 <!-- =========================================================
@@ -219,7 +219,7 @@
 
                         {% for applicant in applicants %}
 
-                        <tr class="applicant-row" data-status="{% if applicant.user.is_active %}active{% else %}inactive{% endif %}">
+                        <tr class="applicant-row{% if applicant.id in new_ids %} is-new{% endif %}" data-status="{% if applicant.user.is_active %}active{% else %}inactive{% endif %}">
 
                             <!-- CHECKBOX -->
 
@@ -249,7 +249,7 @@
 
                                     {{ applicant.last_name }}
 
-                                </strong>
+                                </strong>{% if applicant.id in new_ids %}<span class="new-pill">New</span>{% endif %}
 
                             </td>
 

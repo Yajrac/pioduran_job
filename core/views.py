@@ -541,10 +541,14 @@ def delete_job(request, id):
 
 @admin_required
 def applicant_list(request):
-    applicants = Applicant.objects.select_related("user").all()
+    from .new_applicants import mark_seen, new_applicants
+    new_ids = set(new_applicants(request.user).values_list("id", flat=True))
+    mark_seen(request.user)   # the sidebar badge clears once the list is opened
+    applicants = Applicant.objects.select_related("user").order_by("-user__date_joined")
 
     return render(request, "pages/applicant_list.html", {
-        "applicants": applicants
+        "applicants": applicants,
+        "new_ids": new_ids,
     })
 
 def get_date_field(model, candidates):

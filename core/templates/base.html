@@ -212,7 +212,7 @@
 
                     </svg>
 
-                    <span>Applicants</span>
+                    <span>Applicants</span>{% if admin_new_applicants %}<span class="nav-count" title="{{ admin_new_applicants }} new applicant(s) since your last visit">{{ admin_new_applicants }}<span class="visually-hidden"> new</span></span>{% endif %}
 
                 </a>
 

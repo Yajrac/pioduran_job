@@ -5,6 +5,8 @@ pages) and the sidebar can show how many items are waiting for review.
 """
 from django.urls import reverse
 
+from .new_applicants import new_applicants
+
 # url_name -> (sidebar section, page title, parent url_name or None)
 PAGES = {
     "peso-dashboard": ("dashboard", "Dashboard", None),
@@ -48,4 +50,5 @@ def admin_nav(request):
         "admin_breadcrumbs": crumbs,
         "admin_pending_employers": Employer.objects.filter(approval_status="pending").count(),
         "admin_pending_jobs": JobPost.objects.filter(status="pending").count(),
+        "admin_new_applicants": new_applicants(user).count(),
     }
