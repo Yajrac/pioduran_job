@@ -12,7 +12,7 @@
 {% block title %}Edit My Profile{% endblock %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/pages/edit-applicant-profile.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/pages/edit-applicant-profile.css' %}?v=2">
 
 <div class="edit-page">
     <div class="edit-card">
@@ -78,6 +78,22 @@
                     {% if errors.email %}
                         <div class="field-error">{{ errors.email }}</div>
                     {% endif %}
+                </div>
+
+                <div class="edit-field full" id="location-field">
+                    <label for="location">Home Location <span class="field-optional">(optional)</span></label>
+                    <input id="location" name="location" maxlength="150" autocomplete="address-level3"
+                           placeholder="e.g. Barangay Caratagan, Pio Duran, Albay"
+                           value="{% if form_data %}{{ form_data.location }}{% else %}{{ applicant.location }}{% endif %}">
+                    {% if errors.location %}<div class="field-error">{{ errors.location }}</div>{% endif %}
+                </div>
+
+                <div class="edit-field full" id="about">
+                    <label for="about_text">About Me <span class="field-optional">(optional)</span></label>
+                    <textarea id="about_text" name="about" rows="4" maxlength="1000"
+                              placeholder="A few sentences about you: what work you are good at and what job you are looking for." aria-describedby="about-help">{% if form_data %}{{ form_data.about }}{% else %}{{ applicant.about }}{% endif %}</textarea>
+                    <span class="field-help" id="about-help">Employers see this on your profile. Up to 1,000 characters.</span>
+                    {% if errors.about %}<div class="field-error">{{ errors.about }}</div>{% endif %}
                 </div>
 
                 <div class="edit-field full field-group">

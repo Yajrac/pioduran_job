@@ -150,3 +150,6 @@
         text-align: center;
     }
 }
+
+.field-optional { color: var(--dk-muted, #64748b); font-weight: 500; }
+#about_text { min-height: 110px; resize: vertical; }

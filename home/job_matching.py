@@ -155,3 +155,16 @@ def match_jobs(jobs, applicant):
     for rank, job in enumerate(ordered):
         job.match_rank = rank
     return ordered
+
+
+def top_skills(skills, jobs, shown=3):
+    """The applicant's skills that most open jobs ask for, first.
+
+    Returns (top, hidden): top is up to `shown` dicts {name, jobs}, where jobs is
+    the number of open job posts that mention the skill; hidden is how many more
+    skills the applicant has. Ties keep the order the applicant typed.
+    """
+    open_text = [job_text(job) for job in jobs if not _closed(job)]
+    counted = [{"name": skill, "jobs": sum(skill_in_text(skill, text) for text in open_text)} for skill in skills]
+    ranked = sorted(counted, key=lambda item: -item["jobs"])
+    return ranked[:shown], max(0, len(skills) - shown)

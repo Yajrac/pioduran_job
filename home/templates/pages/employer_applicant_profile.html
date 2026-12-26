@@ -3,7 +3,7 @@
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/company-profile-v2.css' %}?v=2">
-<link rel="stylesheet" href="{% static 'css/applicant-profile-v2.css' %}">
+<link rel="stylesheet" href="{% static 'css/applicant-profile-v2.css' %}?v=3">
 <div class="cp ap">
     <a class="cp-link" href="{% url 'applicants' %}">&larr; Back to Applicants</a>
 
@@ -22,6 +22,7 @@
             <div class="cp-meta">
                 <span class="cp-badge {% if application.status == 'hired' or application.status == 'offered' %}is-good{% elif application.status == 'rejected' or application.status == 'declined' or application.status == 'withdrawn' %}is-bad{% else %}is-warn{% endif %}">{{ application.get_status_display }}</span>
                 <span>Applied for <strong>{{ application.job.title }}</strong> on {{ application.applied_at|date:'M j, Y' }}</span>
+                {% if applicant.location %}<span>{{ applicant.location }}</span>{% endif %}
             </div>
         </div>
         <div class="cp-actions">
@@ -34,6 +35,12 @@
 
     <div class="cp-grid">
         <div class="cp-main">
+            {% if applicant.about %}
+            <section class="cp-card" aria-labelledby="eap-about-title">
+                <header class="cp-head"><h2 id="eap-about-title">About</h2></header>
+                <div class="ap-about">{{ applicant.about|linebreaksbr }}</div>
+            </section>
+            {% endif %}
             <!-- Skills -->
             <section class="cp-card" aria-labelledby="eap-skills-title">
                 <header class="cp-head"><h2 id="eap-skills-title">Skills</h2></header>

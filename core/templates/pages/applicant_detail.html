@@ -3,7 +3,7 @@
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/admin/pages/employer-detail.css' %}?v=2">
-<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-detail.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-detail.css' %}?v=5">
 
 <header class="content-header">
     <div class="page-title">
@@ -57,12 +57,20 @@
                         <tr><th>System Username</th><td class="ad-username">{{ applicant.user.username }}</td></tr>
                         <tr><th>Email Address</th><td>{{ applicant.email|default:applicant.user.email }}</td></tr>
                         <tr><th>Mobile Number</th><td>{{ applicant.phone_number|default:"Not provided" }}</td></tr>
+                        <tr><th>Home Location</th><td>{{ applicant.location|default:"Not provided" }}</td></tr>
                         <tr><th>Last Sign In</th><td>{% if applicant.user.last_login %}{{ applicant.user.last_login|date:"F d, Y" }} at {{ applicant.user.last_login|date:"h:i A" }}{% else %}Has not signed in yet{% endif %}</td></tr>
                         <tr><th>Date Registered</th><td>{{ applicant.user.date_joined|date:"F d, Y" }} at {{ applicant.user.date_joined|date:"h:i A" }}</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
+
+        {% if applicant.about %}
+        <section class="data-card" aria-labelledby="applicantAboutTitle">
+            <h3 class="employer-section-title" id="applicantAboutTitle">About</h3>
+            <p class="ad-about">{{ applicant.about|linebreaksbr }}</p>
+        </section>
+        {% endif %}
 
         <section class="data-card" aria-labelledby="applicantSkillsTitle">
             <h3 class="employer-section-title" id="applicantSkillsTitle">Skills <span>{{ skills|length }}</span></h3>

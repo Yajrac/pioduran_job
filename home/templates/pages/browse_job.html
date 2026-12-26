@@ -6,7 +6,7 @@
 {% block main_class %}portal-main{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
-<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=12">
+<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=13">
 {% endblock %}
 
 {% block content %}
@@ -49,8 +49,9 @@
                 </a>
                 <div class="bj-me-block bj-me-skills">
                     <span class="bj-me-label">Top skills</span>
-                    {% if card.skill_tags %}
-                    <ul>{% for s in card.skill_tags|slice:":3" %}<li>{{ s }}</li>{% endfor %}</ul>
+                    {% if card_top_skills %}
+                    <ul>{% for s in card_top_skills %}<li{% if s.jobs %} class="is-wanted" title="Asked for in {{ s.jobs }} open job{{ s.jobs|pluralize }}"{% endif %}>{% if s.jobs %}<span aria-hidden="true">&check; </span>{% endif %}{{ s.name }}{% if s.jobs %}<span class="visually-hidden"> (asked for in {{ s.jobs }} open job{{ s.jobs|pluralize }})</span>{% endif %}</li>{% endfor %}</ul>
+                    {% if card_more_skills %}<a class="bj-me-more" href="{% url 'applicant-profile' %}">+ {{ card_more_skills }} more</a>{% endif %}
                     {% else %}<p>No skills yet.</p>{% endif %}
                     <a class="bj-me-link" href="{% url 'review-resume-skills' %}">Update skills</a>
                 </div>

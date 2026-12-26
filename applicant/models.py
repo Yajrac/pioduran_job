@@ -51,6 +51,10 @@ class Applicant(models.Model):
     email = models.EmailField(unique=True)
 
     phone_number = models.CharField(max_length=11)
+    location = models.CharField(max_length=150, blank=True, default="",
+                                help_text="Home barangay or town, e.g. Barangay Caratagan, Pio Duran, Albay")
+    about = models.TextField(blank=True, default="", max_length=1000,
+                             help_text="A short introduction that employers see on the profile.")
 
     skills = models.TextField(
         blank=True,

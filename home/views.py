@@ -1314,8 +1314,9 @@ def browse_job(request):
     # Applicants get a "For you" list: matches first, then suggestions (never empty).
     applicant = getattr(request.user, "applicant_profile", None)
     if applicant:
-        from .job_matching import match_jobs
+        from .job_matching import match_jobs, split_skills, top_skills
         job = match_jobs(job, applicant)
+        card_top_skills, card_more_skills = top_skills(split_skills(applicant.skills), job)
 
     return render(
         request,
@@ -1327,6 +1328,8 @@ def browse_job(request):
             "applied_job_ids": applied_job_ids,
             "browse_filters": browse_filters,
             "profile_card": applicant_summary(applicant) if applicant else None,
+            "card_top_skills": card_top_skills if applicant else [],
+            "card_more_skills": card_more_skills if applicant else 0,
             "card_applicant": applicant,
         }
     )
@@ -2263,6 +2266,8 @@ def edit_applicant_profile(request):
         email = request.POST.get("email", "").strip()
         phone_number = request.POST.get("phone_number", "").strip()
         skills = request.POST.get("skills", "").strip()
+        location = " ".join(request.POST.get("location", "").split())
+        about = request.POST.get("about", "").strip()
 
         resume = request.FILES.get("resume")
         cover_letter = request.FILES.get("cover_letter")
@@ -2303,6 +2308,10 @@ def edit_applicant_profile(request):
             errors["phone_number"] = "This mobile number is already used by another account."
 
         errors.update(applicant_field_errors(request.POST))
+        if len(location) > 150:
+            errors["location"] = "Keep the location to 150 characters or fewer."
+        if len(about) > 1000:
+            errors["about"] = "Keep About me to 1,000 characters or fewer."
         resume_result = inspect_resume(resume)
         if resume_result["error"]:
             errors["resume"] = resume_result["error"]
@@ -2330,6 +2339,8 @@ def edit_applicant_profile(request):
                 applicant.email = email
                 applicant.phone_number = phone_number
                 applicant.skills = skills
+                applicant.location = location
+                applicant.about = about
 
                 if resume:
                     applicant.resume = resume
