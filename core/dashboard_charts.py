@@ -1,7 +1,8 @@
 """Data and geometry for the PESO dashboard charts (server-rendered SVG/CSS).
 
 Colours were checked with the dataviz palette validator:
-* trend: applications #1e3a8a (portal navy) + hires #eb6834;
+* trend: applications #1e3a8a (portal navy) + hires #16a34a (green), drawn as
+  paired columns with the value on top of every non-empty column;
 * status bars use the fixed status palette in an order where neighbours stay
   apart for colour-blind readers; every part also has a text label, count and
   share next to it, so colour never carries meaning alone.
@@ -16,7 +17,7 @@ from django.utils import timezone
 from employer.models import Employer, JobApplication, JobPost
 
 GOOD, WARNING, CRITICAL, SERIOUS = "#0ca30c", "#fab219", "#d03b3b", "#ec835a"
-APPLICATIONS, HIRES = "#1e3a8a", "#eb6834"
+APPLICATIONS, HIRES = "#1e3a8a", "#16a34a"
 
 # SVG canvas for the trend chart (scales with viewBox)
 W, H = 640, 240
@@ -93,7 +94,8 @@ def monthly_trend():
     top = _nice_max(max([applied.get(m, 0) for m in months] + [hired.get(m, 0) for m in months] + [0]))
     plot_w, plot_h = W - LEFT - RIGHT, H - TOP - BOTTOM
     band = plot_w / len(months)
-    bar_w = min(24, band * 0.42)
+    bar_w = min(20, band * 0.26)
+    gap = 4
     baseline = TOP + plot_h
 
     def y(value):
@@ -104,14 +106,18 @@ def monthly_trend():
         center = LEFT + band * index + band / 2
         apps, hires = applied.get(month, 0), hired.get(month, 0)
         bar_h = baseline - y(apps)
+        apps_x, hires_x = center - gap / 2 - bar_w, center + gap / 2
         points.append({
             "label": month.strftime("%b"), "full_label": month.strftime("%B %Y"),
             "applications": apps, "hires": hires,
             "cx": round(center, 1), "band_x": round(LEFT + band * index, 1), "band_w": round(band, 1),
-            "bar_x": round(center - bar_w / 2, 1), "bar_w": round(bar_w, 1),
+            "bar_x": round(apps_x, 1), "bar_w": round(bar_w, 1),
             "bar_y": round(y(apps), 1), "bar_h": round(bar_h, 1),
             # rounded data-end, square at the baseline (r = 4, only when tall enough)
-            "bar_path": _column_path(center - bar_w / 2, bar_w, y(apps), baseline) if apps else "",
+            "bar_path": _column_path(apps_x, bar_w, y(apps), baseline) if apps else "",
+            "apps_label_x": round(apps_x + bar_w / 2, 1),
+            "hire_path": _column_path(hires_x, bar_w, y(hires), baseline) if hires else "",
+            "hire_label_x": round(hires_x + bar_w / 2, 1),
             "hire_y": round(y(hires), 1),
         })
         line.append(f"{round(center, 1)},{round(y(hires), 1)}")

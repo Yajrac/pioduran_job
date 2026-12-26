@@ -726,6 +726,8 @@ def delete_selected_applicants(request):
             ).select_related("user")
 
             deleted_count = applicants.count()
+            only = applicants.first() if deleted_count == 1 else None
+            only_name = " ".join(filter(None, [only.first_name, only.last_name])) if only else ""
 
             users_to_delete = []
 
@@ -742,7 +744,7 @@ def delete_selected_applicants(request):
 
         messages.success(
             request,
-            f"{deleted_count} applicant(s) deleted successfully."
+            f"{only_name} was deleted." if only_name else f"{deleted_count} applicant(s) deleted successfully."
         )
 
     except Exception as e:

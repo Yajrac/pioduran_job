@@ -14,7 +14,7 @@
                 </div>
                 <ul class="viz-legend" aria-label="Legend">
                     <li><span class="viz-key viz-key-bar" style="background:{{ t.colors.applications }}"></span>Applications</li>
-                    <li><span class="viz-key viz-key-line" style="background:{{ t.colors.hires }}"></span>Hires</li>
+                    <li><span class="viz-key viz-key-bar" style="background:{{ t.colors.hires }}"></span>Hires</li>
                 </ul>
             </header>
             <svg class="viz-svg" viewBox="0 0 {{ t.width }} {{ t.height }}" role="img" aria-labelledby="viz-trend-title viz-trend-desc">
@@ -24,14 +24,12 @@
                 <text class="viz-tick" x="{{ t.left|add:'-8' }}" y="{{ tick.y }}" dy="4" text-anchor="end">{{ tick.value }}</text>
                 {% endfor %}
                 {% for p in t.points %}
-                {% if p.bar_path %}<path class="viz-column" d="{{ p.bar_path }}" fill="{{ t.colors.applications }}"></path>{% endif %}
+                {% if p.bar_path %}<path class="viz-column" d="{{ p.bar_path }}" fill="{{ t.colors.applications }}"></path>
+                <text class="viz-value" x="{{ p.apps_label_x }}" y="{{ p.bar_y }}" dy="-6" text-anchor="middle">{{ p.applications }}</text>{% endif %}
+                {% if p.hire_path %}<path class="viz-column" d="{{ p.hire_path }}" fill="{{ t.colors.hires }}"></path>
+                <text class="viz-value" x="{{ p.hire_label_x }}" y="{{ p.hire_y }}" dy="-6" text-anchor="middle">{{ p.hires }}</text>{% endif %}
                 <text class="viz-tick" x="{{ p.cx }}" y="{{ t.label_y }}" text-anchor="middle">{{ p.label }}</text>
                 {% endfor %}
-                <polyline class="viz-line" points="{{ t.line }}" stroke="{{ t.colors.hires }}"></polyline>
-                {% for p in t.points %}
-                <circle class="viz-dot" cx="{{ p.cx }}" cy="{{ p.hire_y }}" r="4" fill="{{ t.colors.hires }}"></circle>
-                {% endfor %}
-                {% if t.last.applications %}<text class="viz-value" x="{{ t.last.cx }}" y="{{ t.last.bar_y }}" dy="-8" text-anchor="middle">{{ t.last.applications }}</text>{% endif %}
                 {% for p in t.points %}
                 <rect class="viz-hit viz-band" x="{{ p.band_x }}" y="0" width="{{ p.band_w }}" height="{{ t.baseline }}"
                       tabindex="0" focusable="true"

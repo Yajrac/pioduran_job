@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-list.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-list.css' %}?v=7">
 
 
 <!-- =========================================================
@@ -57,6 +57,7 @@
 ========================================================= -->
 
 <div class="dashboard-workspace applicant-list-workspace">
+    {% for message in messages %}<p class="applicant-message{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}
     <div class="applicant-filters">
         <input id="applicantSearch" type="search" aria-label="Search applicants" placeholder="Search name, username, email, or phone...">
         <select id="applicantStatusFilter" aria-label="Filter by account status">
@@ -291,7 +292,7 @@
 
                             </td>
 
-                            <td class="applicant-actions"><a class="btn-view-applicant" href="{% url 'applicant_detail' applicant.pk %}">View<span class="visually-hidden"> {{ applicant.first_name }} {{ applicant.last_name }}</span></a></td>
+                            <td class="applicant-actions"><a class="btn-view-applicant" href="{% url 'applicant_detail' applicant.pk %}" title="View profile" aria-label="View profile of {{ applicant.first_name }} {{ applicant.last_name }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a><button type="button" class="btn-view-applicant btn-delete-applicant" data-delete-applicant="{{ applicant.pk }}" data-name="{{ applicant.first_name }} {{ applicant.last_name }}" title="Delete applicant" aria-label="Delete {{ applicant.first_name }} {{ applicant.last_name }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg></button></td>
 
                         </tr>
 
@@ -322,6 +323,8 @@
 
         </form>
 
+        {% include 'components/delete_applicant.html' %}
+
     </div>
 
 </div>
@@ -332,5 +335,6 @@
 ========================================================= -->
 
 <script src="{% static 'js/admin/pages/applicant-list.js' %}?v=1"></script>
+<script src="{% static 'js/admin/pages/delete-applicant.js' %}?v=1"></script>
 
 {% endblock %}

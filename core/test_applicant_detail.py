@@ -85,3 +85,23 @@ class ApplicantDetailTests(TestCase):
     def test_list_links_to_the_profile(self):
         response = self.client.get(reverse("applicant-list"))
         self.assertContains(response, f'href="{self.url}"', count=2)
+        self.assertContains(response, 'aria-label="View profile of Maria Cruz"')
+
+
+class DeleteOneApplicantTests(ApplicantDetailTests):
+    def test_list_and_profile_offer_delete_with_one_dialog(self):
+        for page in (reverse("applicant-list"), self.url):
+            response = self.client.get(page)
+            self.assertContains(response, f'data-delete-applicant="{self.applicant.pk}"')
+            self.assertContains(response, 'id="deleteApplicantDialog"', count=1)
+
+    def test_deleting_one_removes_account_and_names_them(self):
+        response = self.client.post(reverse("delete-selected-applicants"), {"applicant_ids": [self.applicant.pk]}, follow=True)
+        self.assertContains(response, "Maria Cruz was deleted.")
+        self.assertFalse(User.objects.filter(username="maria").exists())
+        self.assertFalse(JobApplication.objects.exists())
+
+    def test_others_cannot_delete(self):
+        self.client.force_login(self.person)
+        self.client.post(reverse("delete-selected-applicants"), {"applicant_ids": [self.applicant.pk]})
+        self.assertTrue(User.objects.filter(username="maria").exists())

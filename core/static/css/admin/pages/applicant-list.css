@@ -305,3 +305,12 @@ tr.selected-row td {
 .btn-view-applicant:hover { border-color: var(--js-primary, #1e3a8a); background: var(--js-tint, #eef2ff); }
 .applicant-row .date-joined { white-space: nowrap; }
 .applicant-actions { padding-left: 16px; }
+.btn-view-applicant { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; }
+.btn-view-applicant:focus-visible { outline: 2px solid var(--js-primary, #1e3a8a); outline-offset: 2px; }
+.applicant-actions .btn-view-applicant + .btn-view-applicant { margin-left: 6px; }
+.btn-delete-applicant { border-color: #fecaca; background: #fff; color: #b91c1c; cursor: pointer; }
+.btn-delete-applicant:hover { border-color: #b91c1c; background: #fef2f2; }
+.job-delete-dialog .job-delete-dialog-actions .is-danger { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+.job-delete-dialog .job-delete-dialog-actions .is-danger:hover { background: #991b1b; }
+.applicant-message { margin: 0; padding: 12px 16px; border: 1px solid #bbf7d0; border-radius: 10px; background: #f0fdf4; color: #166534; font-size: 14px; font-weight: 600; }
+.applicant-message.is-error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }

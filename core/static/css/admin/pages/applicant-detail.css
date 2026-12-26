@@ -26,3 +26,5 @@
 .job-delete-dialog .job-delete-dialog-actions .is-danger { border-color: #b91c1c; background: #b91c1c; color: #fff; }
 .job-delete-dialog .job-delete-dialog-actions .is-danger:hover { background: #991b1b; }
 @media (max-width: 600px) { .ad-apps li { grid-template-columns: minmax(0, 1fr) auto; } }
+.employer-review-card .ad-delete { width: 100%; margin-top: 10px; padding: 8px; border: 0; background: none; color: #b91c1c; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.employer-review-card .ad-delete:hover { color: #7f1d1d; }

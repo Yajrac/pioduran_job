@@ -1,0 +1,11 @@
+{# One confirm dialog and form for deleting a single applicant (opened by any [data-delete-applicant] button; see delete-applicant.js). #}
+<form method="post" action="{% url 'delete-selected-applicants' %}" id="deleteApplicantForm" hidden>{% csrf_token %}<input type="hidden" name="applicant_ids" id="deleteApplicantId"></form>
+<dialog id="deleteApplicantDialog" class="job-delete-dialog" aria-labelledby="deleteApplicantTitle">
+    <h2 id="deleteApplicantTitle">Delete <span data-delete-name>this applicant</span>?</h2>
+    <p>This permanently removes the account, profile, documents and all job applications. This cannot be undone.</p>
+    <p><b>Tip:</b> to block sign-in but keep the records, open the profile and use <b>Deactivate</b> instead.</p>
+    <div class="job-delete-dialog-actions">
+        <button type="button" id="deleteApplicantCancel" autofocus>Cancel</button>
+        <button type="button" id="deleteApplicantConfirm" class="is-danger">Delete</button>
+    </div>
+</dialog>

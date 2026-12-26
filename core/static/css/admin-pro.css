@@ -198,20 +198,22 @@ body.peso-admin-pages #main-content :is(.badge-status.suspended, .badge-status.r
   background: var(--a-danger-bg); border-color: var(--a-danger-line); color: var(--a-danger);
 }
 
-/* ---------- Row actions: icon + visible word (wide screens) ---------- */
+/* ---------- Row actions: icon-only square buttons (wide screens); the word stays for screen readers and the tooltip ---------- */
 @media (min-width: 1201px) {
   body.peso-admin-pages .employer-actions-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
   body.peso-admin-pages .employer-actions-menu .btn-action,
   body.peso-admin-pages td .btn-action {
-    width: auto; min-width: 0; height: 32px; padding: 0 10px; gap: 6px;
+    width: 34px; min-width: 34px; height: 34px; padding: 0; gap: 0;
     display: inline-flex; align-items: center; justify-content: center;
     border: 1px solid var(--a-line-strong); border-radius: 7px; background: var(--a-surface);
     color: var(--a-ink-2); font-size: 12.5px; font-weight: 600; text-decoration: none; box-shadow: none;
   }
   body.peso-admin-pages .btn-action .action-button-label {
-    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  body.peso-admin-pages .btn-action .action-icon-content { display: inline-flex; align-items: center; gap: 6px; }
+  body.peso-admin-pages .btn-action .action-icon-content { display: inline-flex; align-items: center; gap: 0; }
+  body.peso-admin-pages .btn-action .loading-content { font-size: 0; }
+  body.peso-admin-pages .btn-action:focus-visible { outline: 2px solid var(--js-primary, #1e3a8a); outline-offset: 2px; }
   body.peso-admin-pages .btn-action img { width: 16px; height: 16px; }
   body.peso-admin-pages .btn-action:hover { background: #f8fafc; border-color: #94a3b8; }
   body.peso-admin-pages :is(.btn-suspend) { color: var(--a-warning); }
@@ -709,6 +711,6 @@ body.peso-admin-pages .dashboard-summary-cards .stat-card.summary-hiring  { back
 body.peso-admin-pages .dashboard-summary-cards .stat-card .summary-card-icon { background: rgba(255, 255, 255, .75); }
 
 /* Business permit link (uploaded file) in admin tables and details */
-body.peso-admin-pages .permit-link { color: var(--a-brand, var(--js-primary-dark, #1d4ed8)); font-weight: 600; text-decoration: none; white-space: nowrap; }
+body.peso-admin-pages .permit-link { display: inline-flex; align-items: center; gap: 6px; color: var(--a-brand, var(--js-primary-dark, #1d4ed8)); font-weight: 600; text-decoration: none; white-space: nowrap; }
 body.peso-admin-pages .permit-link:hover, body.peso-admin-pages .permit-link:focus-visible { text-decoration: underline; }
 body.peso-admin-pages .permit-missing { color: var(--a-muted, #64748b); }
