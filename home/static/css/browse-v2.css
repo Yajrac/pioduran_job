@@ -359,3 +359,11 @@ a.bj-me-stats:hover { background: var(--dk-surface-2, #f8fafc); }
 html[data-theme="dark"] .bj-why b { color: #a9bbff; }
 #searchAllHint { margin-top: 14px; }
 .bj-btn.bj-btn-applied, .bj-btn.bj-btn-applied:hover { border-color: var(--b-green-line); background: var(--b-green-bg); color: var(--b-green); }
+
+/* Skills behind the match %: green = the applicant has it, grey = asked by the job but not in the profile */
+.bj-skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.bj-skill-tags li { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+.bj-skill-tags .is-have { background: #ecfdf3; border-color: #bbf7d0; color: #166534; }
+.bj-skill-tags .is-missing { background: transparent; border-color: var(--b-line, #e2e8f0); color: #556070; font-weight: 500; }
+html[data-theme="dark"] .bj-skill-tags .is-have { background: rgba(74, 222, 128, .12); border-color: rgba(74, 222, 128, .35); color: #86efac; }
+html[data-theme="dark"] .bj-skill-tags .is-missing { border-color: rgba(148, 163, 184, .35); color: #cbd5e1; }

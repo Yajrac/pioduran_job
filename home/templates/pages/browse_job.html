@@ -6,7 +6,7 @@
 {% block main_class %}portal-main{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
-<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=11">
+<link rel="stylesheet" href="{% static 'css/browse-v2.css' %}?v=12">
 {% endblock %}
 
 {% block content %}
@@ -169,7 +169,8 @@
                                 </ul>
                                 {% if i.description %}<p class="bj-desc">{{ i.description }}</p>{% endif %}
                                 {% if i.match_kind == "match" %}
-                                <p class="bj-why">{% if i.match_skills %}<span><b>Your matching skills:</b> {{ i.match_skills|join:", " }}</span>{% endif %}{% if i.match_experience %}<span><b>Related experience:</b> {{ i.match_experience|join:", " }}</span>{% endif %}</p>
+                                {% if i.match_tags or i.match_missing %}<ul class="bj-skill-tags" aria-label="Skills for this job">{% for skill in i.match_tags %}<li class="is-have"><span aria-hidden="true">&check;</span> {{ skill }}<span class="visually-hidden"> (you have this skill)</span></li>{% endfor %}{% for skill in i.match_missing %}<li class="is-missing"><span aria-hidden="true">+</span> {{ skill }}<span class="visually-hidden"> (skill to learn)</span></li>{% endfor %}</ul>{% endif %}
+                                {% if i.match_experience %}<p class="bj-why"><span><b>Related experience:</b> {{ i.match_experience|join:", " }}</span></p>{% endif %}
                                 {% elif i.match_kind == "similar" %}
                                 <p class="bj-why"><span>{{ i.match_reason }}</span></p>
                                 {% endif %}

@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-list.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/admin/pages/applicant-list.css' %}?v=5">
 
 
 <!-- =========================================================
@@ -210,6 +210,8 @@
                                 Date Joined
                             </th>
 
+                            <th><span class="visually-hidden">Actions</span></th>
+
                         </tr>
 
                     </thead>
@@ -239,7 +241,7 @@
 
                             <td>
 
-                                <strong style="color: var(--js-ink, #15284b);">
+                                <a class="applicant-name-link" href="{% url 'applicant_detail' applicant.pk %}">
 
                                     {{ applicant.first_name }}
 
@@ -249,7 +251,7 @@
 
                                     {{ applicant.last_name }}
 
-                                </strong>{% if applicant.id in new_ids %}<span class="new-pill">New</span>{% endif %}
+                                </a>{% if applicant.id in new_ids %}<span class="new-pill">New</span>{% endif %}
 
                             </td>
 
@@ -285,9 +287,11 @@
 
                             <td class="date-joined">
 
-                                {{ applicant.user.date_joined|date:"F d, Y" }}
+                                {{ applicant.user.date_joined|date:"M j, Y" }}
 
                             </td>
+
+                            <td class="applicant-actions"><a class="btn-view-applicant" href="{% url 'applicant_detail' applicant.pk %}">View<span class="visually-hidden"> {{ applicant.first_name }} {{ applicant.last_name }}</span></a></td>
 
                         </tr>
 
@@ -297,7 +301,7 @@
                         <tr>
 
                             <td
-                                colspan="6"
+                                colspan="7"
                                 class="empty-state"
                             >
 
@@ -309,7 +313,7 @@
                         </tr>
 
                         {% endfor %}
-                        <tr id="applicantNoMatches" hidden><td colspan="6" class="empty-state" role="status">No applicants match your search and status filter.</td></tr>
+                        <tr id="applicantNoMatches" hidden><td colspan="7" class="empty-state" role="status">No applicants match your search and status filter.</td></tr>
                     </tbody>
 
                 </table>

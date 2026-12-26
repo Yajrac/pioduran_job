@@ -34,7 +34,8 @@ def certificate_file(request, pk):
     employer = request.user.role == "employer" and JobApplication.objects.filter(
         applicant=certificate.applicant, job__employer__employer=request.user,
     ).exists()
-    if not owner and not employer:
+    admin = request.user.role == "admin" or request.user.is_superuser
+    if not owner and not employer and not admin:
         raise Http404()
     applicant = certificate.applicant
     name = " ".join(filter(None, [applicant.first_name, applicant.last_name]))

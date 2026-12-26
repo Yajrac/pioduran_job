@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import applicant_admin, views
 from home.employer_approval import review_employer
 
 urlpatterns = [
@@ -17,6 +17,9 @@ urlpatterns = [
     path("employers/<int:id>/delete/", views.delete_employer, name="delete_employer"),
     path("jobs/<int:id>/", views.view_job, name="view-job",),
     path("applicants/", views.applicant_list, name="applicant-list"),
+    path("applicants/<int:pk>/", applicant_admin.applicant_detail, name="applicant_detail"),
+    path("applicants/<int:pk>/toggle-active/", applicant_admin.toggle_applicant_active, name="toggle_applicant_active"),
+    path("applicants/<int:pk>/documents/<str:kind>/", applicant_admin.applicant_document, name="admin-applicant-document"),
     path("reports/", views.reports, name="reports"),
     path("admin/applicants/delete-selected/", views.delete_selected_applicants, name="delete-selected-applicants"),
     path("api/keep-alive/", views.keep_alive, name="keep_alive"),

@@ -27,7 +27,9 @@ def detect_skills(text):
 
 
 def skill_in_text(skill, text):
-    aliases = SKILLS.get(skill, next((values for key, values in SKILLS.items() if key.casefold() == skill.casefold()), [skill]))
+    """True if the skill, or another name for it ("Cashier" for "Cashiering"), is in the text."""
+    key = skill.casefold().strip()
+    aliases = next((values for label, values in SKILLS.items() if label.casefold() == key or key in values), [skill])
     return any(contains(text, alias) for alias in aliases)
 
 

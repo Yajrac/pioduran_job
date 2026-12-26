@@ -13,6 +13,7 @@ PAGES = {
     "employer-list": ("employers", "Employers", None),
     "employer_detail": ("employers", "Employer Profile", "employer-list"),
     "applicant-list": ("applicants", "Applicants", None),
+    "applicant_detail": ("applicants", "Applicant Profile", "applicant-list"),
     "job-post-list": ("jobs", "Job Posts", None),
     "view-job": ("jobs", "Job Post Details", "job-post-list"),
     "approved-job": ("jobs", "Review Job Post", "job-post-list"),

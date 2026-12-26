@@ -296,3 +296,12 @@ tr.selected-row td {
 .applicant-row.is-new td { background: #fffbeb; }
 .applicant-row.is-new td:first-child { box-shadow: inset 3px 0 0 var(--js-gold, #f5c518); }
 .new-pill { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }
+
+/* Name and View open the applicant's profile */
+.applicant-name-link { color: var(--js-ink, #15284b); font-weight: 700; text-decoration: none; }
+.applicant-name-link:hover { color: var(--js-primary, #1e3a8a); text-decoration: underline; }
+.applicant-actions { text-align: right; white-space: nowrap; }
+.btn-view-applicant { display: inline-block; padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 8px; color: var(--js-primary, #1e3a8a); font-size: 13px; font-weight: 600; text-decoration: none; }
+.btn-view-applicant:hover { border-color: var(--js-primary, #1e3a8a); background: var(--js-tint, #eef2ff); }
+.applicant-row .date-joined { white-space: nowrap; }
+.applicant-actions { padding-left: 16px; }
